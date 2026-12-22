@@ -107,3 +107,10 @@ assets (`contents/`, `sausage_playground.soxproj`,
 ```sh
 cargo run --example headless_check
 ```
+
+## Also here: the water demo
+
+`water-demo/` is a separate project with no Rust code: a raft, floating
+crates and sinking stones on the engine's physical water. Open
+`water-demo/water-demo.soxproj` in the editor and press Play. See
+[water-demo/README.md](water-demo/README.md).
