@@ -77,6 +77,12 @@ loader is non-recursive. Each frame it:
 - respawns the player only if it falls below `y = -8`;
 - draws a HUD (coins collected, speed, movement mode, controls).
 
+## Water demo
+
+`water-demo/` is a second, separate project: a raft, floating crates and
+sinking stones on physical water. It is opened with the engine's editor, not
+with `cargo run` from here. See [water-demo/README.md](water-demo/README.md).
+
 ## Build & run
 
 Requires Rust **1.88+** (the engine's MSRV) and read access to the
