@@ -1,0 +1,212 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (0.0, 4.2, 14.5), rotation: (-0.052336, -0.0, -0.0, 0.99863), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.85, z_near: 0.1, z_far: 1000.0, clear_color: (0.02, 0.03, 0.05, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 18.38, clouds: (coverage: 0.3))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.5, -1.0, -0.4), color: (0.6, 0.7, 1.0), intensity: 0.4, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ambient",
+                ambient_light: Some((color: (0.5, 0.6, 0.9), intensity: 0.3)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ground",
+                scene_entity: Some((transform: (translation: (0.0, -0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (400.0, 1.0, 400.0)))),
+                mesh3d: Some((materials: [Some("materials/ground.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "log 1",
+                scene_entity: Some((transform: (translation: (-6.0, 0.15, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.7, 0.24, 0.24)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "log 2",
+                scene_entity: Some((transform: (translation: (-6.0, 0.15, 0.0), rotation: (0.0, 0.5, 0.0, 0.866025), scale: (1.7, 0.24, 0.24)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "log 3",
+                scene_entity: Some((transform: (translation: (-6.0, 0.15, 0.0), rotation: (0.0, 0.866025, 0.0, 0.5), scale: (1.7, 0.24, 0.24)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 1",
+                scene_entity: Some((transform: (translation: (-4.75, 0.14, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 2",
+                scene_entity: Some((transform: (translation: (-5.116, 0.14, 0.884), rotation: (-0.0, -0.382683, -0.0, 0.92388), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 3",
+                scene_entity: Some((transform: (translation: (-6.0, 0.14, 1.25), rotation: (-0.0, -0.707107, -0.0, 0.707107), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 4",
+                scene_entity: Some((transform: (translation: (-6.884, 0.14, 0.884), rotation: (-0.0, -0.92388, -0.0, 0.382683), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 5",
+                scene_entity: Some((transform: (translation: (-7.25, 0.14, 0.0), rotation: (-0.0, -1.0, -0.0, 0.0), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 6",
+                scene_entity: Some((transform: (translation: (-6.884, 0.14, -0.884), rotation: (-0.0, -0.92388, -0.0, -0.382683), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 7",
+                scene_entity: Some((transform: (translation: (-6.0, 0.14, -1.25), rotation: (-0.0, -0.707107, -0.0, -0.707107), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 8",
+                scene_entity: Some((transform: (translation: (-5.116, 0.14, -0.884), rotation: (-0.0, -0.382683, -0.0, -0.92388), scale: (0.42, 0.34, 0.36)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire",
+                scene_entity: Some((transform: (translation: (-6.0, 0.25, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/fire.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire glow",
+                scene_entity: Some((transform: (translation: (-6.0, 0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/fire_glow.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "embers",
+                scene_entity: Some((transform: (translation: (-6.0, 0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/embers.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "smoke",
+                scene_entity: Some((transform: (translation: (-6.0, 1.7, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/smoke.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sparks stand",
+                scene_entity: Some((transform: (translation: (0.0, 0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.7, 1.0, 0.7)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sparks",
+                scene_entity: Some((transform: (translation: (0.0, 1.35, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/sparks.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sparks glow",
+                scene_entity: Some((transform: (translation: (0.0, 1.35, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/sparks_glow.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "nozzle",
+                scene_entity: Some((transform: (translation: (0.0, 1.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.16, 0.5, 0.16)))),
+                mesh3d: Some((materials: [Some("materials/metal.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rain block 1",
+                scene_entity: Some((transform: (translation: (5.0, 0.45, -0.4), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rain block 2",
+                scene_entity: Some((transform: (translation: (6.6, 0.25, 0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.9, 0.5, 0.9)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rain block 3",
+                scene_entity: Some((transform: (translation: (7.3, 0.65, -0.9), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.9, 1.3, 0.9)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cloud",
+                scene_entity: Some((transform: (translation: (6.0, 5.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/cloud.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rain",
+                scene_entity: Some((transform: (translation: (6.0, 4.8, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/rain.soxfx")),
+            ),
+        ),
+        (
+            asset_path: Some("entities/rocket.soxentity"),
+            overrides: (
+                name: "rocket",
+                scene_entity: Some((transform: (translation: (9.0, 5.6, -3.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            ),
+        ),
+    ],
+)
