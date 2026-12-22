@@ -1,0 +1,34 @@
+(
+    // The nose points along -Z, which is where `look_at` aims an entity.
+    name: "rocket",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    children: [
+        (
+            name: "rocket body",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.34, 0.34, 1.2)))),
+            mesh3d: Some((materials: [Some("materials/rocket.soxmaterial")])),
+        ),
+        (
+            name: "rocket nose",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.2, 0.2, 0.3)))),
+            mesh3d: Some((materials: [Some("materials/metal.soxmaterial")])),
+        ),
+        (
+            name: "rocket wings",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.4), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.1, 0.06, 0.35)))),
+            mesh3d: Some((materials: [Some("materials/metal.soxmaterial")])),
+        ),
+        // Turned 90 degrees around X: an effect goes up (+Y), here it has
+        // to go backwards (+Z).
+        (
+            name: "rocket smoke",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.7), rotation: (0.7071067811865476, 0.0, 0.0, 0.7071067811865476), scale: (1.0, 1.0, 1.0)))),
+            fx_emitter: Some((fx_path: "effects/trail.soxfx")),
+        ),
+        (
+            name: "rocket flame",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.65), rotation: (0.7071067811865476, 0.0, 0.0, 0.7071067811865476), scale: (1.0, 1.0, 1.0)))),
+            fx_emitter: Some((fx_path: "effects/thruster.soxfx")),
+        ),
+    ],
+)

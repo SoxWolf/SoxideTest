@@ -1,0 +1,17 @@
+(
+    capacity: 64,
+    rate: 260.0,
+    shape: Cone(angle_deg: 7.0, radius: 0.1),
+    // Local: the flame stays attached to the rocket.
+    space: Local,
+    initial_speed: (3.5, 6.0),
+    lifetime: (0.15, 0.32),
+    size: (0.22, 0.38),
+    size_curve: ([(0.0, 1.0), (1.0, 0.2)]),
+    color_curve: ([
+        (0.0, (3.0, 3.4, 6.0, 0.8)),
+        (0.3, (4.5, 2.0, 0.6, 0.7)),
+        (1.0, (1.2, 0.2, 0.03, 0.0)),
+    ]),
+    blend: Additive,
+)

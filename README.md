@@ -114,3 +114,10 @@ cargo run --example headless_check
 crates and sinking stones on the engine's physical water. Open
 `water-demo/water-demo.soxproj` in the editor and press Play. See
 [water-demo/README.md](water-demo/README.md).
+
+## Also here: the particles demo
+
+`particles-demo/` is a separate project with no Rust code: a campfire, a
+nozzle that throws sparks, a raining cloud, a rocket with its smoke trail
+and explosions. Open `particles-demo/particles-demo.soxproj` in the editor
+and press Play. See [particles-demo/README.md](particles-demo/README.md).

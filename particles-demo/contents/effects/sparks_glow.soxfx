@@ -1,0 +1,20 @@
+(
+    capacity: 16,
+    rate: 13.0,
+    shape: Cone(angle_deg: 13.0, radius: 0.04),
+    initial_speed: (5.0, 9.0),
+    lifetime: (0.8, 1.8),
+    size: (0.03, 0.055),
+    gravity: (0.0, -9.81, 0.0),
+    drag: 0.2,
+    color_curve: ([
+        (0.0, (9.0, 7.0, 4.0, 1.0)),
+        (0.4, (7.0, 3.0, 0.7, 1.0)),
+        (1.0, (1.2, 0.2, 0.03, 0.0)),
+    ]),
+    blend: Additive,
+    render_mode: Stretched(stretch: 0.35),
+    // A few sparks of their own, each with a light: see fire_glow.soxfx.
+    collision: Some((plane_y: Some(0.0), scene_depth: true, bounce: 0.45, friction: 0.15, radius: 0.03)),
+    light: Some((count: 16, intensity: 0.12, range: 4.0)),
+)
