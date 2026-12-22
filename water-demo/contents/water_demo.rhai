@@ -3,6 +3,7 @@
 
 const PUSH = 360.0;
 const EDGE = 55.0;
+const FOLLOW = 5.0;
 
 fn start() {
     ui_reference_height(1080.0);
@@ -38,5 +39,12 @@ fn update(dt) {
         water_splash(at[0], at[2] - 5.0, 0.8, 0.5);
     }
 
-    set_translation(find_by_name("camera"), at[0], 7.0, at[2] + 14.0);
+    // Eased, so the raft rocking on the waves does not shake the view.
+    let camera = find_by_name("camera");
+    let from = get_translation(camera);
+    let ease = 1.0 - exp(-FOLLOW * dt);
+    set_translation(camera,
+        from[0] + (at[0] - from[0]) * ease,
+        7.0,
+        from[2] + (at[2] + 14.0 - from[2]) * ease);
 }
