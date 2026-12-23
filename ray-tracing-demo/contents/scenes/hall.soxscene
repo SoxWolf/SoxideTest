@@ -1,0 +1,229 @@
+(
+    instances: [
+        (
+            overrides: (name: "camera", scene_entity: Some((transform: (translation: (3.2, 1.9, 4.5), rotation: (0.00292, 0.11864, -0.00035, 0.99293), scale: (1.0, 1.0, 1.0)))), camera3d: Some((active: true, fov_y_radians: 1.0, z_near: 0.05, z_far: 1500.0, clear_color: (0.0, 0.0, 0.0, 1.0)))),
+        ),
+        (
+            overrides: (name: "ambient", ambient_light: Some((color: (1.0, 1.0, 1.0), intensity: 0.0))),
+        ),
+        (
+            overrides: (name: "sun", directional_light: Some((direction: (0.6, -0.6, -0.2), color: (1.0, 0.95, 0.85), intensity: 3.0, cast_shadows: true))),
+        ),
+        (
+            overrides: (name: "sky", scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))), dynamic_sky: Some((time_of_day: 9.4, day_length_minutes: 0.0, clouds: (coverage: 0.25)))),
+        ),
+        (
+            overrides: (name: "lawn", scene_entity: Some((transform: (translation: (0.0, -0.525, -60.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (320.0, 0.95, 400.0)))), mesh3d: Some((materials: [Some("materials/grass.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "floor", scene_entity: Some((transform: (translation: (-0.2, -0.3, -54.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (11.2, 0.6, 108.0)))), mesh3d: Some((materials: [Some("materials/marble.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "court", scene_entity: Some((transform: (translation: (0.0, -0.305, 12.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (28.0, 0.59, 24.0)))), mesh3d: Some((materials: [Some("materials/stone.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "roof", scene_entity: Some((transform: (translation: (-0.2, 7.25, -54.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (11.2, 0.5, 108.0)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "long wall", scene_entity: Some((transform: (translation: (-5.6, 3.5, -54.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.4, 7.0, 108.0)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "end wall", scene_entity: Some((transform: (translation: (-0.2, 3.5, -108.2), rotation: (0.0, 0.0, 0.0, 1.0), scale: (11.2, 7.0, 0.4)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "beam", scene_entity: Some((transform: (translation: (5.0, 6.4, -54.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 1.2, 108.0)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 0", scene_entity: Some((transform: (translation: (5.0, 2.9, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 0", scene_entity: Some((transform: (translation: (-5.25, 3.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 1", scene_entity: Some((transform: (translation: (5.0, 2.9, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 1", scene_entity: Some((transform: (translation: (-5.25, 3.5, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 2", scene_entity: Some((transform: (translation: (5.0, 2.9, -12.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 2", scene_entity: Some((transform: (translation: (-5.25, 3.5, -12.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 3", scene_entity: Some((transform: (translation: (5.0, 2.9, -18.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 3", scene_entity: Some((transform: (translation: (-5.25, 3.5, -18.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 4", scene_entity: Some((transform: (translation: (5.0, 2.9, -24.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 4", scene_entity: Some((transform: (translation: (-5.25, 3.5, -24.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 5", scene_entity: Some((transform: (translation: (5.0, 2.9, -30.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 5", scene_entity: Some((transform: (translation: (-5.25, 3.5, -30.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 6", scene_entity: Some((transform: (translation: (5.0, 2.9, -36.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 6", scene_entity: Some((transform: (translation: (-5.25, 3.5, -36.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 7", scene_entity: Some((transform: (translation: (5.0, 2.9, -42.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 7", scene_entity: Some((transform: (translation: (-5.25, 3.5, -42.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 8", scene_entity: Some((transform: (translation: (5.0, 2.9, -48.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 8", scene_entity: Some((transform: (translation: (-5.25, 3.5, -48.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 9", scene_entity: Some((transform: (translation: (5.0, 2.9, -54.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 9", scene_entity: Some((transform: (translation: (-5.25, 3.5, -54.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 10", scene_entity: Some((transform: (translation: (5.0, 2.9, -60.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 10", scene_entity: Some((transform: (translation: (-5.25, 3.5, -60.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 11", scene_entity: Some((transform: (translation: (5.0, 2.9, -66.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 11", scene_entity: Some((transform: (translation: (-5.25, 3.5, -66.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 12", scene_entity: Some((transform: (translation: (5.0, 2.9, -72.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 12", scene_entity: Some((transform: (translation: (-5.25, 3.5, -72.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 13", scene_entity: Some((transform: (translation: (5.0, 2.9, -78.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 13", scene_entity: Some((transform: (translation: (-5.25, 3.5, -78.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 14", scene_entity: Some((transform: (translation: (5.0, 2.9, -84.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 14", scene_entity: Some((transform: (translation: (-5.25, 3.5, -84.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 15", scene_entity: Some((transform: (translation: (5.0, 2.9, -90.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 15", scene_entity: Some((transform: (translation: (-5.25, 3.5, -90.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 16", scene_entity: Some((transform: (translation: (5.0, 2.9, -96.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 16", scene_entity: Some((transform: (translation: (-5.25, 3.5, -96.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 17", scene_entity: Some((transform: (translation: (5.0, 2.9, -102.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 17", scene_entity: Some((transform: (translation: (-5.25, 3.5, -102.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pillar 18", scene_entity: Some((transform: (translation: (5.0, 2.9, -108.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.8, 5.8, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "pilaster 18", scene_entity: Some((transform: (translation: (-5.25, 3.5, -108.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 7.0, 0.9)))), mesh3d: Some((materials: [Some("materials/plaster.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 0", scene_entity: Some((transform: (translation: (-5.33, 3.15, -3.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth red.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "screen 1", scene_entity: Some((transform: (translation: (5.0, 2.9, -9.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 5.8, 5.1)))), mesh3d: Some((materials: [Some("materials/lattice.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 2", scene_entity: Some((transform: (translation: (-5.33, 3.15, -15.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth green.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 3", scene_entity: Some((transform: (translation: (-5.33, 3.15, -21.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth blue.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "screen 4", scene_entity: Some((transform: (translation: (5.0, 2.9, -27.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 5.8, 5.1)))), mesh3d: Some((materials: [Some("materials/lattice.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 5", scene_entity: Some((transform: (translation: (-5.33, 3.15, -33.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth yellow.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 6", scene_entity: Some((transform: (translation: (-5.33, 3.15, -39.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth green.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "screen 7", scene_entity: Some((transform: (translation: (5.0, 2.9, -45.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 5.8, 5.1)))), mesh3d: Some((materials: [Some("materials/lattice.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 8", scene_entity: Some((transform: (translation: (-5.33, 3.15, -51.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth red.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 9", scene_entity: Some((transform: (translation: (-5.33, 3.15, -57.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth yellow.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "screen 10", scene_entity: Some((transform: (translation: (5.0, 2.9, -63.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 5.8, 5.1)))), mesh3d: Some((materials: [Some("materials/lattice.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 11", scene_entity: Some((transform: (translation: (-5.33, 3.15, -69.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth blue.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 12", scene_entity: Some((transform: (translation: (-5.33, 3.15, -75.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth red.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "screen 13", scene_entity: Some((transform: (translation: (5.0, 2.9, -81.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 5.8, 5.1)))), mesh3d: Some((materials: [Some("materials/lattice.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 14", scene_entity: Some((transform: (translation: (-5.33, 3.15, -87.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth green.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 15", scene_entity: Some((transform: (translation: (-5.33, 3.15, -93.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth blue.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "screen 16", scene_entity: Some((transform: (translation: (5.0, 2.9, -99.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 5.8, 5.1)))), mesh3d: Some((materials: [Some("materials/lattice.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "banner 17", scene_entity: Some((transform: (translation: (-5.33, 3.15, -105.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.06, 4.9, 3.2)))), mesh3d: Some((materials: [Some("materials/cloth yellow.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "mirror ball", scene_entity: Some((transform: (translation: (-1.6, 1.2, -9.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (2.4, 2.4, 2.4)))), mesh3d: Some((mesh_path: Some("meshes/ball.glb"), materials: [Some("materials/mirror.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "gold ball", scene_entity: Some((transform: (translation: (1.9, 0.7, -14.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))), mesh3d: Some((mesh_path: Some("meshes/ball.glb"), materials: [Some("materials/gold.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "clay ball", scene_entity: Some((transform: (translation: (-2.6, 0.6, -20.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.2, 1.2, 1.2)))), mesh3d: Some((mesh_path: Some("meshes/ball.glb"), materials: [Some("materials/clay.soxmaterial")]))),
+        ),
+        (
+            overrides: (name: "tree 0", scene_entity: Some((transform: (translation: (9.0, -0.05, 9.5), rotation: (0.0, 0.17365, 0.0, 0.98481), scale: (1.15, 1.15, 1.15)))), mesh3d: Some((mesh_path: Some("meshes/broadleaf.glb")))),
+        ),
+        (
+            overrides: (name: "tree 1", scene_entity: Some((transform: (translation: (-9.5, -0.05, 12.0), rotation: (0.0, 0.90631, 0.0, 0.42262), scale: (1.0, 1.0, 1.0)))), mesh3d: Some((mesh_path: Some("meshes/broadleaf.glb")))),
+        ),
+        (
+            overrides: (name: "tree 2", scene_entity: Some((transform: (translation: (12.0, -0.05, -8.5), rotation: (0.0, 0.81915, 0.0, -0.57358), scale: (1.25, 1.25, 1.25)))), mesh3d: Some((mesh_path: Some("meshes/broadleaf.glb")))),
+        ),
+        (
+            overrides: (name: "tree 3", scene_entity: Some((transform: (translation: (12.5, -0.05, -33.0), rotation: (0.0, 0.57358, 0.0, 0.81915), scale: (1.2, 1.2, 1.2)))), mesh3d: Some((mesh_path: Some("meshes/broadleaf.glb")))),
+        ),
+        (
+            overrides: (name: "tree 4", scene_entity: Some((transform: (translation: (12.0, -0.05, -57.0), rotation: (0.0, 0.99619, 0.0, -0.08716), scale: (1.3, 1.3, 1.3)))), mesh3d: Some((mesh_path: Some("meshes/broadleaf.glb")))),
+        ),
+    ],
+)
