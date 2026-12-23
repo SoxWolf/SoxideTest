@@ -121,3 +121,11 @@ crates and sinking stones on the engine's physical water. Open
 nozzle that throws sparks, a raining cloud, a rocket with its smoke trail
 and explosions. Open `particles-demo/particles-demo.soxproj` in the editor
 and press Play. See [particles-demo/README.md](particles-demo/README.md).
+
+## Also here: the ray tracing demo
+
+`ray-tracing-demo/` is a separate project with no Rust code: a hall lit by
+the sun alone, a night market under two thousand lamps and a studio with
+lights that have a surface, with a key for each ray traced effect. Open
+`ray-tracing-demo/ray-tracing-demo.soxproj` in the editor and press Play.
+See [ray-tracing-demo/README.md](ray-tracing-demo/README.md).
