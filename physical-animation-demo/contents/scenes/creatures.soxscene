@@ -1,0 +1,78 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (0.0, 2.0, 5.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.8, z_near: 0.1, z_far: 300.0, clear_color: (0.5, 0.6, 0.7, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.45, -1.0, -0.6), color: (1.0, 0.95, 0.87), intensity: 3.0, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 10.0, clouds: (coverage: 0.3))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ground",
+                scene_entity: Some((transform: (translation: (0.0, -0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (80.0, 1.0, 80.0)))),
+                mesh3d: Some((materials: [Some("materials/ground.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.9)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "step",
+                scene_entity: Some((transform: (translation: (0.0, 0.06, -4.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (9.0, 0.12, 2.0)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.9)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "high step",
+                scene_entity: Some((transform: (translation: (0.0, 0.12, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (9.0, 0.24, 2.0)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.9)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "person",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/person.glb"))),
+                animation_player: Some(()),
+                physical_body: Some(()),
+            ),
+        ),
+        (
+            overrides: (
+                name: "dog",
+                scene_entity: Some((transform: (translation: (-2.4, 0.0, 0.2), rotation: (0.0, 0.24740395925452294, 0.0, 0.9689124217106447), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/dog.glb"))),
+                animation_player: Some(()),
+                physical_body: Some(()),
+            ),
+        ),
+        (
+            overrides: (
+                name: "spider",
+                scene_entity: Some((transform: (translation: (2.5, 0.0, 0.2), rotation: (0.0, -0.19866933079506122, 0.0, 0.9800665778412416), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/spider.glb"))),
+                animation_player: Some(()),
+                physical_body: Some(()),
+            ),
+        ),
+    ],
+)
