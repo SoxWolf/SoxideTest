@@ -112,30 +112,9 @@
         ),
         (
             overrides: (
-                name: "fire",
+                name: "campfire",
                 scene_entity: Some((transform: (translation: (-6.0, 0.25, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-                fx_emitter: Some((fx_path: "effects/fire.soxfx")),
-            ),
-        ),
-        (
-            overrides: (
-                name: "fire glow",
-                scene_entity: Some((transform: (translation: (-6.0, 0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-                fx_emitter: Some((fx_path: "effects/fire_glow.soxfx")),
-            ),
-        ),
-        (
-            overrides: (
-                name: "embers",
-                scene_entity: Some((transform: (translation: (-6.0, 0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-                fx_emitter: Some((fx_path: "effects/embers.soxfx")),
-            ),
-        ),
-        (
-            overrides: (
-                name: "smoke",
-                scene_entity: Some((transform: (translation: (-6.0, 1.7, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-                fx_emitter: Some((fx_path: "effects/smoke.soxfx")),
+                fx_emitter: Some((fx_path: "effects/campfire.soxfx")),
             ),
         ),
         (
@@ -150,13 +129,6 @@
                 name: "sparks",
                 scene_entity: Some((transform: (translation: (0.0, 1.35, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
                 fx_emitter: Some((fx_path: "effects/sparks.soxfx")),
-            ),
-        ),
-        (
-            overrides: (
-                name: "sparks glow",
-                scene_entity: Some((transform: (translation: (0.0, 1.35, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-                fx_emitter: Some((fx_path: "effects/sparks_glow.soxfx")),
             ),
         ),
         (
@@ -192,13 +164,6 @@
                 name: "cloud",
                 scene_entity: Some((transform: (translation: (6.0, 5.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
                 fx_emitter: Some((fx_path: "effects/cloud.soxfx")),
-            ),
-        ),
-        (
-            overrides: (
-                name: "rain",
-                scene_entity: Some((transform: (translation: (6.0, 4.8, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-                fx_emitter: Some((fx_path: "effects/rain.soxfx")),
             ),
         ),
         (
