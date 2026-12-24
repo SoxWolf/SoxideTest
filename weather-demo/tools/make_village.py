@@ -2,7 +2,7 @@
 """Writes the village of the weather demo: meshes, textures, materials, scene.
 
     python3 tools/make_village.py            # everything
-    python3 tools/make_village.py --scene    # only meshes, materials and scene
+    python3 tools/make_village.py --scene    # all but the textures
 
 Needs numpy and Pillow. Run it again after changing a number here or in
 `../../tools/demo_kit`; what was changed in the editor is then written over.
@@ -15,59 +15,14 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
-from demo_kit import surfaces, village as v  # noqa: E402
-from demo_kit.scene import Scene, looking, material, number, place, spin, triple  # noqa: E402
+from demo_kit import palette, surfaces, village as v  # noqa: E402
+from demo_kit.scene import Scene, looking, number, place, spin  # noqa: E402
 from demo_kit.shapes import turn  # noqa: E402
 
 CONTENTS = HERE.parent / "contents"
 WARM = (1.0, 0.62, 0.30)
 SQUARE = (13.5, -9.5, 14.0)  # half its width, back edge, front edge
 STREET = (-1.9, 3.5, -40.0)  # left edge, right edge, end
-
-
-def textures():
-    out = CONTENTS / "textures"
-    surfaces.cobbles(out)
-    surfaces.masonry(out)
-    surfaces.fired_clay(out)
-    surfaces.forged_iron(out)
-    surfaces.earth(out)
-    surfaces.hewn_stone(out)
-    surfaces.wooded_hills(out)
-    surfaces.lit_room(out / "room_color.jpg")
-
-
-def materials():
-    out = CONTENTS / "materials"
-    make = lambda name, *a, **k: material(out, name, *a, **k)
-    make("cobbles", surface="cobbles")
-    make("earth", surface="earth")
-    make("hills", surface="hills")
-    make("masonry", surface="masonry")
-    make("stone", surface="stone")
-    make("clay", surface="clay")
-    make("shingles", (0.10, 0.095, 0.10), "planks")
-    make("iron", surface="iron")
-    make("timber", (0.24, 0.17, 0.125), "beam")
-    make("planks", (0.80, 0.66, 0.54), "planks")
-    make("frame", (0.62, 0.55, 0.45), "beam")
-    make("bark", (0.45, 0.33, 0.24), "beam")
-    make("cut wood", (0.62, 0.42, 0.24), rough=0.85)
-    for name, tint in (("cream", (1.0, 0.80, 0.52)), ("rose", (1.0, 0.56, 0.40)), ("ochre", (1.0, 0.62, 0.26)),
-                       ("white", (1.0, 0.92, 0.78))):
-        make(f"plaster {name}", tint, "plaster")
-    for name, tint in (("green", (0.16, 0.30, 0.20)), ("blue", (0.15, 0.25, 0.36)), ("red", (0.42, 0.10, 0.07))):
-        make(f"shutter {name}", tint, "beam")
-    glow = {"emissive": "(2.6, 1.9, 1.2)", "emissive_texture": 'Some("textures/room_color.jpg")'}
-    make("window lit", (0.02, 0.02, 0.02), rough=0.08, **glow)
-    make("window dark", (0.02, 0.025, 0.03), rough=0.06)
-    make("glow", (1.0, 0.8, 0.5), rough=0.5, emissive="(14.0, 7.6, 3.0)")
-    make("clock", (0.70, 0.62, 0.46), rough=0.6, emissive="(0.07, 0.05, 0.028)")
-    make("petals", (0.72, 0.05, 0.06), rough=0.7, double_sided="true")
-    make("leaves", (0.09, 0.17, 0.05), rough=0.7, double_sided="true")
-    make("apples red", (0.55, 0.05, 0.035), rough=0.32)
-    make("apples green", (0.36, 0.46, 0.07), rough=0.35)
-    make("flag", (0.55, 0.04, 0.05), rough=0.85, double_sided="true")
 
 
 def ground_height(x, z):
@@ -117,11 +72,6 @@ def valley():
     part.faces[0] = faces[close]
     m.add("hills", part.points[0], part.normals[0], uvs.reshape(-1, 2), faces[~close])
     return m
-
-
-def order(names, swap):
-    """The materials of a mesh in its order, some of them exchanged."""
-    return [swap.get(n, n) for n in names]
 
 
 def build():
@@ -175,16 +125,15 @@ def build():
               ("gable house", -2.5, -30.2, 90, "white", "blue"), ("tall house", 4.0, -30.6, -90, "rose", "red")]
     for i, (kind, x, z, yaw, plaster, shutter) in enumerate(houses):
         wide, deep, _ = kinds[kind]
-        s.mesh(f"house {i + 1}", f"meshes/{kind}.glb", order(names[kind], {"plaster": f"plaster {plaster}", "shutter": f"shutter {shutter}"}),
+        s.mesh(f"house {i + 1}", f"meshes/{kind}.glb", v.painted(names[kind], plaster, shutter),
                (x, 0, z), yaw)
         tall = {"tall house": 9.6}.get(kind, 7.0)
         middle = np.array([x, tall / 2, z]) + turn(yaw) @ [0, 0, -deep / 2]
         s.solid(f"house {i + 1} walls", middle, (wide, tall, deep), yaw)
 
     tower, nave = v.church()
-    swap = {"plaster": "plaster white"}
-    s.mesh("church tower", "meshes/church tower.glb", order(save("church tower", tower), swap), (0.9, 0, -46), 6)
-    s.mesh("church nave", "meshes/church nave.glb", order(save("church nave", nave), swap), (0.9, 0, -46), 6)
+    s.mesh("church tower", "meshes/church tower.glb", v.painted(save("church tower", tower)), (0.9, 0, -46), 6)
+    s.mesh("church nave", "meshes/church nave.glb", v.painted(save("church nave", nave)), (0.9, 0, -46), 6)
 
     # --- Market shelter ---
     at = np.array([7.6, 0.0, -2.6])
@@ -278,7 +227,6 @@ def build():
 
 
 if __name__ == "__main__":
-    if "--scene" not in sys.argv:
-        textures()
-    materials()
     build()
+    needed = palette.used_by([CONTENTS / "scenes" / "square.soxscene"])
+    palette.write(CONTENTS, needed, redraw="--scene" not in sys.argv)

@@ -1,7 +1,8 @@
 # Water demo
 
-A small Soxide project to try physical water: a raft that leaves a wake,
-crates that float on the waves, stones that sink.
+A small Soxide project to try physical water, on a lake below a village: a
+raft of logs that leaves a wake, crates and barrels that float on the waves,
+stones that sink.
 
 It needs an engine that has physical water (Soxide `main` from 22 December
 2026 on) and is opened with the engine's editor. From the engine's folder:
@@ -30,3 +31,13 @@ play and **Shift+F5** to stop.
   the `water` entity.
 - **The time of day**: `time_of_day` in the `dynamic_sky` of the `sky` entity.
 - **The controls**: `contents/water_demo.rhai`.
+- **The place**: the shore, the pier, the boats, the houses and the scene are
+  written by `tools/make_lake.py`, with the shared pieces of
+  `../tools/demo_kit`. Running it again writes over what was changed in the
+  editor.
+
+## Pictures
+
+`soxide-editor test water-demo --update-screenshots` takes them, in
+`tests/screenshots`. The photographs of plaster and wood on the houses are in
+the public domain: their authors are in `../weather-demo/CREDITS.md`.
