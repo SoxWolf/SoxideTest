@@ -1,0 +1,4 @@
+(
+    name: "Interact",
+    value_kind: Bool,
+)
