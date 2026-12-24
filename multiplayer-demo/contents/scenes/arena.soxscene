@@ -1,0 +1,132 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (0.0, 11.0, 13.0), rotation: (-0.3363, 0.0, 0.0, 0.9418), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.9, z_near: 0.1, z_far: 500.0, clear_color: (0.5, 0.66, 0.82, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.5, -1.0, -0.45), color: (1.0, 0.94, 0.84), intensity: 2.6, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 15.0, clouds: (coverage: 0.3))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "floor",
+                scene_entity: Some((transform: (translation: (0.0, -0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (26.0, 1.0, 20.0)))),
+                mesh3d: Some((materials: [Some("materials/floor.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "north wall",
+                scene_entity: Some((transform: (translation: (0.0, 0.75, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (26.0, 1.5, 0.5)))),
+                mesh3d: Some((materials: [Some("materials/wall.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "south wall",
+                scene_entity: Some((transform: (translation: (0.0, 0.4, 10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (26.0, 0.8, 0.5)))),
+                mesh3d: Some((materials: [Some("materials/wall.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "west wall",
+                scene_entity: Some((transform: (translation: (-13.0, 0.75, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.5, 1.5, 20.0)))),
+                mesh3d: Some((materials: [Some("materials/wall.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "east wall",
+                scene_entity: Some((transform: (translation: (13.0, 0.75, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.5, 1.5, 20.0)))),
+                mesh3d: Some((materials: [Some("materials/wall.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 1",
+                scene_entity: Some((transform: (translation: (-2.5, 0.7, 2.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((materials: [Some("materials/crate.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 2",
+                scene_entity: Some((transform: (translation: (2.5, 0.7, -2.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((materials: [Some("materials/crate.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 3",
+                scene_entity: Some((transform: (translation: (-2.5, 0.7, -3.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((materials: [Some("materials/crate.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 4",
+                scene_entity: Some((transform: (translation: (2.5, 0.7, 3.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((materials: [Some("materials/crate.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 5",
+                scene_entity: Some((transform: (translation: (-9.5, 0.7, -3.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((materials: [Some("materials/crate.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 6",
+                scene_entity: Some((transform: (translation: (9.5, 0.7, 3.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((materials: [Some("materials/crate.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "step",
+                scene_entity: Some((transform: (translation: (0.0, 0.15, -7.6), rotation: (0.0, 0.0, 0.0, 1.0), scale: (5.0, 0.3, 2.0)))),
+                mesh3d: Some((materials: [Some("materials/wall.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+    ],
+)

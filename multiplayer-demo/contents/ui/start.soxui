@@ -1,0 +1,14 @@
+(
+    reference_height: 1080.0,
+    roots: [
+        (rect: (anchor: Center, offset: (0.0, 0.0), size: (760.0, 620.0)), widget: Panel(color: (0.05, 0.06, 0.09, 0.86))),
+        (rect: (anchor: Center, offset: (0.0, -240.0), size: (720.0, 60.0)), widget: Label(text: "Multiplayer demo", px_size: 48.0, color: (1.0, 1.0, 1.0, 1.0), align: Center)),
+        (rect: (anchor: Center, offset: (-270.0, -150.0), size: (160.0, 40.0)), widget: Label(text: "Your name", px_size: 24.0, color: (0.75, 0.78, 0.85, 1.0), align: Right)),
+        (rect: (anchor: Center, offset: (80.0, -150.0), size: (480.0, 54.0)), widget: TextInput(name: "name", text: "", hint: "Player", px_size: 26.0, max_chars: 16, bg_color: (0.1, 0.1, 0.14, 0.97), text_color: (0.95, 0.95, 0.97, 1.0), hint_color: (0.55, 0.55, 0.62, 1.0), accent: (0.45, 0.6, 1.0, 1.0))),
+        (rect: (anchor: Center, offset: (0.0, -50.0), size: (640.0, 64.0)), widget: Button(name: "host", label: "Host a match", px_size: 28.0, text_color: (0.95, 0.96, 1.0, 1.0), normal: (0.2, 0.24, 0.36, 0.95), hover: (0.3, 0.36, 0.52, 0.97), pressed: (0.12, 0.14, 0.2, 1.0))),
+        (rect: (anchor: Center, offset: (-270.0, 60.0), size: (160.0, 40.0)), widget: Label(text: "Address", px_size: 24.0, color: (0.75, 0.78, 0.85, 1.0), align: Right)),
+        (rect: (anchor: Center, offset: (80.0, 60.0), size: (480.0, 54.0)), widget: TextInput(name: "address", text: "", hint: "address:port", px_size: 26.0, max_chars: 80, bg_color: (0.1, 0.1, 0.14, 0.97), text_color: (0.95, 0.95, 0.97, 1.0), hint_color: (0.55, 0.55, 0.62, 1.0), accent: (0.45, 0.6, 1.0, 1.0))),
+        (rect: (anchor: Center, offset: (0.0, 150.0), size: (640.0, 64.0)), widget: Button(name: "join", label: "Join a match", px_size: 28.0, text_color: (0.95, 0.96, 1.0, 1.0), normal: (0.2, 0.24, 0.36, 0.95), hover: (0.3, 0.36, 0.52, 0.97), pressed: (0.12, 0.14, 0.2, 1.0))),
+        (name: "status", rect: (anchor: Center, offset: (0.0, 240.0), size: (720.0, 40.0)), widget: Label(text: "", px_size: 24.0, color: (1.0, 0.78, 0.4, 1.0), align: Center)),
+    ],
+)

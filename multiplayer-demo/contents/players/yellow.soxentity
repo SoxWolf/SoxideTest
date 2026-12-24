@@ -1,0 +1,13 @@
+(
+    name: "yellow player",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    character_mover: Some((settings: (max_speed: 6.0, air_control: 0.5))),
+    scripts: Some([(path: "logic/player.rhai")]),
+    children: [
+        (name: "body", scene_entity: Some((transform: (translation: (0.0, 0.05, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.5, 0.75, 0.32)))), mesh3d: Some((materials: [Some("materials/yellow.soxmaterial")]))),
+        (name: "head", scene_entity: Some((transform: (translation: (0.0, 0.66, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.4, 0.4, 0.4)))), mesh3d: Some((materials: [Some("materials/yellow.soxmaterial")]))),
+        (name: "eyes", scene_entity: Some((transform: (translation: (0.0, 0.7, -0.19), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 0.1, 0.06)))), mesh3d: Some((materials: [Some("materials/dark.soxmaterial")]))),
+        (name: "left leg", scene_entity: Some((transform: (translation: (-0.14, -0.6, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.18, 0.55, 0.22)))), mesh3d: Some((materials: [Some("materials/dark.soxmaterial")]))),
+        (name: "right leg", scene_entity: Some((transform: (translation: (0.14, -0.6, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.18, 0.55, 0.22)))), mesh3d: Some((materials: [Some("materials/dark.soxmaterial")]))),
+    ],
+)

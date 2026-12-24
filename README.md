@@ -159,3 +159,10 @@ with a coupe, a kart, a buggy and a truck with its trailer to drive, and a
 white car that goes around by itself. Open
 `vehicles-demo/vehicles-demo.soxproj` in the editor and press Play. See
 [vehicles-demo/README.md](vehicles-demo/README.md).
+
+## Also here: the multiplayer demo
+
+`multiplayer-demo/` is a separate project with no Rust code: a match for up
+to four players over the network, with thrown balls, coins and chat. Open
+`multiplayer-demo/multiplayer-demo.soxproj` in the editor and press Play. See
+[multiplayer-demo/README.md](multiplayer-demo/README.md).
