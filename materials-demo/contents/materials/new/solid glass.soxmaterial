@@ -1,0 +1,5 @@
+// As thick as the ball is wide: it turns the picture upside down.
+(
+    roughness: 0.0,
+    shading: Glass(thickness: 0.18),
+)

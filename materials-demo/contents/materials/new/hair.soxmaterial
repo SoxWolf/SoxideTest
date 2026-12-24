@@ -1,0 +1,10 @@
+// The strands run down the texture.
+(
+    base_color: (0.42, 0.2, 0.08, 1.0),
+    roughness: 0.32,
+    blend_mode: Mask,
+    alpha_cutoff: 0.4,
+    double_sided: true,
+    base_color_texture: Some("textures/hair.png"),
+    shading: Hair(),
+)

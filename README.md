@@ -143,3 +143,11 @@ room with a radio behind a door, and music that follows the danger. Open
 rains, storms, snows and clears up, with puddles, a shelter that stays dry
 and the shadows of the clouds. Open `weather-demo/weather-demo.soxproj` in
 the editor and press Play. See [weather-demo/README.md](weather-demo/README.md).
+
+## Also here: the materials demo
+
+`materials-demo/` is a separate project with no Rust code: a car in flake
+paint, a portrait with skin and hair, and a table of glass, with a key to
+compare them with plain materials. Open
+`materials-demo/materials-demo.soxproj` in the editor and press Play. See
+[materials-demo/README.md](materials-demo/README.md).

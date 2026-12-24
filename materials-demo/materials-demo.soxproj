@@ -1,0 +1,21 @@
+(
+    name: "materials-demo",
+    version: "0.1.0",
+    contents_path: "contents",
+    default_scene: Some("scenes/studio.soxscene"),
+    window: (
+        title: "Soxide Materials",
+        width: 1600,
+        height: 900,
+        resizable: true,
+        vsync: true,
+    ),
+    render_settings: Some((
+        render_path: Deferred,
+        clustered_lighting: true,
+        ssao: true,
+        bloom: true,
+        bloom_intensity: 0.05,
+        taa: true,
+    )),
+)

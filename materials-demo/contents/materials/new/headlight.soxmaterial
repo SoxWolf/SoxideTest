@@ -1,0 +1,5 @@
+// A cover the bulb is seen through.
+(
+    roughness: 0.0,
+    shading: Glass(),
+)
