@@ -1,7 +1,7 @@
 // The player at this computer: keys, camera, chat, what the screen says. The
 // same for the host and for who joined.
 
-let me = #{ eye: [0.0, 11.0, 13.0], talking: false };
+let me = #{ eye: [0.0, 4.2, 15.5], talking: false };
 
 // What the host tells. It writes its own copy directly (host.rhai).
 fn on_net_board(rows) { data_set("board", rows); }
@@ -87,25 +87,26 @@ fn talk(hosting) {
 fn watch(pawn, dt) {
     let at = get_translation(pawn);
     let soft = 1.0 - exp(-6.0 * dt);
-    let want = [at[0] * 0.8, at[1] + 9.0, at[2] * 0.8 + 11.0];
+    let want = [at[0] * 0.8, at[1] + 5.4, at[2] * 0.8 + 9.0];
     for i in 0..3 { this.eye[i] += (want[i] - this.eye[i]) * soft; }
     let camera = find_by_name("camera");
     let eye = this.eye;
     set_translation(camera, eye[0], eye[1], eye[2]);
-    look_at(camera, eye[0], eye[1] - 9.0, eye[2] - 11.0);
+    look_at(camera, eye[0], eye[1] - 4.6, eye[2] - 9.6);
 }
 
 fn show(state) {
-    let rows = data_get("board", []);
-    for i in 0..8 {
-        let text = "";
-        if i < rows.len() {
-            let r = rows[i];
-            text = r.name + " (" + r.color + ")   " + r.hp + " hp   " + r.wins + " wins";
+    for color in ["red", "blue", "green", "yellow"] {
+        let here = data_get("board", []).filter(|r| r.color == color);
+        ui_set_visible(color + " plate", here.len() > 0);
+        for r in here {
+            ui_set_text(color + " name", r.name);
+            ui_set_text(color + " wins", "" + r.wins + if r.wins == 1 { " win" } else { " wins" });
+            ui_set_value(color + " health", r.hp.to_float());
         }
-        ui_set_text("row" + i, text);
     }
-    ui_set_text("bag", "Your bag: " + data_get("bag", 0) + " coins (only you see this)");
+    let bag = data_get("bag", 0);
+    ui_set_text("bag", "Your bag: " + bag + if bag == 1 { " coin" } else { " coins" });
     let news = data_get("news", []);
     for i in 0..6 {
         let n = news.len() - 6 + i;

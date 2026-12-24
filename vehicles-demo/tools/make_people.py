@@ -15,36 +15,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 from demo_kit.actor import actor, cloth, looks  # noqa: E402
 from demo_kit.headgear import helmet  # noqa: E402
-from demo_kit.poses import SIDES, Pose, jog, sit  # noqa: E402
+from demo_kit.poses import jog, sit, standing  # noqa: E402
 
 CONTENTS = HERE.parent / "contents"
 FACE = {"eyes": "eyes_high-poly", "brows": "eyebrows_eyebrow006", "lashes": "eyelashes_eyelashes01"}
-
-
-def standing(rig, akimbo=False):
-    """At ease: breathing, looking about, the weight now here, now there."""
-    def pose(t):
-        turn = np.sin(2 * np.pi * t)
-        p = Pose(rig)
-        p.moved = np.array([0.012 * turn, -0.004, 0])
-        p.lean("pelvis", [0, 0, 1], 1.0 * turn)
-        p.lean("spine_01", [0, 0, 1], -1.4 * turn)
-        p.lean("spine_02", [1, 0, 0], 1.3 * np.sin(4 * np.pi * t))
-        p.lean("head", [0, 1, 0], 13 * np.sin(2 * np.pi * t + 0.8))
-        for n, s in SIDES:
-            foot = rig.bones[rig.index[f"foot_{n}"]][2]
-            p.reach(f"thigh_{n}", f"calf_{n}", f"foot_{n}", foot, (0.1 * s, 0, 1))
-            p.turns[f"foot_{n}"] = np.array([*(-p.turn(rig.index[f"calf_{n}"])[:3]), p.turn(rig.index[f"calf_{n}"])[3]])
-            if akimbo:
-                hip = p.at("pelvis") + [s * 0.205, 0.085, 0.045]
-                p.reach(f"upperarm_{n}", f"lowerarm_{n}", f"hand_{n}", hip, (s, 0, -0.55))
-                p.aim(f"hand_{n}", (-0.55 * s, -0.55, 0.62))
-            else:
-                p.aim(f"upperarm_{n}", (0.20 * s, -1, -0.10 + 0.03 * np.sin(2 * np.pi * t + 0.4)))
-                p.aim(f"lowerarm_{n}", (0.06 * s, -1, 0.20))
-                p.aim(f"hand_{n}", (-0.04 * s, -1, 0.14))
-        return p
-    return pose
 
 
 def driver(people):

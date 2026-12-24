@@ -124,6 +124,9 @@ fn throw_ball(id) {
     let ahead = get_forward(p.pawn);
     let ball = spawn_entity("entities/ball.soxentity", at[0] + ahead[0] * 0.6, at[1] + 0.4, at[2] + ahead[2] * 0.6);
     net_replicate(ball);
+    // The scripts on the player show the arm, on every computer.
+    net_send_entity(p.pawn, "threw");
+    send(p.pawn, "threw");
     this.balls.push(#{ e: ball, by: key, way: [ahead[0] * 16.0, 2.5, ahead[2] * 16.0] });
 }
 

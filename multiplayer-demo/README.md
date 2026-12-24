@@ -1,8 +1,9 @@
 # Multiplayer demo
 
-A small Soxide project to try a match over the network: one player hosts, up
-to three join. Throw balls at each other, collect coins, talk. No Rust code,
-everything is in three scripts.
+A small Soxide project to try a match over the network, in the court of a
+castle: one player hosts, up to three join, each in a color of their own.
+Throw balls at each other, collect coins, talk. No Rust code, everything is in
+three scripts.
 
 It needs an engine with the script functions `net_host` and `net_join`. From
 the engine's folder, with `Soxide` and `SoxideTest` side by side:
@@ -55,6 +56,13 @@ the internet the router of the host has to pass UDP port 7777 on.
 - `contents/menu.rhai`: the first screen, hosting, joining, what went wrong.
 - `contents/host.rhai`: the rules. Only the host runs them.
 - `contents/player.rhai`: keys, camera, chat, what the screen shows.
-- `contents/logic/player.rhai`: on each player; hears `hit` on every computer.
-- `tests/host.rhai`: automated tests of the host's side.
+- `contents/logic/player.rhai`: on each player; hears `hit` and `threw` on
+  every computer, and picks how the body moves from where the player goes.
+- `tests/host.rhai`: automated tests of the host's side. `tests/look.rhai`
+  takes the pictures.
+- `tools/make_arena.py` (numpy, Pillow) writes the castle, the scene and the
+  players with the help of [`../tools/demo_kit`](../tools/demo_kit). With
+  `--scene` it leaves the textures as they are. `tools/make_people.py <folder>`
+  writes the two people; the folder holds the data of MakeHuman, see
+  [CREDITS.md](CREDITS.md).
 - How it works: `docs/claude/networking.md` in the engine.

@@ -115,3 +115,19 @@ def cloth(contents, assets, name, photograph, color=(1, 1, 1), rough=0.9, size=1
         photo(assets, folds, contents / "textures" / f"{name}_normal.jpg", size)
         more["normal_texture"] = picture(f"{name}_normal.jpg")
     material(contents / "materials", name, color, rough=rough, **more)
+
+
+def dyed(contents, assets, name, photograph, colors, size=1024, cover=None):
+    """`cloth` in several colors: `colors` are pairs of a test on places of the
+    picture, x and y in shares of it, and a color as seen on screen; the last
+    that fits counts. The `photograph` is a grey one."""
+    cloth(contents, assets, name, photograph, size=size, cover=cover)
+    file = Path(contents) / "textures" / f"{name}.jpg"
+    grey = np.asarray(Image.open(file).convert("L"), float) / 255
+    y, x = np.mgrid[0:size, 0:size] / size
+    paint = np.zeros((size, size, 3))
+    for where, color in colors:
+        paint[where(x, y)] = color
+    folds = np.clip(grey / np.median(grey), 0, 1.25) ** 2
+    worn = 1 + 0.05 * surfaces.noise(size, 5, 180, 0.3) + 0.06 * surfaces.noise(size, 6, 6, 1.4)
+    Image.fromarray(np.uint8(np.clip(paint * (folds * worn)[..., None], 0, 1) * 255)).save(file, quality=90, subsampling=0)

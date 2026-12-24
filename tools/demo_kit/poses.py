@@ -1,5 +1,5 @@
-"""Poses of a `creature.Rig`, and the clips of a person: jogging and sitting
-at a wheel. The person looks along +Z, its bones are those of `actor`.
+"""Poses of a `creature.Rig`, and the clips of a person: standing, jogging,
+throwing and sitting at a wheel. The person looks along +Z, its bones are those of `actor`.
 """
 import numpy as np
 
@@ -114,6 +114,32 @@ def jog(rig):
     return pose
 
 
+def standing(rig, akimbo=False):
+    """At ease: breathing, looking about, the weight now here, now there."""
+    def pose(t):
+        turn = np.sin(2 * np.pi * t)
+        p = Pose(rig)
+        p.moved = np.array([0.012 * turn, -0.004, 0])
+        p.lean("pelvis", [0, 0, 1], 1.0 * turn)
+        p.lean("spine_01", [0, 0, 1], -1.4 * turn)
+        p.lean("spine_02", [1, 0, 0], 1.3 * np.sin(4 * np.pi * t))
+        p.lean("head", [0, 1, 0], 13 * np.sin(2 * np.pi * t + 0.8))
+        for n, s in SIDES:
+            foot = rig.bones[rig.index[f"foot_{n}"]][2]
+            p.reach(f"thigh_{n}", f"calf_{n}", f"foot_{n}", foot, (0.1 * s, 0, 1))
+            p.turns[f"foot_{n}"] = np.array([*(-p.turn(rig.index[f"calf_{n}"])[:3]), p.turn(rig.index[f"calf_{n}"])[3]])
+            if akimbo:
+                hip = p.at("pelvis") + [s * 0.205, 0.085, 0.045]
+                p.reach(f"upperarm_{n}", f"lowerarm_{n}", f"hand_{n}", hip, (s, 0, -0.55))
+                p.aim(f"hand_{n}", (-0.55 * s, -0.55, 0.62))
+            else:
+                p.aim(f"upperarm_{n}", (0.20 * s, -1, -0.10 + 0.03 * np.sin(2 * np.pi * t + 0.4)))
+                p.aim(f"lowerarm_{n}", (0.06 * s, -1, 0.20))
+                p.aim(f"hand_{n}", (-0.04 * s, -1, 0.14))
+        return p
+    return pose
+
+
 def sit(rig, hips, wheel, r, feet):
     """At a steering wheel: `hips`, the middle of the `wheel` and the `feet`
     (of the left leg) are points of the room, `r` how far out the hands hold."""
@@ -133,5 +159,27 @@ def sit(rig, hips, wheel, r, feet):
             hand = np.add(wheel, (s * r, 0.02, -0.075))
             p.reach(f"upperarm_{n}", f"lowerarm_{n}", f"hand_{n}", hand, (0.9 * s, -1, -0.2))
             p.aim(f"hand_{n}", (-0.25 * s, 0.25, 1))
+        return p
+    return pose
+
+
+def throw(rig):
+    """The right arm comes from behind the head and lets go early, at a third
+    of the clip."""
+    swing = cycle((0, 0), (0.14, -1.0), (0.34, 1.0), (0.55, 0.7), (0.85, 0.05))
+    stand = standing(rig)
+
+    def pose(t):
+        p, w = stand(0), swing(t)
+        back, ahead = max(-w, 0), max(w, 0)
+        p.lean("spine_01", [1, 0, 0], 12 * ahead - 5 * back)
+        p.lean("spine_02", [0, 1, 0], 26 * ahead - 24 * back)
+        arm = np.array([-0.2, -1, -0.1]) * (1 - back - ahead) + np.array([-0.75, 0.45, -0.45]) * back + np.array([-0.15, 0.12, 1.0]) * ahead
+        fore = np.array([-0.06, -1, 0.2]) * (1 - back - ahead) + np.array([-0.1, 1.0, -0.35]) * back + np.array([0.15, -0.25, 1.0]) * ahead
+        p.aim("upperarm_r", arm)
+        p.aim("lowerarm_r", fore)
+        p.aim("hand_r", fore)
+        p.aim("upperarm_l", np.array([0.35, -1, 0.35 * back - 0.15 * ahead]))
+        p.aim("lowerarm_l", np.array([0.05, -0.7, 0.8]))
         return p
     return pose

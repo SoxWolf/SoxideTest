@@ -54,6 +54,14 @@ MATERIALS = {
     "road paint": dict(color=(0.72, 0.71, 0.67), rough=0.7), "kerb red": dict(color=(0.50, 0.045, 0.035), rough=0.65),
     "wet concrete": dict(color=(0.075, 0.115, 0.14), rough=0.05), "floor concrete": dict(color=(0.55, 0.54, 0.52), surface="stone"),
     "cone": dict(color=(0.75, 0.10, 0.01), rough=0.55), "tyre white": dict(color=(0.62, 0.61, 0.58), rough=0.8),
+    # Four sides of a match, and a castle
+    "cloth red": dict(color=(0.50, 0.035, 0.03), surface="canvas", **BOTH_SIDES), "cloth blue": dict(color=(0.03, 0.10, 0.42), surface="canvas", **BOTH_SIDES),
+    "cloth green": dict(color=(0.03, 0.26, 0.08), surface="canvas", **BOTH_SIDES), "cloth yellow": dict(color=(0.80, 0.42, 0.03), surface="canvas", **BOTH_SIDES),
+    "gold cloth": dict(color=(0.85, 0.60, 0.22), surface="canvas", **BOTH_SIDES),
+    "stone red": dict(color=(0.62, 0.22, 0.17), surface="stone"), "stone blue": dict(color=(0.22, 0.32, 0.55), surface="stone"),
+    "stone green": dict(color=(0.24, 0.42, 0.24), surface="stone"), "stone yellow": dict(color=(0.80, 0.56, 0.24), surface="stone"),
+    "gold": dict(color=(0.95, 0.62, 0.18), rough=0.22, metal=1.0, emissive="(0.16, 0.085, 0.015)"),
+    "ball light": dict(color=(0.62, 0.42, 0.25), rough=0.5), "ball dark": dict(color=(0.34, 0.12, 0.06), rough=0.5),
     # Vehicles
     "paint red": dict(color=(0.42, 0.012, 0.012), rough=0.16), "paint cream": dict(color=(0.74, 0.67, 0.50), rough=0.18),
     "paint blue": dict(color=(0.02, 0.09, 0.26), rough=0.18), "paint orange": dict(color=(0.72, 0.17, 0.015), rough=0.16),
