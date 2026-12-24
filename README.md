@@ -136,3 +136,11 @@ See [ray-tracing-demo/README.md](ray-tracing-demo/README.md).
 room with a radio behind a door, and music that follows the danger. Open
 `audio-demo/audio-demo.soxproj` in the editor and press Play. See
 [audio-demo/README.md](audio-demo/README.md).
+
+## Also here: the 2D physics demo
+
+`physics-2d-demo/` is a separate project with no Rust code: a hill to walk
+over, crates to push, a door that a crate keeps open, a ferry, a lift, a
+seesaw and a basket for the balls. Open
+`physics-2d-demo/physics-2d-demo.soxproj` in the editor and press Play. See
+[physics-2d-demo/README.md](physics-2d-demo/README.md).
