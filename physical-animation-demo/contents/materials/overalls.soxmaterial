@@ -1,0 +1,7 @@
+(
+    base_color: (0.62, 0.7, 0.86, 1.0),
+    metallic: 0.0,
+    roughness: 0.9,
+    base_color_texture: Some("textures/overalls.jpg"),
+    normal_texture: Some("textures/overalls_normal.jpg"),
+)

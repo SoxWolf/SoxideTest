@@ -78,8 +78,14 @@ class Surface:
         out = np.stack([np.bincount(f.reshape(-1), np.repeat(n[:, k], 4), len(p)) for k in range(3)], 1)
         return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
 
-    def into(self, mesh, material, push=0.0):
-        """Adds it to a `shapes.Mesh`."""
+    def finer_with(self, values):
+        """`finer`, and the same for `values`, one row a point."""
+        columns = [Surface(np.pad(values[:, k:k + 3], ((0, 0), (0, max(0, k + 3 - values.shape[1])))), self.faces, self.face_uvs, self.uvs).finer().points
+                   for k in range(0, values.shape[1], 3)]
+        return self.finer(), np.concatenate(columns, 1)[:, :values.shape[1]]
+
+    def corners(self, material, sizes, push=0.0):
+        """What `shapes.Mesh.add` takes, and the point behind each corner."""
         normals = self.normals()
         # Corners with equal texture coordinates are one, however they are
         # numbered: the strands of hair follow from how these run on.
@@ -90,8 +96,12 @@ class Surface:
         corner, back = np.unique(pairs, axis=0, return_inverse=True)
         quad = back.reshape(-1, 4)
         uvs = self.uvs[corner[:, 1]] * [1, -1] + [0, 1]
-        mesh.add(material, self.points[corner[:, 0]] + push * normals[corner[:, 0]], normals[corner[:, 0]],
-                 uvs * mesh.sizes.get(material, 1.0), np.concatenate([quad[:, [0, 1, 2]], quad[:, [0, 2, 3]]]))
+        return (self.points[corner[:, 0]] + push * normals[corner[:, 0]], normals[corner[:, 0]], uvs * sizes.get(material, 1.0),
+                np.concatenate([quad[:, [0, 1, 2]], quad[:, [0, 2, 3]]])), corner[:, 0]
+
+    def into(self, mesh, material, push=0.0):
+        """Adds it to a `shapes.Mesh`."""
+        mesh.add(material, *self.corners(material, mesh.sizes, push)[0])
 
 
 class Person:
@@ -118,7 +128,7 @@ class Person:
     def pose(self, turns):
         """Turns bones about their heads, {bone: (degrees, "x" | "y" | "z")}
         or a list of such pairs; axes are those of the room."""
-        rest = self.points
+        rest = self.rest = self.points
         places, names = {}, list(self.bones)
         for name in names:
             chain, bone = [], name
@@ -135,6 +145,7 @@ class Person:
                 t = r @ (head - here @ head) + t
                 r = r @ here
             places[name] = r, t
+        self.places = places
         first, bones, amount = self.weights
         owner = np.repeat(np.arange(len(rest)), np.diff(first.astype(int)))
         r = np.stack([places[n][0] for n in names])[bones]
@@ -146,6 +157,29 @@ class Person:
         self.skin = Surface(self.points, self.skin.faces, self.skin.face_uvs, self.skin.uvs)
         return self
 
+    def bone_ends(self, name):
+        """Where a bone begins and ends, in metres, as posed."""
+        r, t = self.places[name]
+        head, tail = (self.rest[self.joints[self.bones[name][end]]].mean(0) for end in ("head", "tail"))
+        return tuple((r @ p + t - [0, self.ground, 0]) * 0.1 for p in (head, tail))
+
+    def carried_by(self, groups):
+        """How much each point follows each of `groups`, `{name: bones}`; what
+        hangs on a bone goes with it. One row a point, one column a group."""
+        column = {b: i for i, bones in enumerate(groups.values()) for b in bones}
+        names = list(self.bones)
+
+        def find(bone):
+            while bone not in column:
+                bone = self.bones[bone]["parent"]
+            return column[bone]
+
+        first, bones, amount = self.weights
+        owner = np.repeat(np.arange(len(self.points)), np.diff(first.astype(int)))
+        out = np.zeros((len(self.points), len(groups)))
+        np.add.at(out, (owner, np.array([find(n) for n in names])[bones]), amount)
+        return out / np.maximum(out.sum(1, keepdims=True), 1e-6)
+
     def metres(self, surface):
         return Surface((surface.points - [0, self.ground, 0]) * 0.1, surface.faces, surface.face_uvs, surface.uvs)
 
@@ -155,8 +189,9 @@ class Person:
         keep[list(hidden)] = False
         return self.metres(self.skin.only(keep[self.skin.faces].all(1)))
 
-    def wear(self, name):
-        """A piece of `proxies/` on this body, and the skin points it hides."""
+    def wear(self, name, carried=None):
+        """A piece of `proxies/` on this body, and the skin points it hides.
+        With `carried` (from `carried_by`) also what its points follow."""
         meta, a = read(self.assets / "proxies" / f"{name}.pack")
         refs, weights = a["refs"].reshape(-1, 3), a["weights"].reshape(-1, 3, 1)
         size = [abs(self.points[i][axis] - self.points[j][axis]) / d for axis, (i, j, d) in enumerate(meta["scale"])]
@@ -170,5 +205,8 @@ class Person:
                 faces.append([*f, f[-1]][:4])
                 ids.append([*u, u[-1]][:4])
                 first += n
-        return (self.metres(Surface(points, np.array(faces, int), np.array(ids, int), a["uvs"].reshape(-1, 2))),
-                a["deleteVerts"].tolist())
+        piece = self.metres(Surface(points, np.array(faces, int), np.array(ids, int), a["uvs"].reshape(-1, 2)))
+        if carried is None:
+            return piece, a["deleteVerts"].tolist()
+        follows = np.clip((carried[refs] * weights).sum(1), 0, None)
+        return piece, a["deleteVerts"].tolist(), follows / np.maximum(follows.sum(1, keepdims=True), 1e-6)
