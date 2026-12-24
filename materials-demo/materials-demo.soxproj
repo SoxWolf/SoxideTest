@@ -2,7 +2,7 @@
     name: "materials-demo",
     version: "0.1.0",
     contents_path: "contents",
-    default_scene: Some("scenes/studio.soxscene"),
+    default_scene: Some("scenes/loft.soxscene"),
     window: (
         title: "Soxide Materials",
         width: 1600,
@@ -10,12 +10,20 @@
         resizable: true,
         vsync: true,
     ),
+    // A graphics card without ray tracing leaves out what needs it.
     render_settings: Some((
         render_path: Deferred,
         clustered_lighting: true,
+        soft_shadows: true,
         ssao: true,
+        taa: true,
+        rt_reflections: true,
+        gi: true,
         bloom: true,
         bloom_intensity: 0.05,
-        taa: true,
+        post: (
+            auto_exposure: (enabled: true, min_ev: -3.0, max_ev: 3.0, compensation: 0.0),
+            grading: (contrast: 1.04, saturation: 1.03),
+        ),
     )),
 )

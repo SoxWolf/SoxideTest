@@ -1,5 +1,0 @@
-(
-    base_color: (1.0, 1.0, 1.0, 0.25),
-    roughness: 0.0,
-    blend_mode: Blend,
-)

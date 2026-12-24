@@ -1,4 +1,6 @@
 (
-    base_color: (0.7, 0.38, 0.27, 1.0),
-    roughness: 0.42,
+    base_color: (0.92, 0.80, 0.74, 1.0),
+    roughness: 0.52,
+    base_color_texture: Some("textures/skin.jpg"),
+    normal_texture: Some("textures/skin_normal.jpg"),
 )

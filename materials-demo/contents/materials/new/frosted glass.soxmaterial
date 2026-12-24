@@ -1,5 +1,6 @@
+// A rough surface blurs what is behind it.
 (
-    base_color: (0.85, 0.95, 0.92, 1.0),
+    base_color: (0.95, 0.90, 0.84, 1.0),
     roughness: 0.45,
     shading: Glass(),
 )

@@ -7,7 +7,7 @@ surfaces are brought into the same three pictures with `scanned`.
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 
 def smooth(x, low=0.0, high=1.0):
@@ -216,6 +216,38 @@ def hewn_stone(folder, name="stone", metres=1.5, n=1024, seed=61):
     save(folder, name, color, 0.0016 * dents + 0.0004 * grain, metres, 0.84 + 0.04 * grain, 1 - 0.2 * smooth(-dents, 0.5, 2.5))
 
 
+def sand(folder, name="sand", metres=3.0, n=1024, seed=81):
+    """Sand with the small ridges water leaves, a few pebbles in it."""
+    y = np.mgrid[0:n, 0:n][0] / n
+    bend, grain = noise(n, seed, 5, 1.2), noise(n, seed + 1, 300, 0.2)
+    ridges = np.sin(2 * np.pi * (26 * y + 0.75 * bend)) * smooth(noise(n, seed + 2, 4, 1.2), -1.2, 0.8)
+    rng = np.random.default_rng(seed)
+    which, edge = cells(rng.random((150, 2)), n, [noise(n, seed + k, 40, 1) * 0.002 for k in (3, 4)])
+    pebble = smooth(edge, 0.026, 0.030) * (rng.random(150)[which] < 0.35)
+    color = np.array([0.66, 0.55, 0.40]) * (1 + 0.05 * bend + 0.045 * ridges + 0.07 * grain)[..., None]
+    stone = tones([(0.50, 0.46, 0.41), (0.40, 0.38, 0.36), (0.62, 0.57, 0.50)], which, seed, 0.1)
+    color = color + (stone - color) * pebble[..., None]
+    save(folder, name, color, 0.0045 * ridges + 0.0006 * grain + 0.006 * pebble, metres, 0.93)
+
+
+def meadow(folder, name="meadow", metres=5.0, n=1024, seed=86):
+    """Short grass, thick and thin."""
+    patch, tufts, blades = noise(n, seed, 6, 1.1), noise(n, seed + 1, 70, 0.6), noise(n, seed + 2, 300, 0.1)
+    green, dry = np.array([0.215, 0.275, 0.095]), np.array([0.36, 0.33, 0.17])
+    color = (green + (dry - green) * smooth(patch, 0.0, 2.2)[..., None]) * (1 + 0.16 * tufts + 0.24 * blades)[..., None]
+    save(folder, name, color, 0.010 * tufts + 0.004 * blades, metres, 0.95)
+
+
+def woven(folder, name="canvas", color=(0.70, 0.62, 0.47), metres=0.8, threads=150, n=512, seed=95):
+    """Coarse cloth."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    over = np.sign(np.sin(np.pi * threads * x) * np.sin(np.pi * threads * y))
+    cloth = np.where(over > 0, np.abs(np.sin(np.pi * threads * x)), np.abs(np.sin(np.pi * threads * y)))
+    stain = noise(n, seed, 4, 1.3)
+    picture = np.array(color) * (0.88 + 0.14 * cloth + 0.05 * stain + 0.03 * noise(n, seed + 1, 90, 0.3))[..., None]
+    save(folder, name, picture, 0.0003 * cloth, metres, 0.92)
+
+
 def wooded_hills(folder, name="hills", metres=60.0, n=1024, seed=71):
     """Meadows and forest floor seen from far away."""
     woods, tufts, grain = noise(n, seed, 5, 1.3), noise(n, seed + 1, 60, 0.8), noise(n, seed + 2, 220, 0.3)
@@ -223,6 +255,32 @@ def wooded_hills(folder, name="hills", metres=60.0, n=1024, seed=71):
     meadow = np.array([0.27, 0.30, 0.13]) * (1 + 0.10 * tufts + 0.08 * grain)[..., None]
     forest = np.array([0.13, 0.155, 0.075]) * (1 + 0.22 * tufts + 0.12 * grain)[..., None]
     save(folder, name, meadow + (forest - meadow) * mix, 0.10 * tufts, metres, 0.95)
+
+
+def skin_grain(path, n=2048, seed=91):
+    """Pores and fine lines of skin as a normal map for a whole body."""
+    pores = noise(n, seed, 420, 0.2)
+    height = np.minimum(pores, 0.4) + 0.5 * noise(n, seed + 1, 120, 0.6)
+    dx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
+    dy = np.roll(height, -1, 0) - np.roll(height, 1, 0)
+    normal = np.stack([-0.11 * dx, 0.11 * dy, np.ones_like(dx)], -1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    Image.fromarray(np.uint8((normal * 0.5 + 0.5) * 255 + 0.5)).save(path, quality=80, subsampling=0)
+
+
+def paper_label(path, title, lines, size=(640, 512)):
+    """A label for a bottle, on laid paper."""
+    w, h = size
+    paper = 0.93 + 0.012 * noise(1024, 7, 200, 0.3)[:h, :w]
+    picture = Image.fromarray(np.uint8(np.clip(paper[..., None] * [1.0, 0.96, 0.87], 0, 1) * 255))
+    pen, ink = ImageDraw.Draw(picture), (62, 22, 24)
+    for inset, width in ((22, 4), (32, 1)):
+        pen.rectangle((inset, inset, w - inset, h - inset), outline=ink, width=width)
+    pen.text((w / 2, h * 0.34), title, ink, ImageFont.load_default(92), "mm")
+    pen.line((w * 0.3, h * 0.52, w * 0.7, h * 0.52), ink, 2)
+    for i, line in enumerate(lines):
+        pen.text((w / 2, h * (0.63 + 0.12 * i)), line, ink, ImageFont.load_default(38), "mm")
+    picture.save(path, quality=90)
 
 
 def lit_room(path, seed=5, size=(256, 384)):

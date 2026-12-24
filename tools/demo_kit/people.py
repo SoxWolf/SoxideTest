@@ -12,6 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .shapes import turn
+
 TYPES = {"Uint32Array": "<u4", "Float32Array": "<f4", "Uint8Array": "u1", "Uint16Array": "<u2"}
 
 
@@ -31,6 +33,10 @@ class Surface:
 
     def only(self, keep):
         return Surface(self.points, self.faces[keep], self.face_uvs[keep], self.uvs)
+
+    def where(self, test):
+        """The faces whose corners' texture coordinates all pass `test`."""
+        return self.only(test(self.uvs[self.face_uvs]).all(1))
 
     def finer(self):
         """One step of Catmull-Clark; borders stay where they are."""
@@ -75,7 +81,12 @@ class Surface:
     def into(self, mesh, material, push=0.0):
         """Adds it to a `shapes.Mesh`."""
         normals = self.normals()
-        pairs = np.stack([self.faces.reshape(-1), self.face_uvs.reshape(-1)], 1)
+        # Corners with equal texture coordinates are one, however they are
+        # numbered: the strands of hair follow from how these run on.
+        _, same = np.unique(np.round(self.uvs, 6), axis=0, return_inverse=True)
+        first = np.zeros(same.max() + 1, int)
+        first[same.reshape(-1)] = np.arange(len(self.uvs))
+        pairs = np.stack([self.faces.reshape(-1), first[same.reshape(-1)[self.face_uvs.reshape(-1)]]], 1)
         corner, back = np.unique(pairs, axis=0, return_inverse=True)
         quad = back.reshape(-1, 4)
         uvs = self.uvs[corner[:, 1]] * [1, -1] + [0, 1]
@@ -86,7 +97,7 @@ class Surface:
 class Person:
     def __init__(self, assets, shape):
         self.assets = Path(assets)
-        _, base = read(self.assets / "base.pack")
+        about, base = read(self.assets / "base.pack")
         points = base["positions"].reshape(-1, 3).astype(float).copy()
         meta, moves = read(self.assets / "targets.pack")
         for name, weight in shape.items():
@@ -97,9 +108,43 @@ class Person:
             delta = np.stack([np.cumsum(step(k).astype(np.int64)) for k in "xyz"], 1) * unit
             points[which] += weight * delta
         self.points = points
+        self.bones = {b["name"]: b for b in about["bones"]}
+        self.joints = about["joints"]
+        self.weights = base["wOff"], base["wBone"], base["wVal"]
         self.regions = base["regions"]
         self.skin = Surface(points, base["faceVerts"].reshape(-1, 4), base["faceUVs"].reshape(-1, 4), base["uvs"].reshape(-1, 2))
         self.ground = points[self.regions < 200][:, 1].min()
+
+    def pose(self, turns):
+        """Turns bones about their heads, {bone: (degrees, "x" | "y" | "z")}
+        or a list of such pairs; axes are those of the room."""
+        rest = self.points
+        places, names = {}, list(self.bones)
+        for name in names:
+            chain, bone = [], name
+            while bone is not None:
+                chain.append(bone)
+                bone = self.bones[bone]["parent"]
+            r, t = np.eye(3), np.zeros(3)
+            for bone in reversed(chain):
+                steps = turns.get(bone, [])
+                here = np.eye(3)
+                for step in steps if isinstance(steps, list) else [steps]:
+                    here = turn(*step) @ here
+                head = rest[self.joints[self.bones[bone]["head"]]].mean(0)
+                t = r @ (head - here @ head) + t
+                r = r @ here
+            places[name] = r, t
+        first, bones, amount = self.weights
+        owner = np.repeat(np.arange(len(rest)), np.diff(first.astype(int)))
+        r = np.stack([places[n][0] for n in names])[bones]
+        t = np.stack([places[n][1] for n in names])[bones]
+        moved = (np.einsum("nij,nj->ni", r, rest[owner]) + t) * amount[:, None]
+        total = np.bincount(owner, amount, len(rest))
+        points = np.stack([np.bincount(owner, moved[:, k], len(rest)) for k in range(3)], 1)
+        self.points = np.where(total[:, None] > 1e-3, points / np.maximum(total, 1e-3)[:, None], rest)
+        self.skin = Surface(self.points, self.skin.faces, self.skin.face_uvs, self.skin.uvs)
+        return self
 
     def metres(self, surface):
         return Surface((surface.points - [0, self.ground, 0]) * 0.1, surface.faces, surface.face_uvs, surface.uvs)

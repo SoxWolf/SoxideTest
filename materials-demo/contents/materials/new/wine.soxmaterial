@@ -1,5 +1,6 @@
+// Tinted, and it bends a little.
 (
-    base_color: (0.35, 0.01, 0.03, 1.0),
+    base_color: (0.26, 0.004, 0.014, 1.0),
     roughness: 0.0,
-    shading: Glass(ior: 1.34, thickness: 0.08),
+    shading: Glass(ior: 1.34, thickness: 0.02),
 )

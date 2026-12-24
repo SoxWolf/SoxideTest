@@ -270,3 +270,10 @@ class Mesh:
             f.write(struct.pack("<II", len(text), 0x4E4F534A) + text)
             f.write(struct.pack("<II", len(blob), 0x004E4942) + bytes(blob))
         print(f"{name}: {self.triangles()} triangles, {len(self.parts)} materials")
+
+
+def materials_of(path):
+    """The names of the materials in a mesh file, in its order."""
+    data = Path(path).read_bytes()
+    size = struct.unpack_from("<I", data, 12)[0]
+    return [m["name"] for m in json.loads(data[20:20 + size]).get("materials", [])]

@@ -1,0 +1,4 @@
+(
+    roughness: 0.5,
+    base_color_texture: Some("textures/eyes.jpg"),
+)

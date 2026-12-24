@@ -31,13 +31,31 @@ def place(at=(0, 0, 0), rotation=(0, 0, 0, 1), scale=(1, 1, 1)):
 
 
 class Scene:
+    """What stands in a scene, or in a `group` of it that moves as one."""
+
     def __init__(self):
-        self.rows = []
+        self.things, self.files = [], {}
 
     def add(self, name, *components):
-        lines = "".join(f"                {c},\n" for c in components if c)
-        self.rows.append(f'        (\n            overrides: (\n                name: "{name}",\n{lines}'
-                         "            ),\n        ),\n")
+        self.things.append((name, [c for c in components if c], None))
+
+    def add_file(self, name, path, *components):
+        """A copy of an entity file, with some of its components changed."""
+        self.add(name, *components)
+        self.files[name] = path
+
+    def group(self, name, at=(0, 0, 0), yaw=0.0):
+        inside = Scene()
+        self.things.append((name, [place(at, spin(yaw))], inside))
+        return inside
+
+    def fields(self, thing, pad):
+        name, components, inside = thing
+        rows = [f'name: "{name}"', *components]
+        if inside:
+            children = "".join(f"{pad}    (\n{inside.fields(t, pad + ' ' * 8)}{pad}    ),\n" for t in inside.things)
+            rows.append(f"children: [\n{children}{pad}]")
+        return "".join(f"{pad}{row},\n" for row in rows)
 
     def mesh(self, name, path, materials, at=(0, 0, 0), yaw=0.0, scale=1.0, *more):
         names = ", ".join(f'Some("materials/{m}.soxmaterial")' for m in materials)
@@ -55,8 +73,15 @@ class Scene:
                  f"range: {number(reach)}, cast_shadows: {str(shadows).lower()}, source_radius: 0.06))")
 
     def write(self, path):
+        pad = " " * 12
+        source = lambda t: f'{pad}asset_path: Some("{self.files[t[0]]}"),\n' if t[0] in self.files else ""
+        rows = "".join(f"        (\n{source(t)}{pad}overrides: (\n{self.fields(t, pad + '    ')}{pad}),\n        ),\n" for t in self.things)
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_text("(\n    instances: [\n" + "".join(self.rows) + "    ],\n)\n")
+        Path(path).write_text(f"(\n    instances: [\n{rows}    ],\n)\n")
+
+    def write_entity(self, thing, path):
+        """One of its things as a file scripts can spawn."""
+        Path(path).write_text(f"(\n{self.fields(thing, '    ')})\n")
 
 
 def material(folder, name, color=(1, 1, 1), surface=None, rough=1.0, metal=None, **more):

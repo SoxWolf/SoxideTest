@@ -1,6 +1,6 @@
-// 1-3 look at the car, the portrait and the glass. M shows the same things
+// 1-3 look at the guitar, the portrait and the glass. M shows the same things
 // with and without the new materials. Z / C turn the lamp round the head,
-// Space lets everything turn by itself. The mouse wheel or W / S come closer,
+// Space stops it or lets it go round by itself. The mouse wheel or W / S come closer,
 // arrows or the right mouse button go round.
 
 // Functions see what they are given only, so the state travels as `this`.
@@ -11,21 +11,22 @@ let demo = #{
     away: 0.0,
     mouse: [0.0, 0.0],
     lamp: 212.0,
-    clock: 0.0,
     moving: true,
     plain: false,
     ready: false,
     panel: true,
 };
 
+// `home`: where its two versions stand. `front`: how far before the middle it is sharp.
+// `blur`: the f-number of the lens.
 fn stands() {
     [
-        #{ name: "Paint", part: "car", home: [-6.0, 0.0, 0.0], aim: [-6.0, 0.6, 0.0], around: 25.0, height: 12.0, away: 5.2,
-           about: ["Clear varnish over red paint with metal flakes.", "Without: the same paint, no varnish."] },
-        #{ name: "Skin and hair", part: "portrait", home: [0.0, 0.0, 0.0], aim: [0.0, 1.6, 0.0], around: -24.0, height: 2.0, away: 0.72,
+        #{ name: "Paint", part: "guitar", home: [2.75, 0.0, -2.85], aim: [2.95, 0.60, -2.8], around: -20.0, height: 9.0, away: 1.6, front: 0.0, blur: 4.0,
+           about: ["Clear varnish over blue paint with metal flakes.", "Without: the same paint, no varnish."] },
+        #{ name: "Skin and hair", part: "portrait", home: [0.1, 0.0, 0.3], aim: [0.1, 1.55, 0.3], around: -14.0, height: 1.0, away: 0.62, front: 0.09, blur: 5.6,
            about: ["Light enters the skin and shines through the ears;", "highlights run across the strands of the hair."] },
-        #{ name: "Glass", part: "glass", home: [4.0, 0.0, 0.0], aim: [4.05, 1.02, 0.0], around: 6.0, height: 7.0, away: 1.1,
-           about: ["Solid, blown, tinted, frosted glass and a diamond.", "Without: see-through surfaces that bend nothing."] },
+        #{ name: "Glass", part: "glass", home: [-3.25, 0.746, 0.75], aim: [-3.23, 0.86, 0.73], around: 62.0, height: 9.0, away: 0.62, front: 0.0, blur: 5.6,
+           about: ["Blown, cut, tinted and frosted glass, a crystal ball", "and a diamond. Without: surfaces that bend nothing."] },
     ]
 }
 
@@ -64,7 +65,7 @@ fn dress() {
         let h = stand.home;
         let shown = if this.plain { "plain" } else { "new" };
         for kind in ["new", "plain"] {
-            let y = if kind == shown { 0.0 } else { -30.0 };
+            let y = if kind == shown { h[1] } else { -30.0 };
             set_translation(find_by_name(stand.part + " " + kind), h[0], y, h[2]);
         }
     }
@@ -86,7 +87,7 @@ fn look(dt) {
         this.height += (now[1] - this.mouse[1]) * 0.25;
     }
     this.mouse = now;
-    this.height = this.height.max(-8.0).min(75.0);
+    this.height = this.height.max(-20.0).min(75.0);
     let stand = stands()[this.stand];
     let closer = 1.0 - axis("s", "w") * 1.2 * dt - mouse_wheel() * 0.08;
     this.away = (this.away * closer).max(stand.away * 0.35).min(stand.away * 2.0);
@@ -100,19 +101,18 @@ fn look(dt) {
         (aim[1] + this.away * sin(b)).max(0.05),
         aim[2] + this.away * cos(a) * cos(b));
     look_at(camera, aim[0], aim[1], aim[2]);
+    set_post(camera, "depth_of_field.enabled", true);
+    set_post(camera, "depth_of_field.focus_distance", this.away - stand.front);
+    set_post(camera, "depth_of_field.f_stop", stand.blur);
 }
 
 fn turn(dt) {
     let push = axis("z", "c");
     this.lamp += push * 80.0 * dt;
-    if this.moving {
-        this.clock += dt;
-        if push == 0.0 { this.lamp += 18.0 * dt; }
-    }
+    if this.moving && push == 0.0 { this.lamp += 18.0 * dt; }
     let a = this.lamp.to_radians();
-    set_translation(find_by_name("lamp"), sin(a) * 0.38, 1.63, cos(a) * 0.38);
-    let which = if this.plain { "plain" } else { "new" };
-    set_euler(find_by_name("car " + which), 0.0, -35.0 + this.clock * 10.0, 0.0);
+    let head = stands()[1].aim;
+    set_translation(find_by_name("lamp"), head[0] + sin(a) * 0.6, head[1] + 0.12, head[2] + cos(a) * 0.6);
 }
 
 fn show() {
