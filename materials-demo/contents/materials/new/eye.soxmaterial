@@ -1,0 +1,6 @@
+// A wet white of the eye.
+(
+    base_color: (0.82, 0.78, 0.75, 1.0),
+    roughness: 0.5,
+    shading: ClearCoat(roughness: 0.03),
+)
