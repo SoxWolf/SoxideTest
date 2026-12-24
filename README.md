@@ -136,3 +136,10 @@ See [ray-tracing-demo/README.md](ray-tracing-demo/README.md).
 room with a radio behind a door, and music that follows the danger. Open
 `audio-demo/audio-demo.soxproj` in the editor and press Play. See
 [audio-demo/README.md](audio-demo/README.md).
+
+## Also here: the multiplayer demo
+
+`multiplayer-demo/` is a separate project with no Rust code: a match for up
+to four players over the network, with thrown balls, coins and chat. Open
+`multiplayer-demo/multiplayer-demo.soxproj` in the editor and press Play. See
+[multiplayer-demo/README.md](multiplayer-demo/README.md).
