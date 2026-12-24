@@ -38,10 +38,18 @@ MATERIALS = {
     "iron": dict(surface="iron"), "rope": dict(color=(0.70, 0.56, 0.36), surface="canvas"),
     "canvas": dict(surface="canvas", **BOTH_SIDES), "blanket": dict(color=(0.42, 0.07, 0.05), surface="canvas"),
     "flag": dict(color=(0.55, 0.04, 0.05), rough=0.85, **BOTH_SIDES),
+    "grey boards": dict(color=(0.60, 0.58, 0.55), surface="planks"),
     # Small things
     "glow": dict(color=(1.0, 0.8, 0.5), rough=0.5, emissive="(14.0, 7.6, 3.0)"),
     "petals": dict(color=(0.72, 0.05, 0.06), rough=0.7, **BOTH_SIDES), "leaves": dict(color=(0.09, 0.17, 0.05), rough=0.7, **BOTH_SIDES),
     "apples red": dict(color=(0.55, 0.05, 0.035), rough=0.32), "apples green": dict(color=(0.36, 0.46, 0.07), rough=0.35),
+    "straw": dict(color=(0.62, 0.43, 0.15), rough=0.9, **BOTH_SIDES), "straw floor": dict(color=(0.70, 0.52, 0.30), surface="sand"),
+    "floor tiles": dict(color=(0.62, 0.30, 0.19), surface="stone", rough=0.85),
+    "brass": dict(color=(0.78, 0.53, 0.20), rough=0.28, metal=1.0), "copper": dict(color=(0.80, 0.36, 0.20), rough=0.30, metal=1.0),
+    "glazed white": dict(color=(0.74, 0.71, 0.64), rough=0.2), "glazed blue": dict(color=(0.03, 0.11, 0.26), rough=0.18),
+    "machine green": dict(color=(0.05, 0.13, 0.09), rough=0.42), "machine grey": dict(color=(0.22, 0.23, 0.24), rough=0.45, metal=0.6),
+    "varnish": dict(color=(0.50, 0.28, 0.15), surface="beam", rough=0.35), "candle": dict(color=(0.80, 0.70, 0.50), rough=0.6, emissive="(0.25, 0.14, 0.05)"),
+    "dial": dict(color=(0.3, 0.2, 0.1), rough=0.3, emissive="(1.6, 0.9, 0.35)"), "daylight": dict(color=(0.1, 0.1, 0.1), rough=0.3, emissive="(2.2, 2.7, 3.4)"),
     "rocket red": dict(color=(0.55, 0.03, 0.025), rough=0.3), "rocket white": dict(color=(0.80, 0.78, 0.73), rough=0.35),
 }
 

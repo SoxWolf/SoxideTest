@@ -1,0 +1,6 @@
+(
+    base_color: (0.62, 0.43, 0.15, 1.0),
+    metallic: 0.0,
+    roughness: 0.9,
+    double_sided: true,
+)
