@@ -1,0 +1,8 @@
+(
+    bus: "Effects",
+    space: Some((min_distance: 2.0, max_distance: 40.0)),
+    limit: (count: 1, per_entity: true),
+    root: (
+        plays: Clip(path: "sfx/door.wav"),
+    ),
+)

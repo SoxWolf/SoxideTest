@@ -1,0 +1,13 @@
+(
+    bus: "Ambience",
+    space: None,
+    fade_in: 1.0,
+    fade_out: 1.0,
+    root: (
+        modulations: [
+            (param: "indoors", steers: VolumeDb, curve: [(0.0, 0.0), (1.0, -14.0)]),
+            (param: "indoors", steers: Lowpass, curve: [(0.0, 20000.0), (1.0, 700.0)]),
+        ],
+        plays: Clip(path: "ambience/wind.ogg", looping: true, stream: true),
+    ),
+)
