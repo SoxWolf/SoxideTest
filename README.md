@@ -136,3 +136,10 @@ See [ray-tracing-demo/README.md](ray-tracing-demo/README.md).
 room with a radio behind a door, and music that follows the danger. Open
 `audio-demo/audio-demo.soxproj` in the editor and press Play. See
 [audio-demo/README.md](audio-demo/README.md).
+
+## Also here: the weather demo
+
+`weather-demo/` is a separate project with no Rust code: a square where it
+rains, storms, snows and clears up, with puddles, a shelter that stays dry
+and the shadows of the clouds. Open `weather-demo/weather-demo.soxproj` in
+the editor and press Play. See [weather-demo/README.md](weather-demo/README.md).
