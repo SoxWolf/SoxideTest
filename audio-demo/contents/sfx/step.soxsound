@@ -1,0 +1,43 @@
+(
+    bus: "Steps",
+    space: None,
+    root: (
+        volume_db: (-3.0, 0.0),
+        pitch: (-1.5, 1.5),
+        plays: Group(pick: Switch(group: "ground"), items: [
+            (
+                value: "grass",
+                node: (
+                    plays: Group(pick: Random(avoid: 1), items: [
+                        (node: (plays: Clip(path: "sfx/step_grass_1.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_grass_2.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_grass_3.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_grass_4.wav"))),
+                    ]),
+                ),
+            ),
+            (
+                value: "stone",
+                node: (
+                    plays: Group(pick: Random(avoid: 1), items: [
+                        (node: (plays: Clip(path: "sfx/step_stone_1.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_stone_2.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_stone_3.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_stone_4.wav"))),
+                    ]),
+                ),
+            ),
+            (
+                value: "wood",
+                node: (
+                    plays: Group(pick: Random(avoid: 1), items: [
+                        (node: (plays: Clip(path: "sfx/step_wood_1.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_wood_2.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_wood_3.wav"))),
+                        (node: (plays: Clip(path: "sfx/step_wood_4.wav"))),
+                    ]),
+                ),
+            ),
+        ]),
+    ),
+)

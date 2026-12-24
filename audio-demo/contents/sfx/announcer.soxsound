@@ -1,0 +1,9 @@
+(
+    bus: "Voice",
+    priority: 220,
+    space: None,
+    limit: (count: 1),
+    root: (
+        plays: Clip(path: "sfx/announcer.wav"),
+    ),
+)

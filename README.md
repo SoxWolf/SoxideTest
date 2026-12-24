@@ -129,3 +129,10 @@ the sun alone, a night market under two thousand lamps and a studio with
 lights that have a surface, with a key for each ray traced effect. Open
 `ray-tracing-demo/ray-tracing-demo.soxproj` in the editor and press Play.
 See [ray-tracing-demo/README.md](ray-tracing-demo/README.md).
+
+## Also here: the audio demo
+
+`audio-demo/` is a separate project with no Rust code: a hall that rings, a
+room with a radio behind a door, and music that follows the danger. Open
+`audio-demo/audio-demo.soxproj` in the editor and press Play. See
+[audio-demo/README.md](audio-demo/README.md).

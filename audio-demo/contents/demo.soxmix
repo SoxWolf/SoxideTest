@@ -1,0 +1,103 @@
+(
+    buses: [
+        (
+            name: "Master",
+        ),
+        (
+            name: "Music",
+            volume_db: -4.0,
+            effects: [
+                (effect: Compressor((threshold_db: -34.0, ratio: 6.0, attack_ms: 30.0, release_ms: 500.0, key: "Voice"))),
+            ],
+        ),
+        (
+            name: "Effects",
+        ),
+        (
+            name: "Steps",
+            parent: "Effects",
+            volume_db: -8.0,
+        ),
+        (
+            name: "Guns",
+            parent: "Effects",
+            effects: [
+                (effect: Compressor((threshold_db: -12.0, ratio: 3.0, attack_ms: 3.0, release_ms: 120.0))),
+            ],
+        ),
+        (
+            name: "Voice",
+            effects: [
+                (effect: Filter((kind: Highpass, hz: 260.0))),
+                (effect: Distortion((drive_db: 9.0, mix: 0.4, output_db: -6.0))),
+            ],
+            sends: [
+                (to: "Speaker echo", db: -14.0),
+            ],
+        ),
+        (
+            name: "Speaker echo",
+            effects: [
+                (effect: Delay((time_ms: 190.0, feedback: 0.3, lowpass_hz: 2600.0, mix: 1.0, ping_pong: true))),
+            ],
+        ),
+        (
+            name: "Ambience",
+            volume_db: -6.0,
+        ),
+        (
+            name: "Rooms",
+        ),
+    ],
+    params: [
+        (
+            name: "danger",
+            min: 0.0,
+            max: 100.0,
+            start: 0.0,
+            rise: 1.5,
+            fall: 3.0,
+        ),
+        (
+            name: "indoors",
+            min: 0.0,
+            max: 1.0,
+            start: 0.0,
+            rise: 0.4,
+            fall: 0.6,
+        ),
+    ],
+    switches: [
+        (
+            name: "ground",
+            values: ["grass", "stone", "wood"],
+            start: "grass",
+        ),
+    ],
+    states: [
+        (
+            name: "mood",
+            values: [
+                (name: "calm"),
+                (name: "fight"),
+            ],
+            start: "calm",
+        ),
+        (
+            name: "head",
+            values: [
+                (name: "in the air"),
+                (
+                    name: "under water",
+                    buses: [
+                        (bus: "Master", volume_db: -3.0, lowpass_hz: Some(500.0)),
+                    ],
+                ),
+            ],
+            start: "in the air",
+            fade: 0.4,
+        ),
+    ],
+    max_voices: 64,
+    ceiling_db: -0.5,
+)
