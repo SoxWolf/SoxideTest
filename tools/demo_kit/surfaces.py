@@ -238,6 +238,38 @@ def meadow(folder, name="meadow", metres=5.0, n=1024, seed=86):
     save(folder, name, color, 0.010 * tufts + 0.004 * blades, metres, 0.95)
 
 
+def hay(folder, name="hay", metres=1.0, n=768, seed=88):
+    """Pressed stalks, lying mostly one way."""
+    rng = np.random.default_rng(seed)
+    count = 5200
+    level, shade = Image.new("F", (n, n), 0.0), Image.new("F", (n, n), 0.45)
+    high, tone = ImageDraw.Draw(level), ImageDraw.Draw(shade)
+    for i in range(count):
+        x, y = rng.uniform(0, n, 2)
+        a, long = rng.normal(0, 0.45), rng.uniform(0.05, 0.16) * n
+        dx, dy, t = np.cos(a) * long, np.sin(a) * long, rng.uniform(0.55, 1.25)
+        for ox in (-n, 0, n):
+            for oy in (-n, 0, n):
+                line = (x + ox, y + oy, x + ox + dx, y + oy + dy)
+                if max(line[0], line[2]) > 0 and min(line[0], line[2]) < n and max(line[1], line[3]) > 0 and min(line[1], line[3]) < n:
+                    high.line(line, fill=0.35 + 0.65 * i / count, width=3)
+                    tone.line(line, fill=t * (0.65 + 0.35 * i / count), width=3)
+    level, shade = np.asarray(level, float), np.asarray(shade, float)
+    color = np.array([0.98, 0.80, 0.44]) * shade[..., None] * (1 + 0.07 * noise(n, seed, 5, 1.0))[..., None]
+    save(folder, name, color, 0.004 * level, metres, 0.95, 0.5 + 0.5 * smooth(level, 0.2, 0.8))
+
+
+def asphalt(folder, name="asphalt", metres=3.0, n=1024, seed=89):
+    """Rolled tar with its grit worn bare, and a few mended cracks."""
+    rng = np.random.default_rng(seed)
+    grit, coarse, worn = noise(n, seed, 330, 0.1), noise(n, seed + 1, 150, 0.4), noise(n, seed + 2, 5, 1.2)
+    which, edge = cells(rng.random((9, 2)), n, [noise(n, seed + k, 9, 1.0) * 0.03 for k in (3, 4)])
+    crack = (1 - smooth(edge, 0.0006, 0.0016)) * smooth(noise(n, seed + 6, 4, 1.0), 0.4, 0.9)
+    light = np.clip(0.33 + 0.045 * grit + 0.022 * coarse + 0.022 * worn, 0.08, 0.6)
+    color = np.array([1.0, 0.985, 0.955]) * (light * (1 - 0.6 * crack))[..., None]
+    save(folder, name, color, 0.0008 * grit + 0.0007 * coarse - 0.002 * crack, metres, 0.86 + 0.03 * grit - 0.04 * worn)
+
+
 def woven(folder, name="canvas", color=(0.70, 0.62, 0.47), metres=0.8, threads=150, n=512, seed=95):
     """Coarse cloth."""
     y, x = np.mgrid[0:n, 0:n] / n
@@ -281,6 +313,22 @@ def paper_label(path, title, lines, size=(640, 512)):
     for i, line in enumerate(lines):
         pen.text((w / 2, h * (0.63 + 0.12 * i)), line, ink, ImageFont.load_default(38), "mm")
     picture.save(path, quality=90)
+
+
+def race_banner(path, text, size=(1536, 216)):
+    """Cream cloth with red letters between chequered ends."""
+    w, h = size
+    picture = Image.new("RGB", size, (232, 220, 190))
+    pen, side = ImageDraw.Draw(picture), h // 6
+    for i in range(6):
+        for k in range(6):
+            for x in (k * side, w - (k + 1) * side):
+                pen.rectangle((x, i * side, x + side - 1, i * side + side - 1), fill=(28, 27, 28) if (i + k + (x > w / 2)) % 2 else (232, 220, 190))
+    for y in (h * 0.09, h * 0.91):
+        pen.line((6.3 * side, y, w - 6.3 * side, y), (150, 24, 20), 6)
+    pen.text((w / 2, h / 2), text, (150, 24, 20), ImageFont.load_default(128), "mm", stroke_width=3, stroke_fill=(150, 24, 20))
+    cloth = 1 + 0.02 * noise(2048, 9, 300, 0.3)[:h, :w, None]
+    Image.fromarray(np.uint8(np.clip(np.asarray(picture) * cloth, 0, 255))).save(path, quality=90)
 
 
 def lit_room(path, seed=5, size=(256, 384)):

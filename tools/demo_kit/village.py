@@ -11,7 +11,7 @@ from .shapes import UP, Mesh, along, turn, unit
 SIZES = {"masonry": 2.0, "cobbles": 2.0, "clay": 1.6, "iron": 0.6, "timber": 1.2, "planks": 2.0, "stone": 1.5,
          "earth": 4.0, "plaster": 3.0, "plaster 2": 3.0, "shutter": 1.6, "hills": 60.0, "sand": 3.0, "meadow": 5.0, "bark": 1.2,
          "canvas": 0.8, "blanket": 0.8, "hull paint": 1.2, "rope": 0.4,
-         "grey boards": 2.0, "floor tiles": 1.5, "straw floor": 3.0, "varnish": 1.2}
+         "grey boards": 2.0, "floor tiles": 1.5, "straw floor": 3.0, "varnish": 1.2, "hay": 1.0, "asphalt": 3.0, "floor concrete": 1.5}
 
 
 def mesh(seed=1):

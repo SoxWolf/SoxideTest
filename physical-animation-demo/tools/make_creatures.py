@@ -17,102 +17,36 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 from demo_kit import surfaces  # noqa: E402
+from demo_kit.actor import actor, cloth, looks  # noqa: E402
 from demo_kit.creature import Flesh, Rig, three_views  # noqa: E402
-from demo_kit.people import Person  # noqa: E402
 from demo_kit.scene import material  # noqa: E402
+from demo_kit.skin import slope  # noqa: E402
 from demo_kit.shapes import UP, Mesh, unit  # noqa: E402
 
 CONTENTS = HERE.parent / "contents"
 SIDES = (("l", 1), ("r", -1))
 
 
-def picture(name):
-    return f'Some("textures/{name}")'
-
-
 # --- The person ---------------------------------------------------------------
 
-# Bones of the demo, the MakeHuman ones they stand for (what hangs on those
-# comes along), and where they start and end: `(bone, head)` or `(bone, tail)`.
-SPINE = {"pelvis": (["root", "spine05"], None, "spine05", "spine05"), "spine_01": (["spine04", "spine03"], "pelvis", "spine04", "spine03"),
-         "spine_02": (["spine02", "spine01"], "spine_01", "spine02", "spine01"), "neck": (["neck01"], "spine_02", "neck01", "neck03"),
-         "head": (["head"], "neck", "head", "head")}
-LIMBS = {"clavicle": (["clavicle"], "spine_02", "clavicle", "shoulder01"), "upperarm": (["upperarm01"], "clavicle", "upperarm01", "upperarm02"),
-         "lowerarm": (["lowerarm01"], "upperarm", "lowerarm01", "lowerarm02"), "hand": (["wrist"], "lowerarm", "wrist", "finger3-1"),
-         "thigh": (["upperleg01"], "pelvis", "upperleg01", "upperleg02"), "calf": (["lowerleg01"], "thigh", "lowerleg01", "lowerleg02"),
-         "foot": (["foot"], "calf", "foot", "foot"), "ball": ([f"toe{i}-1" for i in range(1, 6)], "foot", "toe2-1", "toe2-3")}
 CLOTHES = {"overalls": "outfit_male_worksuit01", "shoes": "shoes_shoes03", "hair": "hair_short02", "eyes": "eyes_high-poly",
            "brows": "eyebrows_eyebrow006", "lashes": "eyelashes_eyelashes01"}
 
 
 def person(people):
-    someone = Person(people, {
+    rig = actor("person", people, {
         "macrodetails/caucasian-male-young": 1.0, "macrodetails/universal-male-young-averagemuscle-averageweight": 1.0,
         "macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions": 0.6,
-        "expression/units/caucasian/mouth-corner-puller": 0.25})
-    curl = {f"finger{f}-{k}.{s}": (way * bend, "z") for f in range(2, 6) for k, bend in ((1, 14), (2, 22), (3, 16)) for s, way in (("L", -1), ("R", 1))}
-    someone.pose({"upperarm01.L": (-41, "z"), "upperarm01.R": (41, "z"), "lowerarm01.L": (-14, "x"), "lowerarm01.R": (-14, "x"), **curl})
-
-    rig, groups = Rig("person"), {"root": []}
-    rig.bone("root", None, [0, 0, 0], [0, 0.1, 0])
-
-    def bone(name, bones, parent, first, last):
-        groups[name] = bones
-        head, tail = someone.bone_ends(first)[0], someone.bone_ends(last)[1]
-        rig.bone(name, parent or "root", head, tail)
-
-    for name, row in SPINE.items():
-        bone(name, *row)
-    for n, side in (("l", ".L"), ("r", ".R")):
-        for name, (bones, parent, first, last) in LIMBS.items():
-            bone(f"{name}_{n}", [b + side for b in bones], f"{parent}_{n}" if parent in LIMBS else parent, first + side, last + side)
-    carried = someone.carried_by(groups)
-
-    hidden = []
-    for name, piece in CLOTHES.items():
-        surface, covers, follows = someone.wear(piece, carried)
-        hidden += covers
-        if name == "eyes":
-            surface = surface.where(lambda uv: (uv[..., 0] < 0.87) | (uv[..., 1] > 0.13))
-        if name in ("overalls", "shoes"):
-            surface, follows = surface.finer_with(follows)
-        attach(rig, name, surface, follows)
-    skin, follows = someone.body(hidden).finer_with(carried)
-    attach(rig, "skin", skin, follows)
-
+        "expression/units/caucasian/mouth-corner-puller": 0.25}, CLOTHES)
     for n, s in SIDES:
         rig.idle(f"upperarm_{n}", [0, 0, 1], 2 * s, 1, 0.1)
         rig.idle(f"lowerarm_{n}", [1, 0, 0], -4, 1, 0.2)
     rig.idle("spine_02", [1, 0, 0], 1.5, 1)
     rig.idle("head", [0, 1, 0], 14, 1, 0.3)
     rig.write(CONTENTS / "meshes" / "person.glb")
-
-    out = CONTENTS / "textures"
-    out.mkdir(exist_ok=True)
-    photo = lambda name, to, size=1024: Image.open(people / "textures" / name).convert("RGB").resize((size, size), Image.LANCZOS).save(out / to, quality=88, subsampling=0)
-    photo("skin_young_caucasian_male.jpg", "skin.jpg", 2048)
-    photo("outfit_male_worksuit01.jpg", "overalls.jpg")
-    photo("outfit_male_worksuit01_normal.jpg", "overalls_normal.jpg")
-    photo("outfit_shoes03.jpg", "shoes.jpg", 512)
-    photo("eyes_brown.png", "eyes.jpg", 512)
-    surfaces.skin_grain(out / "skin_normal.jpg", 1024)
-    for name, file in (("hair", "hair_short02.png"), ("brows", "eyebrows_eyebrow006.png"), ("lashes", "eyelashes_eyelashes01.png")):
-        Image.open(people / "textures" / file).convert("RGBA").resize((512, 512), Image.LANCZOS).save(out / f"{name}.png")
-    make = lambda name, color=(1, 1, 1), rough=0.8, **more: material(CONTENTS / "materials", name, color, rough=rough, **more)
-    make("skin", (0.92, 0.80, 0.74), 0.55, base_color_texture=picture("skin.jpg"), normal_texture=picture("skin_normal.jpg"))
-    make("overalls", (0.62, 0.70, 0.86), 0.9, base_color_texture=picture("overalls.jpg"), normal_texture=picture("overalls_normal.jpg"))
-    make("shoes", (1, 1, 1), 0.6, base_color_texture=picture("shoes.jpg"))
-    make("eyes", (1, 1, 1), 0.12, base_color_texture=picture("eyes.jpg"))
-    cut = {"blend_mode": "Mask", "alpha_cutoff": "0.4", "double_sided": "true"}
-    make("hair", (0.62, 0.45, 0.33), 0.55, base_color_texture=picture("hair.png"), **cut)
-    soft = {"blend_mode": "Blend", "double_sided": "true"}
-    make("brows", (0.30, 0.20, 0.14, 0.85), 0.8, base_color_texture=picture("brows.png"), **soft)
-    make("lashes", (0.2, 0.15, 0.12), 0.8, base_color_texture=picture("lashes.png"), **soft)
-
-
-def attach(rig, name, surface, follows):
-    (points, normals, uvs, faces), behind = surface.corners(name, {})
-    rig.add(name, points, normals, uvs, faces, follows[behind])
+    looks(CONTENTS, people)
+    cloth(CONTENTS, people, "overalls", "outfit_male_worksuit01.jpg", (0.62, 0.70, 0.86))
+    cloth(CONTENTS, people, "shoes", "outfit_shoes03.jpg", rough=0.6, size=512)
 
 
 # --- The dog --------------------------------------------------------------------
@@ -310,7 +244,7 @@ def spider():
 def onto(flesh, p):
     """The point of the skin next to `p`."""
     for _ in range(4):
-        p = p - flesh.slope(p[None])[0] * flesh.field(p[None])[0]
+        p = p - slope(flesh.field, p[None])[0] * flesh.field(p[None])[0]
     return p
 
 

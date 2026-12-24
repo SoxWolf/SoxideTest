@@ -28,6 +28,7 @@ fn update(dt) {
 
     let me = find_by_name("Player");
     let car = vehicle_of(me);
+    move_body(me, car);
     if car == 0 {
         top_rpm = 6500.0;
         let near = vehicle_near(me, 2.5);
@@ -40,6 +41,14 @@ fn update(dt) {
     if key_just_pressed("r") { vehicle_upright(car); }
     top_rpm = top_rpm.max(vehicle_rpm(car));
     dashboard(car, vehicle_rpm(car) / top_rpm);
+}
+
+// The body of the player runs, stands or sits at the wheel.
+fn move_body(me, car) {
+    let going = mover_velocity(me);
+    let clip = if car != 0 { "sit" } else if going[0] ** 2.0 + going[2] ** 2.0 > 1.0 { "jog" } else { "idle" };
+    let body = find_by_name("Player body");
+    if anim_clip(body) != clip { anim_play(body, clip); }
 }
 
 fn name_of(vehicle) {

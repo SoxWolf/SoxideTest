@@ -151,3 +151,11 @@ paint, a portrait with skin and hair, and a table of glass, with a key to
 compare them with plain materials. Open
 `materials-demo/materials-demo.soxproj` in the editor and press Play. See
 [materials-demo/README.md](materials-demo/README.md).
+
+## Also here: the vehicles demo
+
+`vehicles-demo/` is a separate project with no Rust code: a race in a valley,
+with a coupe, a kart, a buggy and a truck with its trailer to drive, and a
+white car that goes around by itself. Open
+`vehicles-demo/vehicles-demo.soxproj` in the editor and press Play. See
+[vehicles-demo/README.md](vehicles-demo/README.md).

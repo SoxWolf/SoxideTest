@@ -10,6 +10,7 @@ import struct
 import numpy as np
 
 from .shapes import UP, unit
+from .skin import surface
 
 
 # --- Turns as (x, y, z, w) ---------------------------------------------------
@@ -46,7 +47,7 @@ def up_along(d):
 class Rig:
     def __init__(self, name):
         self.name, self.bones, self.index, self.ends = name, [], {}, {}
-        self.parts, self.sway = {}, []
+        self.parts, self.sway, self.clips = {}, [], []
 
     def bone(self, name, parent, at, to):
         at, to = np.array(at, float), np.array(to, float)
@@ -57,6 +58,11 @@ class Rig:
     def idle(self, name, axis, degrees, speed=1, phase=0.0):
         """Sway a bone about a world axis, `speed` times per loop."""
         self.sway.append((name, axis, degrees, speed, phase))
+
+    def clip(self, name, seconds, pose, keys=33):
+        """A movement of its own: `pose` gives a `poses.Pose` for every share
+        of its time, 0 to 1."""
+        self.clips.append((name, seconds, keys, pose))
 
     def add(self, material, points, normals, uvs, faces, follows):
         """Part of the skin; `follows`: one row a point, one column a bone."""
@@ -115,12 +121,15 @@ class Rig:
                 "POSITION": put(column(0, "<f4"), "VEC3", 5126, 34962, True), "NORMAL": put(column(1, "<f4"), "VEC3", 5126, 34962),
                 "TEXCOORD_0": put(column(2, "<f4"), "VEC2", 5126, 34962), "JOINTS_0": put(column(4, "<u2"), "VEC4", 5123, 34962),
                 "WEIGHTS_0": put(column(5, "<f4"), "VEC4", 5126, 34962)}, "indices": put(faces, "SCALAR", 5125, 34963)})
-        samplers, channels = self.idle_motion(put, np.linspace(0, seconds, keys, dtype="<f4"), seconds)
+        animations = [self.motion(put, *clip) for clip in self.clips]
+        if self.sway:
+            samplers, channels = self.idle_motion(put, np.linspace(0, seconds, keys, dtype="<f4"), seconds)
+            animations.insert(0, {"name": "idle", "samplers": samplers, "channels": channels})
         gltf = {"asset": {"version": "2.0", "generator": "demo_kit"}, "scene": 0, "scenes": [{"nodes": [0, len(nodes) - 1]}], "nodes": nodes,
                 "meshes": [{"name": self.name, "primitives": primitives}], "materials": [{"name": m} for m in self.parts],
                 "skins": [{"joints": list(range(len(self.bones))), "skeleton": 0,
                            "inverseBindMatrices": put(np.array(binds, "<f4").reshape(-1, 16), "MAT4", 5126)}],
-                "animations": [{"name": "idle", "samplers": samplers, "channels": channels}],
+                "animations": animations,
                 "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(blob) + -len(blob) % 4}]}
         blob.extend(b"\0" * (-len(blob) % 4))
         text = json.dumps(gltf, separators=(",", ":")).encode()
@@ -129,6 +138,29 @@ class Rig:
         path.write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(blob)) + struct.pack("<II", len(text), 0x4E4F534A) + text
                          + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob))
         print(f"{path.stem}: {len(self.bones)} joints, {sum(len(p[0]) for ps in self.parts.values() for p in ps)} points")
+
+    def motion(self, put, name, seconds, keys, pose):
+        """Clip as glTF: turns of the bones it moves, and where the root goes."""
+        shares = np.linspace(0, 1, keys)
+        poses = [pose(t) for t in shares]
+        clock = put((shares * seconds).astype("<f4"), "SCALAR", 5126, None, True)
+        samplers, channels = [], []
+
+        def channel(node, path, rows, kind):
+            samplers.append({"input": clock, "output": put(np.array(rows, "<f4"), kind, 5126)})
+            channels.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": path}})
+
+        still = np.array([0, 0, 0, 1.0])
+        for i, (bone, up, at, q) in enumerate(self.bones):
+            above = self.bones[up][3] if up is not None else still
+            rows = [mul(inverse(above), mul(p.turns.get(bone, still), q)) for p in poses]
+            # The short way from key to key.
+            for k in range(1, keys):
+                rows[k] = rows[k] if rows[k] @ rows[k - 1] >= 0 else -rows[k]
+            channel(i, "rotation", rows, "VEC4")
+        # Bone 0 is the root, and nothing turns it.
+        channel(0, "translation", [self.bones[0][2] + p.moved for p in poses], "VEC3")
+        return {"name": name, "samplers": samplers, "channels": channels}
 
     def idle_motion(self, put, times, seconds):
         clock = put(times, "SCALAR", 5126, None, True)
@@ -185,52 +217,10 @@ class Flesh:
         return out
 
     def skin(self, cell=0.008):
-        """Points, normals and triangles of the surface (surface nets)."""
+        """Points, normals and triangles of the surface."""
         low = np.min([np.minimum(l[1], l[2]) - max(l[3], l[4]) * max(l[5], 1) for l in self.lumps], 0) - 3 * cell
         high = np.max([np.maximum(l[1], l[2]) + max(l[3], l[4]) * max(l[5], 1) for l in self.lumps], 0) + 3 * cell
-        n = np.ceil((high - low) / cell).astype(int) + 1
-        axes = [low[i] + np.arange(n[i]) * cell for i in range(3)]
-        values = np.concatenate([self.field(np.stack(np.meshgrid(axes[0][i:i + 24], axes[1], axes[2], indexing="ij"), -1)) for i in range(0, n[0], 24)])
-        inside = values < 0
-        corners = [(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
-        cut = lambda a, o: a[tuple(slice(o[d], a.shape[d] - 1 + o[d]) for d in range(3))]
-        count = sum(cut(inside, o).astype(int) for o in corners)
-        cells = np.argwhere((count > 0) & (count < 8))
-        number = np.full(count.shape, -1)
-        number[tuple(cells.T)] = np.arange(len(cells))
-        total, hits = np.zeros((len(cells), 3)), np.zeros(len(cells))
-        for o in corners:
-            for d in range(3):
-                if o[d]:
-                    continue
-                e = list(o)
-                e[d] = 1
-                va, vb = values[tuple((cells + o).T)], values[tuple((cells + e).T)]
-                crossing = (va < 0) != (vb < 0)
-                t = np.where(crossing, va / np.where(crossing, va - vb, 1), 0)
-                spot = np.tile(np.array(o, float), (len(cells), 1))
-                spot[:, d] = t
-                total += spot * crossing[:, None]
-                hits += crossing
-        points = low + (cells + total / hits[:, None]) * cell
-        faces = []
-        for d in range(3):
-            u, v = (d + 1) % 3, (d + 2) % 3
-            step = np.eye(3, dtype=int)
-            a = inside[tuple(slice(0, -1) if i == d else slice(1, -1) for i in range(3))]
-            b = inside[tuple(slice(1, None) if i == d else slice(1, -1) for i in range(3))]
-            for way, mask in ((1, a & ~b), (-1, ~a & b)):
-                at = np.argwhere(mask) + step[u] + step[v]
-                ring = [number[tuple((at - o).T)] for o in (step[u] + step[v], step[v], 0 * step[0], step[u])][::way]
-                faces += [np.stack([ring[0], ring[1], ring[2]], 1), np.stack([ring[0], ring[2], ring[3]], 1)]
-        faces = np.concatenate(faces)
-        for _ in range(2):
-            g = self.slope(points)
-            points = points - g * self.field(points)[:, None]
-        return points, self.slope(points), faces
-
-    def slope(self, p, h=1e-3):
-        return unit(np.stack([self.field(p + h * e) - self.field(p - h * e) for e in np.eye(3)], -1))
+        return surface(self.field, low, high, cell)
 
     def follows(self, points, soft=0.022):
         """Each point goes with the bones it is close to, and their neighbors."""

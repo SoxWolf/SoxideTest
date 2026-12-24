@@ -1,5 +1,7 @@
 const TIMEOUT = 240;
-const WINDOW = [640, 360];
+// No pictures here: after the first one every frame is drawn, which takes
+// long. They are in look.rhai.
+const WINDOW = [160, 90];
 
 fn setup() {
     wait_until(|| mover_grounded(entity("Player")), 3);
@@ -18,7 +20,6 @@ fn test_walks_to_the_car_and_drives_off() {
     press("w");
     wait_until(|| vehicle_near(entity("Player"), 1.5) == car, 4);
     release("w");
-    screenshot("on_foot");
     tap("e");
     wait_until(|| vehicle_of(entity("Player")) == car, 1);
     press("w");
@@ -40,7 +41,6 @@ fn drives_and_stops(name, turning) {
     note(name + ": " + vehicle_speed(car) + " m/s after 3 s");
     check(vehicle_speed(car) > 4.0, name + " gets going");
     if turning { press("a"); wait(1); release("a"); }
-    screenshot(name.to_lower());
     release("w");
     press("space");
     wait_until(|| abs(vehicle_speed(car)) < 0.5, 12);

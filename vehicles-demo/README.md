@@ -1,8 +1,10 @@
 # Vehicles demo
 
-A small Soxide project to try cars and other vehicles: a paddock with a red
-car, a kart, a buggy and a truck that pulls a trailer, a track of about 600 m
-around it on which a white car drives by itself, and hills in between.
+A small Soxide project to try cars and other vehicles, on the day of the
+"Coppa Soxide" in a valley full of trees: a paddock with a red coupe of the
+sixties, a kart, a buggy and a farm truck that pulls a trailer of hay; a track
+of about 600 m around it, on which a white car drives by itself; a workshop
+and a village beside it.
 
 It needs an engine with the plugin `vehicles`. It is opened with the engine's
 editor. From the engine's folder:
@@ -30,9 +32,10 @@ handbrake, `Y` to get in and out, right stick to look.
 
 ## What to try
 
-- In the paddock: the pile of crates, the cones, the sleepers and the kerb for
-  the suspension, the ramp, and the sheet of ice, where the handbrake turns
-  the car around.
+- In the paddock: the pile of crates, the cones, the sleepers and the stone
+  platform for the suspension, the ramp, and the wet skid pan, where the
+  handbrake turns the car around.
+- The bales of hay on the outside of the bends: they give way.
 - The buggy on the bumpy ground north-west of the paddock.
 - The truck with its trailer, forwards and backwards.
 - The white car will get in your way. It can be driven as well.
@@ -43,10 +46,17 @@ Every vehicle is one text file in `contents/entities/`: engine, gears, springs
 and tires are a few named numbers. Select a vehicle in the editor to see its
 wheels, how far they travel and what each one carries.
 
-`tools/make_track.py` (numpy, Pillow) writes the meshes, the land and the
-scene. It leaves the files in `contents/entities/` alone once they exist.
+The scripts in `tools/` (numpy, Pillow) write the rest, with the help of the
+modules in [`../tools/demo_kit`](../tools/demo_kit):
 
-`tests/driving.rhai` drives all of them, `tests/laps.rhai` watches the white car:
+- `make_track.py` writes the vehicles, the land, the road, the buildings, the
+  plants and the scene. With `--scene` it leaves the textures as they are,
+  which is faster.
+- `make_people.py <folder>` writes the driver and the mechanic. The folder
+  holds the data of MakeHuman, see [CREDITS.md](CREDITS.md).
+
+`tests/driving.rhai` drives all of them, `tests/laps.rhai` watches the white
+car, `tests/look.rhai` takes the pictures:
 
 ```sh
 cargo run -p soxide-editor -- test ../SoxideTest/vehicles-demo

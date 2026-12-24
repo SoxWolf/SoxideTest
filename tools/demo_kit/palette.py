@@ -14,7 +14,7 @@ PHOTOGRAPHS = Path(__file__).resolve().parent.parent.parent / "weather-demo" / "
 
 DRAWN = {"cobbles": surfaces.cobbles, "masonry": surfaces.masonry, "clay": surfaces.fired_clay, "iron": surfaces.forged_iron,
          "earth": surfaces.earth, "stone": surfaces.hewn_stone, "hills": surfaces.wooded_hills, "sand": surfaces.sand,
-         "meadow": surfaces.meadow, "canvas": surfaces.woven}
+         "meadow": surfaces.meadow, "hay": surfaces.hay, "asphalt": surfaces.asphalt, "canvas": surfaces.woven}
 GLOW = {"emissive": "(2.6, 1.9, 1.2)", "emissive_texture": 'Some("textures/room_color.jpg")'}
 BOTH_SIDES = {"double_sided": "true"}
 
@@ -50,6 +50,25 @@ MATERIALS = {
     "machine green": dict(color=(0.05, 0.13, 0.09), rough=0.42), "machine grey": dict(color=(0.22, 0.23, 0.24), rough=0.45, metal=0.6),
     "varnish": dict(color=(0.50, 0.28, 0.15), surface="beam", rough=0.35), "candle": dict(color=(0.80, 0.70, 0.50), rough=0.6, emissive="(0.25, 0.14, 0.05)"),
     "dial": dict(color=(0.3, 0.2, 0.1), rough=0.3, emissive="(1.6, 0.9, 0.35)"), "daylight": dict(color=(0.1, 0.1, 0.1), rough=0.3, emissive="(2.2, 2.7, 3.4)"),
+    "hay": dict(surface="hay"), "asphalt": dict(surface="asphalt"),
+    "road paint": dict(color=(0.72, 0.71, 0.67), rough=0.7), "kerb red": dict(color=(0.50, 0.045, 0.035), rough=0.65),
+    "wet concrete": dict(color=(0.075, 0.115, 0.14), rough=0.05), "floor concrete": dict(color=(0.55, 0.54, 0.52), surface="stone"),
+    "cone": dict(color=(0.75, 0.10, 0.01), rough=0.55), "tyre white": dict(color=(0.62, 0.61, 0.58), rough=0.8),
+    # Vehicles
+    "paint red": dict(color=(0.42, 0.012, 0.012), rough=0.16), "paint cream": dict(color=(0.74, 0.67, 0.50), rough=0.18),
+    "paint blue": dict(color=(0.02, 0.09, 0.26), rough=0.18), "paint orange": dict(color=(0.72, 0.17, 0.015), rough=0.16),
+    "paint green": dict(color=(0.03, 0.12, 0.07), rough=0.2), "paint white": dict(color=(0.80, 0.79, 0.75), rough=0.22),
+    "paint yellow": dict(color=(0.75, 0.42, 0.02), rough=0.2), "paint black": dict(color=(0.014, 0.014, 0.016), rough=0.25),
+    "window": dict(color=(0.012, 0.018, 0.02), rough=0.03), "screen": dict(color=(0.55, 0.65, 0.68, 0.16), rough=0.03, blend_mode="Blend", **BOTH_SIDES),
+    "chrome": dict(color=(0.86, 0.87, 0.88), rough=0.07, metal=1.0), "alloy": dict(color=(0.60, 0.61, 0.62), rough=0.32, metal=1.0),
+    "frame metal": dict(color=(0.30, 0.31, 0.33), rough=0.35, metal=0.9), "iron dark": dict(color=(0.035, 0.035, 0.038), rough=0.5, metal=0.5),
+    "rubber": dict(color=(0.022, 0.022, 0.023), rough=0.82), "leather": dict(color=(0.035, 0.022, 0.016), rough=0.55),
+    "resin": dict(color=(0.05, 0.05, 0.055), rough=0.35), "gap": dict(color=(0.006, 0.006, 0.006), rough=0.7),
+    "trim": dict(color=(0.02, 0.02, 0.022), rough=0.45), "mirror": dict(color=(0.9, 0.92, 0.94), rough=0.02, metal=1.0),
+    "lamp": dict(color=(0.80, 0.80, 0.76), rough=0.08, emissive="(0.9, 0.85, 0.7)"), "lamp yellow": dict(color=(0.85, 0.62, 0.10), rough=0.08, emissive="(0.7, 0.42, 0.03)"),
+    "tail lamp": dict(color=(0.45, 0.01, 0.01), rough=0.1, emissive="(0.55, 0.01, 0.005)"), "amber": dict(color=(0.75, 0.25, 0.01), rough=0.1, emissive="(0.15, 0.045, 0.0)"),
+    "helmet": dict(color=(0.80, 0.77, 0.68), rough=0.2),
+    "tank": dict(color=(0.70, 0.62, 0.42), rough=0.35),
     "rocket red": dict(color=(0.55, 0.03, 0.025), rough=0.3), "rocket white": dict(color=(0.80, 0.78, 0.73), rough=0.35),
 }
 
