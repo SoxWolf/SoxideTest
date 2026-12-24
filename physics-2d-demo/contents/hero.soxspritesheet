@@ -1,0 +1,10 @@
+(
+    texture: "hero.png",
+    grid: (cell: (16, 16)),
+    clips: [
+        (name: "idle", frames: [0, 1], fps: 2.0),
+        (name: "run", frames: [2, 3, 4, 5], fps: 10.0, events: [(0, "step"), (2, "step")]),
+        (name: "jump", frames: [6]),
+        (name: "fall", frames: [7]),
+    ],
+)

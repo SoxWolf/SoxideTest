@@ -1,0 +1,7 @@
+(
+    name: "crate",
+    transform2d: Some((translation: (0.0, 0.0), rotation: 0.0, scale: (1.0, 1.0), z: 0.2)),
+    sprite: Some((texture_path: "things.png", region: Some((x: 0, y: 0, w: 16, h: 16)), anchor: (0.5, 0.5), color: (1.0, 1.0, 1.0, 1.0))),
+    rigid_body2d: Some((mass: 1.0)),
+    collider2d: Some((shape: Box(half_extents: (0.5, 0.5)), friction: 0.6)),
+)

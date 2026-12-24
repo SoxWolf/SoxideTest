@@ -1,0 +1,34 @@
+(
+    texture: "tiles.png",
+    grid: (cell: (16, 16)),
+    tiles: {
+        0: (collision: Solid),
+        1: (collision: Solid),
+        2: (collision: Solid),
+        3: (collision: Solid),
+        4: (collision: Solid),
+        5: (collision: Solid),
+        6: (collision: Solid),
+        7: (collision: Solid),
+        8: (collision: Solid),
+        9: (collision: Solid),
+        10: (collision: Solid),
+        11: (collision: Solid),
+        12: (collision: Solid),
+        13: (collision: Solid),
+        14: (collision: Solid),
+        15: (collision: Solid),
+        16: (collision: OneWay),
+        21: (tag: "lava", animation: Some((frames: [21, 22, 23], fps: 5.0))),
+        // Height of the ground at the left and right side of the tile.
+        26: (collision: Slope(left: 0.0, right: 1.0)),
+        27: (collision: Slope(left: 0.0, right: 0.5)),
+        28: (collision: Slope(left: 0.5, right: 1.0)),
+    },
+    autotiles: [
+        (
+            name: "ground",
+            tiles: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15),
+        ),
+    ],
+)

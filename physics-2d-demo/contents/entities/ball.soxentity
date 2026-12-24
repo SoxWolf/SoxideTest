@@ -1,0 +1,7 @@
+(
+    name: "ball",
+    transform2d: Some((translation: (0.0, 0.0), rotation: 0.0, scale: (1.0, 1.0), z: 0.3)),
+    sprite: Some((texture_path: "things.png", region: Some((x: 16, y: 0, w: 16, h: 16)), size: Some((0.5, 0.5)), anchor: (0.5, 0.5), color: (1.0, 1.0, 1.0, 1.0))),
+    rigid_body2d: Some((mass: 0.4, angular_damping: 0.3)),
+    collider2d: Some((shape: Circle(radius: 0.25), restitution: 0.6)),
+)

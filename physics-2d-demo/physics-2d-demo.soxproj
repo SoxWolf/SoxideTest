@@ -1,0 +1,13 @@
+(
+    name: "physics-2d-demo",
+    version: "0.1.0",
+    contents_path: "contents",
+    default_scene: Some("scenes/playground.soxscene"),
+    window: (
+        title: "Soxide 2D Physics",
+        width: 1600,
+        height: 900,
+        resizable: true,
+        vsync: true,
+    ),
+)
