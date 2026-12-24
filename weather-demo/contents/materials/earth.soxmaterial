@@ -1,5 +1,9 @@
 (
-    base_color: (0.2, 0.17, 0.1, 1.0),
-    metallic: 0.0,
-    roughness: 0.95,
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/earth_color.jpg"),
+    normal_texture: Some("textures/earth_normal.jpg"),
+    metallic_roughness_texture: Some("textures/earth_orm.jpg"),
+    occlusion_texture: Some("textures/earth_orm.jpg"),
 )

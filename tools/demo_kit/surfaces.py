@@ -1,0 +1,241 @@
+"""Pictures of materials: color, normal and "orm" (occlusion, roughness, metal).
+
+Everything repeats without a seam. A surface starts as a height field in
+metres; the normal map and the shade in its joints follow from that. Scanned
+surfaces are brought into the same three pictures with `scanned`.
+"""
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+
+def smooth(x, low=0.0, high=1.0):
+    t = np.clip((x - low) / (high - low), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def blur(field, pixels):
+    """Gaussian, across the edges of the picture."""
+    f = [np.fft.fftfreq(n) for n in field.shape]
+    keep = np.exp(-2 * (np.pi * pixels) ** 2 * (f[0][:, None] ** 2 + f[1][None] ** 2))
+    return np.fft.ifft2(np.fft.fft2(field) * keep).real
+
+
+def noise(n, seed, waves, fade=1.0):
+    """Noise from about `waves` bumps per side down to single pixels, mean 0
+    and deviation 1. A higher `fade` leaves less of the fine grain."""
+    rng = np.random.default_rng(seed)
+    fy, fx = np.meshgrid(np.fft.fftfreq(n) * n, np.fft.fftfreq(n) * n, indexing="ij")
+    f = np.hypot(fx, fy)
+    strength = np.where(f < 0.5, 0, 1 / (1 + (f / waves) ** 2) ** ((1 + fade) / 2))
+    out = np.fft.ifft2(np.fft.fft2(rng.standard_normal((n, n))) * strength).real
+    return (out - out.mean()) / out.std()
+
+
+def cells(points, n, warp=(0.0, 0.0), stretch=(1.0, 1.0)):
+    """For every pixel the nearest of `points` (x, y in 0..1) and how far it
+    is from the border to the next one."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    x, y = x + warp[0], y + warp[1]
+    near, second = np.full((n, n), 9.0), np.full((n, n), 9.0)
+    which = np.zeros((n, n), int)
+    for i, (px, py) in enumerate(points):
+        dx, dy = (x - px + 0.5) % 1 - 0.5, (y - py + 0.5) % 1 - 0.5
+        d = np.hypot(dx * stretch[0], dy * stretch[1])
+        closer = d < near
+        second = np.where(closer, near, np.minimum(second, d))
+        which = np.where(closer, i, which)
+        near = np.where(closer, d, near)
+    return which, (second - near) / 2
+
+
+def courses(n, rows, seed, lengths, warp):
+    """Stones in rows of different height, like a wall: which stone, and how
+    far its edge is, in shares of the picture."""
+    rng = np.random.default_rng(seed)
+    y, x = np.mgrid[0:n, 0:n] / n
+    x, y = (x + warp[0]) % 1, (y + warp[1]) % 1
+    tall = rng.uniform(0.75, 1.3, rows)
+    lines = np.concatenate([[0], np.cumsum(tall / tall.sum())])
+    row = np.clip(np.searchsorted(lines, y, "right") - 1, 0, rows - 1)
+    which, edge = np.zeros((n, n), int), np.zeros((n, n))
+    first = 0
+    for r in range(rows):
+        here = row == r
+        wide = rng.uniform(*lengths, 40)
+        wide = wide[:max(2, int(np.searchsorted(np.cumsum(wide), 1.0)))]
+        ends = np.concatenate([[0], np.cumsum(wide / wide.sum())])
+        along = (x[here] + rng.random()) % 1
+        k = np.clip(np.searchsorted(ends, along, "right") - 1, 0, len(wide) - 1)
+        which[here] = first + k
+        dx = np.minimum(along - ends[k], ends[k + 1] - along)
+        dy = np.minimum(y[here] - lines[r], lines[r + 1] - y[here])
+        round_ = 0.02  # corners
+        edge[here] = round_ - np.hypot(np.maximum(round_ - dx, 0), np.maximum(round_ - dy, 0)) \
+            + np.maximum(np.minimum(dx, dy) - round_, 0)
+        first += len(wide)
+    return which, edge
+
+
+def save(folder, name, color, height, metres, rough, occlusion=1.0, metal=0.0, quality=90):
+    """`color` in 0..1 as seen on screen, `height` in metres."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    n = height.shape[0]
+    step = metres / n
+    dx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) / (2 * step)
+    dy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) / (2 * step)
+    normal = np.stack([-dx, dy, np.ones_like(dx)], -1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    orm = np.stack([np.broadcast_to(np.asarray(c, float), height.shape) for c in (occlusion, rough, metal)], -1)
+    for kind, data in (("color", color), ("normal", normal * 0.5 + 0.5), ("orm", orm)):
+        picture = Image.fromarray(np.uint8(np.clip(data, 0, 1) * 255 + 0.5))
+        picture.save(folder / f"{name}_{kind}.jpg", quality=quality, subsampling=0)
+
+
+def scanned(folder, name, color, normal, orm, size=1024, turn=False):
+    """A photographed surface. `turn` lays its grain along V."""
+    for kind, picture in (("color", color), ("normal", normal), ("orm", orm)):
+        picture = Image.open(picture).convert("RGB").resize((size, size), Image.LANCZOS)
+        if turn:
+            picture = picture.transpose(Image.ROTATE_90)
+            if kind == "normal":
+                r, g, b = picture.split()
+                picture = Image.merge("RGB", (g.point(lambda v: 255 - v), r, b))
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        picture.save(Path(folder) / f"{name}_{kind}.jpg", quality=90, subsampling=0)
+
+
+def tones(palette, which, seed, spread=0.1):
+    """A color of `palette` for every stone, each a little lighter or darker."""
+    rng = np.random.default_rng(seed)
+    count = which.max() + 1
+    base = np.array(palette, float)[rng.integers(0, len(palette), count)]
+    return (base * (1 + rng.normal(0, spread, (count, 1))))[which]
+
+
+def cobbles(folder, name="cobbles", metres=2.0, per_side=17, n=1024, seed=4):
+    """Split porphyry cubes in wavy rows with sand and moss between."""
+    rng = np.random.default_rng(seed)
+    points = [((i + 0.5 * (j % 2) + rng.uniform(-0.17, 0.17)) / per_side,
+               (j + 0.5 + rng.uniform(-0.12, 0.12)) / (per_side + 1))
+              for j in range(per_side + 1) for i in range(per_side)]
+    warp = [noise(n, seed + k, 5, 2) * 0.004 + noise(n, seed + 7 + k, 60, 1) * 0.0009 for k in (1, 2)]
+    which, edge = cells(points, n, warp)
+    edge *= metres
+    count = which.max() + 1
+    y, x = np.mgrid[0:n, 0:n] / n
+    px, py = np.array(points).T
+    lean = rng.normal(0, 0.055, (count, 2))
+    dx, dy = ((x - px[which] + 0.5) % 1 - 0.5) * metres, ((y - py[which] + 0.5) % 1 - 0.5) * metres
+    top = smooth(edge, 0.002, 0.03)
+    split = noise(n, seed + 3, 40, 0.9)
+    height = 0.019 * top ** 0.6 + top * (rng.normal(0, 0.0022, count)[which] + lean[which, 0] * dx
+                                         + lean[which, 1] * dy + 0.0011 * split)
+    joint = 1 - smooth(edge, 0.003, 0.009)
+    height += joint * 0.0012 * noise(n, seed + 5, 200, 0.4)
+    stone = tones([(0.43, 0.40, 0.38), (0.36, 0.35, 0.35), (0.47, 0.39, 0.35), (0.40, 0.35, 0.34),
+                   (0.50, 0.46, 0.42)], which, seed, 0.13)
+    stone = stone * (1 + 0.09 * split + 0.05 * noise(n, seed + 6, 200, 0.2))[..., None]
+    moss = smooth(noise(n, seed + 8, 4, 1.5), 0.2, 1.4)[..., None]
+    sand = np.array([0.20, 0.175, 0.145]) * (1 - moss) + np.array([0.15, 0.17, 0.085]) * moss
+    sand = sand * (1 + 0.2 * noise(n, seed + 9, 200, 0.3))[..., None]
+    color = stone + (sand - stone) * joint[..., None]
+    occlusion = np.clip(1 - 26 * np.maximum(blur(height, 9) - height, 0), 0.25, 1)
+    save(folder, name, color, height, metres, 0.62 + 0.06 * split + 0.3 * joint, occlusion)
+
+
+def masonry(folder, name="masonry", metres=2.0, rows=8, n=1024, seed=21):
+    """Rough blocks of local stone laid in rows, with light mortar."""
+    warp = [noise(n, seed + k, 7, 1.6) * 0.004 + noise(n, seed + 7 + k, 70, 0.9) * 0.0012 for k in (1, 2)]
+    which, edge = courses(n, rows, seed, (0.13, 0.34), warp)
+    edge *= metres
+    rng = np.random.default_rng(seed)
+    chips = noise(n, seed + 3, 18, 0.9)
+    top = smooth(edge, 0.006, 0.03)
+    height = 0.02 * top + top * (rng.normal(0, 0.004, which.max() + 1)[which] + 0.0028 * chips)
+    mortar = 1 - smooth(edge, 0.007, 0.014)
+    height += mortar * 0.0012 * noise(n, seed + 5, 150, 0.5)
+    stone = tones([(0.52, 0.48, 0.42), (0.45, 0.43, 0.40), (0.58, 0.52, 0.43), (0.40, 0.38, 0.36),
+                   (0.50, 0.43, 0.36)], which, seed + 1, 0.11)
+    stone = stone * (1 + 0.10 * chips + 0.05 * noise(n, seed + 6, 160, 0.3))[..., None]
+    lime = np.array([0.56, 0.53, 0.47]) * (1 + 0.08 * noise(n, seed + 9, 90, 0.5))[..., None]
+    color = stone + (lime - stone) * mortar[..., None]
+    color = color * (1 - 0.12 * smooth(noise(n, seed + 11, 3, 1.5), 0, 1.6))[..., None]
+    occlusion = np.clip(1 - 18 * np.maximum(blur(height, 10) - height, 0), 0.3, 1)
+    save(folder, name, color, height, metres, 0.86 + 0.04 * chips, occlusion)
+
+
+def fired_clay(folder, name="clay", metres=1.6, patches=8, n=1024, seed=33):
+    """Clay of different firings in a chessboard of patches: every roof tile
+    takes its color from another one."""
+    rng = np.random.default_rng(seed)
+    y, x = np.mgrid[0:n, 0:n] * patches // n
+    which = y * patches + x
+    color = tones([(0.52, 0.31, 0.22), (0.45, 0.26, 0.19), (0.58, 0.38, 0.27), (0.38, 0.24, 0.19),
+                   (0.50, 0.35, 0.26)], which, seed, 0.12)
+    grain, spots = noise(n, seed + 1, 30, 0.7), noise(n, seed + 2, 12, 1.2)
+    lichen = smooth(spots, 1.1, 2.2)[..., None] * 0.6
+    color = color * (1 + 0.10 * grain)[..., None]
+    color = color + (np.array([0.45, 0.43, 0.33]) - color) * lichen
+    color = color * (1 - 0.25 * smooth(noise(n, seed + 3, 9, 1.3), 0.5, 2.0))[..., None]
+    save(folder, name, color, 0.0009 * grain, metres, 0.82 + 0.05 * grain)
+
+
+def forged_iron(folder, name="iron", metres=0.6, n=512, seed=41):
+    """Hammered iron under old black paint, brown where it is worn."""
+    dents, grain = noise(n, seed, 26, 2.5), noise(n, seed + 1, 120, 0.4)
+    rust = smooth(noise(n, seed + 2, 7, 1.0), 0.9, 2.0)[..., None]
+    color = np.array([0.105, 0.105, 0.11]) * (1 + 0.12 * grain)[..., None]
+    color = color + (np.array([0.24, 0.13, 0.08]) - color) * rust
+    save(folder, name, color, 0.0007 * dents, metres, 0.46 + 0.05 * grain + 0.35 * rust[..., 0], 1.0,
+         0.75 * (1 - rust[..., 0]))
+
+
+def earth(folder, name="earth", metres=4.0, n=1024, seed=51):
+    """Trodden soil with small stones and thin grass."""
+    rng = np.random.default_rng(seed)
+    clods, grain = noise(n, seed, 24, 0.9), noise(n, seed + 1, 200, 0.4)
+    which, edge = cells(rng.random((260, 2)), n, [noise(n, seed + k, 40, 1) * 0.002 for k in (3, 4)])
+    pebble = smooth(edge, 0.012, 0.017) * (rng.random(260)[which] < 0.45)
+    green = smooth(noise(n, seed + 5, 8, 1.0), -0.6, 1.0)[..., None]
+    soil = np.array([0.30, 0.235, 0.165]) * (1 + 0.13 * clods + 0.1 * grain)[..., None]
+    turf = np.array([0.215, 0.25, 0.105]) * (1 + 0.12 * clods + 0.22 * grain)[..., None]
+    color = soil + (turf - soil) * green
+    stone = tones([(0.42, 0.40, 0.37), (0.36, 0.34, 0.31)], which, seed, 0.12)
+    color = color + (stone - color) * pebble[..., None]
+    save(folder, name, color, 0.006 * clods + 0.0015 * grain + 0.008 * pebble, metres, 0.94)
+
+
+def hewn_stone(folder, name="stone", metres=1.5, n=1024, seed=61):
+    """Grey limestone worked with a pick, dark where water runs."""
+    dents, grain = noise(n, seed, 34, 1.4), noise(n, seed + 1, 180, 0.4)
+    veins, damp = noise(n, seed + 2, 5, 1.0), smooth(noise(n, seed + 3, 4, 1.4), 0.3, 2.0)
+    color = np.array([0.50, 0.475, 0.43]) * (1 + 0.07 * dents + 0.06 * grain + 0.07 * veins - 0.25 * damp)[..., None]
+    save(folder, name, color, 0.0016 * dents + 0.0004 * grain, metres, 0.84 + 0.04 * grain, 1 - 0.2 * smooth(-dents, 0.5, 2.5))
+
+
+def wooded_hills(folder, name="hills", metres=60.0, n=1024, seed=71):
+    """Meadows and forest floor seen from far away."""
+    woods, tufts, grain = noise(n, seed, 5, 1.3), noise(n, seed + 1, 60, 0.8), noise(n, seed + 2, 220, 0.3)
+    mix = smooth(woods, -0.5, 0.4)[..., None]
+    meadow = np.array([0.27, 0.30, 0.13]) * (1 + 0.10 * tufts + 0.08 * grain)[..., None]
+    forest = np.array([0.13, 0.155, 0.075]) * (1 + 0.22 * tufts + 0.12 * grain)[..., None]
+    save(folder, name, meadow + (forest - meadow) * mix, 0.10 * tufts, metres, 0.95)
+
+
+def lit_room(path, seed=5, size=(256, 384)):
+    """What a window shows at night: a lamp behind drawn-back curtains."""
+    w, h = size
+    y, x = np.mgrid[0:h, 0:w]
+    x, y = x / w * 2 - 1, y / h
+    lamp = np.exp(-((x - 0.1) ** 2 * 1.6 + (y - 0.32) ** 2 * 3.5))
+    room = np.array([1.0, 0.60, 0.26]) * (0.20 + 0.8 * lamp)[..., None]
+    room = room * (1 - 0.55 * smooth(y, 0.72, 0.78))[..., None]
+    open_ = 0.38 + 0.38 * smooth(y, 0.05, 0.75)
+    curtain = smooth(np.abs(x), open_ - 0.03, open_ + 0.03)
+    folds = 0.75 + 0.25 * np.sin(np.abs(x) * 42 + 3 * y)
+    cloth = np.array([1.0, 0.70, 0.42]) * ((0.30 + 0.35 * lamp) * folds)[..., None]
+    picture = room + (cloth - room) * curtain[..., None]
+    Image.fromarray(np.uint8(np.clip(picture, 0, 1) ** (1 / 1.4) * 255)).save(path)

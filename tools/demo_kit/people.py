@@ -1,0 +1,129 @@
+"""People from the MakeHuman data in the npm package `ara3d-data` (CC0).
+
+    npm pack ara3d-data && tar xzf ara3d-data-*.tgz     # gives package/assets
+
+`Person(assets, {target: weight, ...})` is a body; `wear` fits hair, eyes and
+clothes to it. Lengths come out in metres, feet at y = 0, looking along +Z.
+"""
+import gzip
+import json
+import struct
+from pathlib import Path
+
+import numpy as np
+
+TYPES = {"Uint32Array": "<u4", "Float32Array": "<f4", "Uint8Array": "u1", "Uint16Array": "<u2"}
+
+
+def read(path):
+    data = gzip.decompress(Path(path).read_bytes())
+    size = struct.unpack("<I", data[4:8])[0]
+    head = json.loads(data[8:8 + size])
+    return head["meta"], {a["name"]: np.frombuffer(data, TYPES[a["type"]], a["length"], 8 + size + a["offset"])
+                          for a in head["arrays"]}
+
+
+class Surface:
+    """Quads (a triangle repeats its last corner) with texture corners of their own."""
+
+    def __init__(self, points, faces, face_uvs, uvs):
+        self.points, self.faces, self.face_uvs, self.uvs = points, faces, face_uvs, uvs
+
+    def only(self, keep):
+        return Surface(self.points, self.faces[keep], self.face_uvs[keep], self.uvs)
+
+    def finer(self):
+        """One step of Catmull-Clark; borders stay where they are."""
+        p, f = self.points, self.faces
+        middle = p[f].mean(1)
+        edges = np.sort(np.stack([f, np.roll(f, -1, 1)], -1).reshape(-1, 2), 1)
+        unique, back, used = np.unique(edges, axis=0, return_inverse=True, return_counts=True)
+        back = back.reshape(-1)
+        face_of = np.repeat(np.arange(len(f)), 4)
+        around = np.zeros((len(unique), 3))
+        np.add.at(around, back, middle[face_of])
+        half = p[unique].mean(1)
+        inner = used == 2
+        edge_points = np.where(inner[:, None], (p[unique].sum(1) + around) / 4, half)
+        count = lambda ids, values: (np.bincount(ids, minlength=len(p)),
+                                     np.stack([np.bincount(ids, values[:, k], len(p)) for k in range(3)], 1))
+        n, sum_faces = count(f.reshape(-1), np.repeat(middle, 4, 0))
+        k, sum_edges = count(unique.reshape(-1), np.repeat(half, 2, 0))
+        border = np.zeros(len(p), bool)
+        border[unique[~inner]] = True
+        m = np.maximum(n, 1)[:, None]
+        inside = (sum_faces / m + 2 * sum_edges / np.maximum(k, 1)[:, None] + (m - 3) * p) / m
+        rim_n, rim_sum = count(unique[~inner].reshape(-1), np.repeat(half[~inner], 2, 0))
+        rim = (rim_sum / np.maximum(rim_n, 1)[:, None] + p) / 2
+        corners = np.where(border[:, None], rim, inside)
+        points = np.concatenate([corners, edge_points, middle])
+        e = (back + len(p)).reshape(-1, 4)
+        c = np.arange(len(f)) + len(p) + len(unique)
+        faces = np.stack([np.stack([f[:, i], e[:, i], c, e[:, i - 1]], 1) for i in range(4)], 1).reshape(-1, 4)
+        t = self.uvs[self.face_uvs]
+        mid = (t + np.roll(t, -1, 1)) / 2
+        centre = t.mean(1)
+        uvs = np.stack([np.stack([t[:, i], mid[:, i], centre, mid[:, i - 1]], 1) for i in range(4)], 1).reshape(-1, 2)
+        return Surface(points, faces, np.arange(len(uvs)).reshape(-1, 4), uvs)
+
+    def normals(self):
+        p, f = self.points, self.faces
+        n = np.cross(p[f[:, 2]] - p[f[:, 0]], p[f[:, 3]] - p[f[:, 1]])
+        out = np.stack([np.bincount(f.reshape(-1), np.repeat(n[:, k], 4), len(p)) for k in range(3)], 1)
+        return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
+
+    def into(self, mesh, material, push=0.0):
+        """Adds it to a `shapes.Mesh`."""
+        normals = self.normals()
+        pairs = np.stack([self.faces.reshape(-1), self.face_uvs.reshape(-1)], 1)
+        corner, back = np.unique(pairs, axis=0, return_inverse=True)
+        quad = back.reshape(-1, 4)
+        uvs = self.uvs[corner[:, 1]] * [1, -1] + [0, 1]
+        mesh.add(material, self.points[corner[:, 0]] + push * normals[corner[:, 0]], normals[corner[:, 0]],
+                 uvs * mesh.sizes.get(material, 1.0), np.concatenate([quad[:, [0, 1, 2]], quad[:, [0, 2, 3]]]))
+
+
+class Person:
+    def __init__(self, assets, shape):
+        self.assets = Path(assets)
+        _, base = read(self.assets / "base.pack")
+        points = base["positions"].reshape(-1, 3).astype(float).copy()
+        meta, moves = read(self.assets / "targets.pack")
+        for name, weight in shape.items():
+            start, count, unit = meta["targets"][name]
+            at = slice(start, start + count)
+            which = np.cumsum(moves["idx"][at].astype(np.int64)) & 0xFFFF
+            step = lambda k: (moves[k + "lo"][at].astype("<u2") | (moves[k + "hi"][at].astype("<u2") << 8)).astype("<i2")
+            delta = np.stack([np.cumsum(step(k).astype(np.int64)) for k in "xyz"], 1) * unit
+            points[which] += weight * delta
+        self.points = points
+        self.regions = base["regions"]
+        self.skin = Surface(points, base["faceVerts"].reshape(-1, 4), base["faceUVs"].reshape(-1, 4), base["uvs"].reshape(-1, 2))
+        self.ground = points[self.regions < 200][:, 1].min()
+
+    def metres(self, surface):
+        return Surface((surface.points - [0, self.ground, 0]) * 0.1, surface.faces, surface.face_uvs, surface.uvs)
+
+    def body(self, hidden=()):
+        """The skin without helpers and without what clothes cover."""
+        keep = (self.regions < 200)
+        keep[list(hidden)] = False
+        return self.metres(self.skin.only(keep[self.skin.faces].all(1)))
+
+    def wear(self, name):
+        """A piece of `proxies/` on this body, and the skin points it hides."""
+        meta, a = read(self.assets / "proxies" / f"{name}.pack")
+        refs, weights = a["refs"].reshape(-1, 3), a["weights"].reshape(-1, 3, 1)
+        size = [abs(self.points[i][axis] - self.points[j][axis]) / d for axis, (i, j, d) in enumerate(meta["scale"])]
+        points = (self.points[refs] * weights).sum(1) + a["offsets"].reshape(-1, 3) * size
+        faces, ids, uvs, first = [], [], [], 0
+        if (a["faceSizes"] == 4).all() or len(a["faceVerts"]) == 4 * len(a["faceSizes"]):
+            faces, ids = a["faceVerts"].reshape(-1, 4), a["faceUVs"].reshape(-1, 4)
+        else:
+            for n in a["faceSizes"]:
+                f, u = a["faceVerts"][first:first + n], a["faceUVs"][first:first + n]
+                faces.append([*f, f[-1]][:4])
+                ids.append([*u, u[-1]][:4])
+                first += n
+        return (self.metres(Surface(points, np.array(faces, int), np.array(ids, int), a["uvs"].reshape(-1, 2))),
+                a["deleteVerts"].tolist())

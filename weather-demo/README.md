@@ -1,9 +1,9 @@
 # Weather demo
 
-A small Soxide project to try the weather: a square with a shelter, a house,
-two equal fires (one under the roof, one in the open), a flag, grass and
-trees. The scene plays a forecast by itself: clouds, rain, a storm, sun, snow,
-fog.
+A small Soxide project to try the weather: the square of a mountain village at
+dusk, with a market shelter, two equal fires (one under the roof, one in the
+open), a flag, a fountain and woods all around. The scene plays a forecast by
+itself: clouds, rain, a storm, sun, snow, fog.
 
 It needs an engine with the module `weather`. It is opened with the engine's
 editor. From the engine's folder:
@@ -34,9 +34,10 @@ to play and **Shift+F5** to stop.
   once the rain is over. Under the roof it stays dry, and no drop falls there.
 - Snow covers what faces up, then thaws.
 - A storm puts out the fire in the open, not the one under the roof.
-- With `2` the shadows of the clouds pass over the square.
-- With `6` lightning lights up the square (press `Z` until it is dark). The
-  thunder comes after the flash.
+- It starts at dusk. Hold `Z` for the light of the afternoon; with `2` the
+  shadows of the clouds then pass over the square and the woods.
+- With `6` lightning lights up the square, more so at night (`C`). The thunder
+  comes after the flash.
 - The rain sounds muffled under the roof.
 
 ## What to change
@@ -48,3 +49,9 @@ own is `Custom((rain: 0.3, wind: 12.0, clouds: 0.9))` in the forecast, or
 `set_weather(#{rain: 0.3, wind: 12.0}, 5.0)` in a script. The sounds follow
 the parameters `weather_rain` and `weather_wind` in `contents/weather.soxmix`;
 `tools/make_sounds.py` makes the sounds themselves.
+
+The village is written by `tools/make_village.py` (Python, numpy and Pillow)
+out of the parts in `../tools/demo_kit/`: change a number, run it again. That
+writes over what was changed in the scene by hand. `soxide-editor test
+weather-demo` takes four pictures of it (`tests/look.rhai`). Where the
+photographed surfaces come from is in `CREDITS.md`.
