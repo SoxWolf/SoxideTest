@@ -1,0 +1,5 @@
+(
+    source: "zebra.glb",
+    // Less and less of it the smaller it is on the screen.
+    lods: [(ratio: 0.35, screen: 0.20), (ratio: 0.12, screen: 0.075), (ratio: 0.04, screen: 0.030)],
+)
