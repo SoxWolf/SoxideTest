@@ -1,0 +1,5 @@
+(
+    source: "cliff.glb",
+    // As much of it as the screen can show, piece by piece.
+    virtual_geometry: true,
+)
