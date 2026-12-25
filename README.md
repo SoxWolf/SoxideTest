@@ -165,6 +165,13 @@ and zebras that ford a river, drawn as one crowd, with a key to animate them
 one by one instead. Open `migration-demo/migration-demo.soxproj` in the editor
 and press Play. See [migration-demo/README.md](migration-demo/README.md).
 
+## Also here: the siege demo
+
+`siege-demo/` is a separate project with no Rust code: a castle under fire,
+whose walls break into stones and thousands of chips that pile up. Open
+`siege-demo/siege-demo.soxproj` in the editor and press Play. See
+[siege-demo/README.md](siege-demo/README.md).
+
 ## Also here: the weather demo
 
 `weather-demo/` is a separate project with no Rust code: a square where it

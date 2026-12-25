@@ -1,0 +1,9 @@
+(
+    base_color: (0.46, 0.45, 0.44, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/stone_color.jpg"),
+    normal_texture: Some("textures/stone_normal.jpg"),
+    metallic_roughness_texture: Some("textures/stone_orm.jpg"),
+    occlusion_texture: Some("textures/stone_orm.jpg"),
+)
