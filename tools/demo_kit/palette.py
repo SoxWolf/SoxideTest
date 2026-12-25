@@ -73,6 +73,12 @@ MATERIALS = {
     "boot leather": dict(color=(0.13, 0.055, 0.025), rough=0.42), "boot cuff": dict(color=(0.30, 0.15, 0.07), rough=0.6),
     "cloak": dict(color=(0.035, 0.13, 0.075), surface="canvas", **BOTH_SIDES), "pumpkin": dict(color=(0.75, 0.24, 0.02), rough=0.45), "cabbage": dict(color=(0.24, 0.42, 0.11), rough=0.55, **BOTH_SIDES),
     "petals yellow": dict(color=(0.90, 0.58, 0.04), rough=0.7, **BOTH_SIDES), "petals white": dict(color=(0.85, 0.82, 0.78), rough=0.7, **BOTH_SIDES),
+    # Birds and fish
+    "gull white": dict(color=(0.80, 0.80, 0.78), rough=0.75), "gull grey": dict(color=(0.30, 0.33, 0.37), rough=0.75), "gull black": dict(color=(0.03, 0.03, 0.035), rough=0.7),
+    "beak yellow": dict(color=(0.80, 0.42, 0.04), rough=0.4), "bird eye": dict(color=(0.01, 0.008, 0.006), rough=0.08),
+    "eagle brown": dict(color=(0.11, 0.065, 0.035), rough=0.8), "eagle dark": dict(color=(0.035, 0.024, 0.017), rough=0.8), "eagle gold": dict(color=(0.36, 0.20, 0.08), rough=0.8),
+    "koi white": dict(color=(0.82, 0.76, 0.68), rough=0.25), "koi orange": dict(color=(0.85, 0.20, 0.02), rough=0.25), "koi black": dict(color=(0.03, 0.03, 0.035), rough=0.25),
+    "koi gold": dict(color=(0.80, 0.48, 0.06), rough=0.25), "koi fin": dict(color=(0.85, 0.55, 0.40), rough=0.35, **BOTH_SIDES),
     # Vehicles
     "paint red": dict(color=(0.42, 0.012, 0.012), rough=0.16), "paint cream": dict(color=(0.74, 0.67, 0.50), rough=0.18),
     "paint blue": dict(color=(0.02, 0.09, 0.26), rough=0.18), "paint orange": dict(color=(0.72, 0.17, 0.015), rough=0.16),

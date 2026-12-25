@@ -1,0 +1,2038 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (-7.7, 5.0, 25.9), rotation: (0.011, -0.144, 0.0016, 0.9895), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.9, z_near: 0.1, z_far: 1500.0, clear_color: (0.4, 0.6, 0.8, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.4, -1.0, -0.35), color: (1.0, 0.96, 0.88), intensity: 3.0, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 16.6, day_length_minutes: 0.0, latitude_deg: 44.0, north_deg: 205.0, clouds: (coverage: 0.36))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "land",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/land.glb"), materials: [Some("materials/sand.soxmaterial"), Some("materials/meadow.soxmaterial"), Some("materials/hills.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "water",
+                scene_entity: Some((transform: (translation: (0.0, -3.25, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                collider: Some((shape: Cuboid(half_extents: (60.0, 3.25, 90.0)), restitution: 0.0, friction: 0.0, sensor: true)),
+                water_volume: Some((buoyancy: 1.0, drag: 1.0)),
+                water_surface: Some((size: (120.0, 180.0), height: 3.25, depth: 6.5, wave_height: 0.05, wave_length: 5.0, clarity: 11.0, color: (0.016, 0.075, 0.075))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "air",
+                scene_entity: Some((transform: (translation: (0.0, 12.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                nav_volume: Some((half_extents: (40.0, 12.5, 60.0), voxel: 0.4, medium: Air)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "lake",
+                scene_entity: Some((transform: (translation: (0.0, -3.25, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                nav_volume: Some((half_extents: (40.0, 3.25, 60.0), voxel: 0.3, medium: Water)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "aqueduct",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/aqueduct.glb"), materials: [Some("materials/masonry.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "aqueduct stones",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/aqueduct stones.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/masonry.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "gate 1",
+                scene_entity: Some((transform: (translation: (-16.8, -21.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                children: [
+                    (
+                        name: "bars",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gate.glb"), materials: [Some("materials/iron.soxmaterial")])),
+                    ),
+                    (
+                        name: "closed",
+                        scene_entity: Some((transform: (translation: (0.0, 7.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        collider: Some((shape: Cuboid(half_extents: (2.95, 7.2, 0.15)), restitution: 0.1, friction: 0.5)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gate 2",
+                scene_entity: Some((transform: (translation: (-8.4, -21.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                children: [
+                    (
+                        name: "bars",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gate.glb"), materials: [Some("materials/iron.soxmaterial")])),
+                    ),
+                    (
+                        name: "closed",
+                        scene_entity: Some((transform: (translation: (0.0, 7.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        collider: Some((shape: Cuboid(half_extents: (2.95, 7.2, 0.15)), restitution: 0.1, friction: 0.5)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gate 3",
+                scene_entity: Some((transform: (translation: (0.0, -21.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                children: [
+                    (
+                        name: "bars",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gate.glb"), materials: [Some("materials/iron.soxmaterial")])),
+                    ),
+                    (
+                        name: "closed",
+                        scene_entity: Some((transform: (translation: (0.0, 7.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        collider: Some((shape: Cuboid(half_extents: (2.95, 7.2, 0.15)), restitution: 0.1, friction: 0.5)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gate 4",
+                scene_entity: Some((transform: (translation: (8.4, -21.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                children: [
+                    (
+                        name: "bars",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gate.glb"), materials: [Some("materials/iron.soxmaterial")])),
+                    ),
+                    (
+                        name: "closed",
+                        scene_entity: Some((transform: (translation: (0.0, 7.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        collider: Some((shape: Cuboid(half_extents: (2.95, 7.2, 0.15)), restitution: 0.1, friction: 0.5)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gate 5",
+                scene_entity: Some((transform: (translation: (16.8, -21.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                children: [
+                    (
+                        name: "bars",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gate.glb"), materials: [Some("materials/iron.soxmaterial")])),
+                    ),
+                    (
+                        name: "closed",
+                        scene_entity: Some((transform: (translation: (0.0, 7.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        collider: Some((shape: Cuboid(half_extents: (2.95, 7.2, 0.15)), restitution: 0.1, friction: 0.5)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 1",
+                scene_entity: Some((transform: (translation: (14.5, -1.0, 15.0), rotation: (0.0, 0.2588, -0.0, 0.9659), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crag.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 2",
+                scene_entity: Some((transform: (translation: (9.0, -2.0, 21.5), rotation: (0.0, 0.6428, -0.0, 0.766), scale: (0.85, 0.85, 0.85)))),
+                mesh3d: Some((mesh_path: Some("meshes/needle.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 3",
+                scene_entity: Some((transform: (translation: (-13.5, -1.0, -15.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.1, 1.1, 1.1)))),
+                mesh3d: Some((mesh_path: Some("meshes/needle.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 4",
+                scene_entity: Some((transform: (translation: (3.0, -2.5, -21.0), rotation: (0.0, 0.866, -0.0, 0.5), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crag.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 5",
+                scene_entity: Some((transform: (translation: (17.0, -1.5, -24.0), rotation: (-0.0, 0.9848, -0.0, -0.1736), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/needle.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 6",
+                scene_entity: Some((transform: (translation: (-21.0, -3.5, 21.0), rotation: (0.0, 0.6088, -0.0, 0.7934), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/crag.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crag 7",
+                scene_entity: Some((transform: (translation: (-15.0, -3.6, 14.0), rotation: (0.0, 0.9397, -0.0, 0.342), scale: (0.7, 0.7, 0.7)))),
+                mesh3d: Some((mesh_path: Some("meshes/needle.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tower 1",
+                scene_entity: Some((transform: (translation: (28.0, 0.2518, -17.0), rotation: (0.0, -0.5, 0.0, 0.866), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/tower.glb"), materials: [Some("materials/masonry.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shingles.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tower 1 solid",
+                scene_entity: Some((transform: (translation: (28.0, 7.0018, -17.0), rotation: (0.0, -0.5, 0.0, 0.866), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.8, 6.75, 2.8)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tower 2",
+                scene_entity: Some((transform: (translation: (-28.5, 0.0383, -21.0), rotation: (0.0, 0.4226, -0.0, 0.9063), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/ruined tower.glb"), materials: [Some("materials/masonry.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/gap.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tower 2 solid",
+                scene_entity: Some((transform: (translation: (-28.5, 3.5383, -21.0), rotation: (0.0, 0.4226, -0.0, 0.9063), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.5, 3.5, 2.5)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 1",
+                scene_entity: Some((transform: (translation: (35.25, 0.1242, 38.4623), rotation: (0.0, 0.5598, -0.0, 0.8287), scale: (0.6501, 0.6501, 0.6501)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 2",
+                scene_entity: Some((transform: (translation: (-37.5, 0.2625, -59.2637), rotation: (0.0, 0.1121, -0.0, 0.9937), scale: (1.1799, 1.1799, 1.1799)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 3",
+                scene_entity: Some((transform: (translation: (32.25, -0.2763, -30.5313), rotation: (-0.0, 0.9474, -0.0, -0.3202), scale: (0.9159, 0.9159, 0.9159)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 4",
+                scene_entity: Some((transform: (translation: (-24.5, -0.0386, -17.5798), rotation: (0.0, 0.9997, -0.0, 0.0237), scale: (0.6211, 0.6211, 0.6211)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 5",
+                scene_entity: Some((transform: (translation: (-25.75, -0.1851, 20.0201), rotation: (0.0, 0.8476, -0.0, 0.5306), scale: (0.8541, 0.8541, 0.8541)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 6",
+                scene_entity: Some((transform: (translation: (25.5, 0.0051, -17.545), rotation: (0.0, 0.4606, -0.0, 0.8876), scale: (0.6616, 0.6616, 0.6616)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 7",
+                scene_entity: Some((transform: (translation: (27.75, -0.1072, -21.75), rotation: (-0.0, 0.9992, -0.0, -0.039), scale: (0.5457, 0.5457, 0.5457)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 8",
+                scene_entity: Some((transform: (translation: (-35.75, 0.1875, 35.4647), rotation: (0.0, 0.9966, -0.0, 0.0823), scale: (1.4218, 1.4218, 1.4218)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 9",
+                scene_entity: Some((transform: (translation: (-25.5, -0.0398, -19.6913), rotation: (0.0, 0.5617, -0.0, 0.8273), scale: (1.1507, 1.1507, 1.1507)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 10",
+                scene_entity: Some((transform: (translation: (-35.5, -0.0254, 36.0542), rotation: (-0.0, 0.9862, -0.0, -0.1658), scale: (0.9144, 0.9144, 0.9144)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 11",
+                scene_entity: Some((transform: (translation: (35.5, -0.348, -43.3519), rotation: (0.0, 0.7927, -0.0, 0.6096), scale: (0.5681, 0.5681, 0.5681)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 12",
+                scene_entity: Some((transform: (translation: (-22.5, -0.3141, -14.4932), rotation: (-0.0, 0.235, -0.0, -0.972), scale: (1.2869, 1.2869, 1.2869)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 13",
+                scene_entity: Some((transform: (translation: (35.5, -0.2699, -50.8287), rotation: (-0.0, 0.9992, -0.0, -0.041), scale: (0.5234, 0.5234, 0.5234)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 14",
+                scene_entity: Some((transform: (translation: (-20.75, -0.0384, -4.9298), rotation: (0.0, 0.4426, -0.0, 0.8967), scale: (1.4297, 1.4297, 1.4297)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 15",
+                scene_entity: Some((transform: (translation: (36.5, 0.1019, -46.5987), rotation: (0.0, 0.9913, -0.0, 0.132), scale: (0.5537, 0.5537, 0.5537)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 16",
+                scene_entity: Some((transform: (translation: (-36.0, 0.1754, 36.134), rotation: (-0.0, 0.2075, -0.0, -0.9782), scale: (0.947, 0.947, 0.947)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 17",
+                scene_entity: Some((transform: (translation: (26.5, 0.0792, 17.7252), rotation: (0.0, 0.8561, -0.0, 0.5168), scale: (0.8459, 0.8459, 0.8459)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 18",
+                scene_entity: Some((transform: (translation: (33.0, -0.1063, -31.3201), rotation: (0.0, 0.4523, -0.0, 0.8919), scale: (0.8921, 0.8921, 0.8921)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 19",
+                scene_entity: Some((transform: (translation: (-33.25, -0.0153, 30.0127), rotation: (0.0, 0.8333, -0.0, 0.5528), scale: (0.9986, 0.9986, 0.9986)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 20",
+                scene_entity: Some((transform: (translation: (-35.25, -0.2483, -42.3458), rotation: (0.0, 0.4134, -0.0, 0.9106), scale: (0.6271, 0.6271, 0.6271)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 21",
+                scene_entity: Some((transform: (translation: (-36.5, 0.221, 39.6408), rotation: (-0.0, 0.9932, -0.0, -0.1163), scale: (0.6124, 0.6124, 0.6124)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 22",
+                scene_entity: Some((transform: (translation: (-38.5, 0.3434, -52.9178), rotation: (-0.0, 0.4813, -0.0, -0.8765), scale: (0.7075, 0.7075, 0.7075)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 23",
+                scene_entity: Some((transform: (translation: (25.0, 0.0037, -16.7588), rotation: (0.0, 0.1357, -0.0, 0.9908), scale: (0.8195, 0.8195, 0.8195)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 24",
+                scene_entity: Some((transform: (translation: (-36.0, -0.2875, -59.4356), rotation: (0.0, 0.6705, -0.0, 0.7419), scale: (1.3988, 1.3988, 1.3988)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 25",
+                scene_entity: Some((transform: (translation: (-28.5, -0.1748, -24.7407), rotation: (-0.0, 0.3013, -0.0, -0.9535), scale: (1.0228, 1.0228, 1.0228)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 26",
+                scene_entity: Some((transform: (translation: (35.0, -0.3869, -38.2107), rotation: (-0.0, 0.2648, -0.0, -0.9643), scale: (0.6905, 0.6905, 0.6905)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 27",
+                scene_entity: Some((transform: (translation: (34.75, -0.0504, 43.4733), rotation: (0.0, 0.508, -0.0, 0.8613), scale: (0.7115, 0.7115, 0.7115)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 28",
+                scene_entity: Some((transform: (translation: (-21.25, 0.0989, 9.6409), rotation: (-0.0, 0.582, -0.0, -0.8132), scale: (0.588, 0.588, 0.588)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 29",
+                scene_entity: Some((transform: (translation: (30.0, 0.0011, 25.5013), rotation: (-0.0, 0.8217, -0.0, -0.57), scale: (1.2713, 1.2713, 1.2713)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 30",
+                scene_entity: Some((transform: (translation: (-20.75, -0.0955, 7.1986), rotation: (-0.0, 0.2031, -0.0, -0.9792), scale: (0.5204, 0.5204, 0.5204)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 31",
+                scene_entity: Some((transform: (translation: (-21.0, -0.0143, -4.1698), rotation: (-0.0, 0.9927, -0.0, -0.1205), scale: (0.5602, 0.5602, 0.5602)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 32",
+                scene_entity: Some((transform: (translation: (-21.0, 0.0256, -5.9955), rotation: (-0.0, 0.2008, -0.0, -0.9796), scale: (1.28, 1.28, 1.28)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 34",
+                scene_entity: Some((transform: (translation: (35.5, -0.3509, -43.9012), rotation: (0.0, 0.9628, -0.0, 0.2703), scale: (0.6174, 0.6174, 0.6174)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 35",
+                scene_entity: Some((transform: (translation: (25.25, -0.3162, -18.5884), rotation: (-0.0, 0.7524, -0.0, -0.6588), scale: (1.2413, 1.2413, 1.2413)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 36",
+                scene_entity: Some((transform: (translation: (-34.0, 0.0108, -33.6439), rotation: (0.0, 0.0752, -0.0, 0.9972), scale: (0.6703, 0.6703, 0.6703)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 37",
+                scene_entity: Some((transform: (translation: (21.75, 0.2328, -4.0456), rotation: (0.0, 0.6478, -0.0, 0.7618), scale: (0.6315, 0.6315, 0.6315)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 38",
+                scene_entity: Some((transform: (translation: (-20.25, -0.4757, -6.5237), rotation: (-0.0, 0.3907, -0.0, -0.9205), scale: (0.5852, 0.5852, 0.5852)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 39",
+                scene_entity: Some((transform: (translation: (-24.75, 0.1117, 17.797), rotation: (-0.0, 0.4849, -0.0, -0.8746), scale: (0.8395, 0.8395, 0.8395)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 40",
+                scene_entity: Some((transform: (translation: (-35.75, -0.1011, -44.3594), rotation: (-0.0, 0.1035, -0.0, -0.9946), scale: (0.8997, 0.8997, 0.8997)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 41",
+                scene_entity: Some((transform: (translation: (-35.25, 0.1103, 33.5537), rotation: (-0.0, 0.9539, -0.0, -0.3), scale: (0.702, 0.702, 0.702)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 43",
+                scene_entity: Some((transform: (translation: (-20.75, -0.2291, 11.6121), rotation: (-0.0, 0.9167, -0.0, -0.3995), scale: (1.2186, 1.2186, 1.2186)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 44",
+                scene_entity: Some((transform: (translation: (30.0, -0.1617, -25.8042), rotation: (0.0, 0.6849, -0.0, 0.7286), scale: (0.5707, 0.5707, 0.5707)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 45",
+                scene_entity: Some((transform: (translation: (-20.75, -0.533, -9.2061), rotation: (-0.0, 0.4263, -0.0, -0.9046), scale: (0.6158, 0.6158, 0.6158)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 46",
+                scene_entity: Some((transform: (translation: (-34.5, 0.1775, 31.6413), rotation: (0.0, 0.1834, -0.0, 0.983), scale: (1.186, 1.186, 1.186)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 1",
+                scene_entity: Some((transform: (translation: (-5.7305, 6.5745, -30.6367), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.1494, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 1 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.4951, speed: 0.9939)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 2",
+                scene_entity: Some((transform: (translation: (4.9259, 7.7548, 36.6955), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.5105, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 2 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5061, speed: 1.0657)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 3",
+                scene_entity: Some((transform: (translation: (10.4371, 7.3644, -31.5332), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.0286, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 3 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.479, speed: 1.014)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 4",
+                scene_entity: Some((transform: (translation: (4.0346, 7.807, 33.544), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.6657, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 4 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.262, speed: 0.9275)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 5",
+                scene_entity: Some((transform: (translation: (3.4472, 4.9974, -30.7187), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.047, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 5 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5716, speed: 1.1434)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 6",
+                scene_entity: Some((transform: (translation: (13.0821, 6.5655, 28.307), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.9455, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 6 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5566, speed: 1.1181)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 7",
+                scene_entity: Some((transform: (translation: (-15.5791, 8.9214, -32.5168), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.0327, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 7 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.0223, speed: 1.0985)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 8",
+                scene_entity: Some((transform: (translation: (-6.0154, 6.4509, 37.5801), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.1656, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 8 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.2741, speed: 1.1179)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 9",
+                scene_entity: Some((transform: (translation: (-1.5419, 6.4563, -31.496), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.6094, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 9 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.2123, speed: 1.0091)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 10",
+                scene_entity: Some((transform: (translation: (-14.7499, 4.6947, 36.3456), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.3758, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 10 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.4966, speed: 1.1241)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 11",
+                scene_entity: Some((transform: (translation: (-13.2723, 6.5233, -35.4957), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.0935, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 11 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.0413, speed: 0.9313)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 12",
+                scene_entity: Some((transform: (translation: (13.0771, 7.3734, 37.8976), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.4838, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 12 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.435, speed: 0.9904)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 13",
+                scene_entity: Some((transform: (translation: (-8.7486, 4.1029, -36.3911), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.5128, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 13 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5283, speed: 1.0178)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 14",
+                scene_entity: Some((transform: (translation: (5.463, 7.2057, 36.6024), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.751, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 14 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.3001, speed: 1.0001)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 15",
+                scene_entity: Some((transform: (translation: (0.3189, 8.0752, -27.1057), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.1337, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 15 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.1015, speed: 0.993)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 16",
+                scene_entity: Some((transform: (translation: (-0.5072, 5.6735, 39.1472), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.3666, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 16 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.2867, speed: 0.9623)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 17",
+                scene_entity: Some((transform: (translation: (12.4983, 6.2738, -33.3735), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.1242, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 17 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5282, speed: 0.93)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 18",
+                scene_entity: Some((transform: (translation: (15.9506, 6.5163, 26.369), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.2479, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 18 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5506, speed: 0.9635)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 19",
+                scene_entity: Some((transform: (translation: (-0.3278, 8.4253, -34.2892), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.3591, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 19 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5152, speed: 1.0479)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 20",
+                scene_entity: Some((transform: (translation: (-3.7337, 5.7708, 31.1372), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.5242, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 20 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.035, speed: 0.9333)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 21",
+                scene_entity: Some((transform: (translation: (-7.4473, 5.4842, -28.1948), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.4651, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 21 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.0389, speed: 1.0563)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 22",
+                scene_entity: Some((transform: (translation: (-6.8275, 8.8045, 33.6305), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.3834, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 22 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.1332, speed: 1.0372)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 23",
+                scene_entity: Some((transform: (translation: (-12.8013, 4.2353, -37.3288), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.7542, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 23 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.011, speed: 1.0785)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 24",
+                scene_entity: Some((transform: (translation: (1.6498, 6.1977, 34.0858), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.2221, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 24 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5048, speed: 1.0112)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 25",
+                scene_entity: Some((transform: (translation: (-1.8707, 4.6904, -36.3636), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.6451, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 25 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.3718, speed: 1.1225)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 26",
+                scene_entity: Some((transform: (translation: (2.1212, 5.3147, 31.6418), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.1746, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 26 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.3574, speed: 1.0491)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 27",
+                scene_entity: Some((transform: (translation: (-0.4154, 8.9986, -34.5263), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.274, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 27 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.3392, speed: 0.9714)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 28",
+                scene_entity: Some((transform: (translation: (-2.6594, 4.9318, 30.9571), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.2691, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 28 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.564, speed: 1.0642)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 29",
+                scene_entity: Some((transform: (translation: (6.3459, 7.6195, -26.0318), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.4701, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 29 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.0022, speed: 1.0075)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 30",
+                scene_entity: Some((transform: (translation: (10.5957, 4.2373, 26.3791), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.0575, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 30 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.521, speed: 0.9473)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 31",
+                scene_entity: Some((transform: (translation: (-3.2642, 6.806, -37.3468), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.5426, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 31 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.3129, speed: 1.1306)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 32",
+                scene_entity: Some((transform: (translation: (-10.6521, 7.8676, 26.6959), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.3447, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 32 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5938, speed: 0.9178)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 33",
+                scene_entity: Some((transform: (translation: (8.4511, 7.4684, -39.9452), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.2395, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 33 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.4325, speed: 0.9085)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 34",
+                scene_entity: Some((transform: (translation: (-7.369, 7.5588, 37.6863), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.1906, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 34 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.473, speed: 1.101)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 35",
+                scene_entity: Some((transform: (translation: (14.4875, 8.4009, -36.2685), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 7.2879, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 35 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.5294, speed: 1.018)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gull 36",
+                scene_entity: Some((transform: (translation: (12.5443, 7.9202, 32.2244), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.6117, acceleration: 9.0, deceleration: 9.0, capsule_half_height: 0.02, capsule_radius: 0.38, turn_rate_deg: 240.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 2.5, arrive_radius: 2.5)),
+                avoidance: Some((radius: 0.38, neighbor_dist: 7.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai")]),
+                children: [
+                    (
+                        name: "gull 36 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/gull.glb"), materials: [Some("materials/gull white.soxmaterial"), Some("materials/gull grey.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial"), Some("materials/gull black.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.3179, speed: 1.1442)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "eagle",
+                scene_entity: Some((transform: (translation: (0.0, 14.0, 34.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 6.6, acceleration: 8.0, deceleration: 8.0, capsule_half_height: 0.02, capsule_radius: 0.6, turn_rate_deg: 180.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 3.0, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.6, neighbor_dist: 8.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/eagle.rhai")]),
+                children: [
+                    (
+                        name: "eagle body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/eagle.glb"), materials: [Some("materials/eagle gold.soxmaterial"), Some("materials/eagle brown.soxmaterial"), Some("materials/eagle dark.soxmaterial"), Some("materials/beak yellow.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "fly", time: 0.0, speed: 0.62)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 1",
+                scene_entity: Some((transform: (translation: (4.65, -1.6658, -32.1497), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8063, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 1 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.6313, speed: 0.8548)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 2",
+                scene_entity: Some((transform: (translation: (-9.0259, -1.1786, 31.9932), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8512, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 2 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.8396, speed: 0.922)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 3",
+                scene_entity: Some((transform: (translation: (-0.5898, -1.0594, -31.9808), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.0946, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 3 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.7446, speed: 1.0184)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 4",
+                scene_entity: Some((transform: (translation: (-0.5809, -1.5972, 24.8301), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1839, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 4 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.546, speed: 0.9231)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 5",
+                scene_entity: Some((transform: (translation: (9.12, -1.1887, -29.6522), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.9843, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 5 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.2317, speed: 1.019)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 6",
+                scene_entity: Some((transform: (translation: (9.2439, -1.0253, 25.1003), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2769, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 6 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.7589, speed: 0.9914)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 7",
+                scene_entity: Some((transform: (translation: (-8.4288, -1.6384, -25.8735), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2118, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 7 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.3179, speed: 0.9525)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 8",
+                scene_entity: Some((transform: (translation: (-7.5699, -0.8343, 26.0363), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8221, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 8 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.3482, speed: 1.0155)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 9",
+                scene_entity: Some((transform: (translation: (-4.7848, -0.8086, -25.2743), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.7357, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 9 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.0622, speed: 0.9721)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 10",
+                scene_entity: Some((transform: (translation: (-0.7889, -1.7956, 24.4215), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1479, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 10 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.4971, speed: 0.9509)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 11",
+                scene_entity: Some((transform: (translation: (-9.22, -1.6879, -30.6959), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8292, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 11 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.6818, speed: 1.0696)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 12",
+                scene_entity: Some((transform: (translation: (-2.5075, -1.285, 28.7253), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1237, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 12 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.4921, speed: 0.9826)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 13",
+                scene_entity: Some((transform: (translation: (-4.1894, -0.9723, -29.4919), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1588, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 13 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.5023, speed: 1.0912)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 14",
+                scene_entity: Some((transform: (translation: (2.9918, -1.8685, 33.9153), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1255, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 14 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.6537, speed: 0.9215)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 15",
+                scene_entity: Some((transform: (translation: (-5.5144, -2.1522, -24.5686), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8578, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 15 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.1449, speed: 0.9803)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 16",
+                scene_entity: Some((transform: (translation: (-9.8829, -1.3387, 31.6568), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.6048, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 16 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.4166, speed: 1.0439)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 17",
+                scene_entity: Some((transform: (translation: (4.6776, -0.9088, -32.9944), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.7468, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 17 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.8916, speed: 1.0387)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 18",
+                scene_entity: Some((transform: (translation: (8.0045, -0.8298, 25.8322), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8273, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 18 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.9321, speed: 0.9542)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 19",
+                scene_entity: Some((transform: (translation: (-0.0464, -1.8413, -33.681), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1907, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 19 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.2396, speed: 0.9032)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 20",
+                scene_entity: Some((transform: (translation: (-1.4024, -0.9758, 30.8396), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.1937, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 20 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.3278, speed: 1.0882)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 21",
+                scene_entity: Some((transform: (translation: (0.0788, -1.8229, -31.2133), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.743, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 21 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.0056, speed: 0.8769)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 22",
+                scene_entity: Some((transform: (translation: (9.2057, -0.9416, 26.1268), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.7173, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 22 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.2668, speed: 0.8685)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 23",
+                scene_entity: Some((transform: (translation: (3.7716, -1.8084, -33.8417), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8505, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 23 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.8336, speed: 0.8907)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 24",
+                scene_entity: Some((transform: (translation: (-0.9251, -1.249, 26.7516), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2989, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 24 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.5977, speed: 0.985)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 25",
+                scene_entity: Some((transform: (translation: (-3.3255, -1.9023, -28.2389), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2697, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 25 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.6272, speed: 0.9439)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 26",
+                scene_entity: Some((transform: (translation: (-1.8507, -2.3849, 28.3353), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8975, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 26 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.1459, speed: 0.8567)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 27",
+                scene_entity: Some((transform: (translation: (-8.0827, -2.4742, -33.3639), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.6675, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 27 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.6348, speed: 1.0539)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 28",
+                scene_entity: Some((transform: (translation: (3.4313, -1.6327, 32.9508), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.688, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 28 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.7458, speed: 0.8841)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 29",
+                scene_entity: Some((transform: (translation: (7.0748, -0.9391, -27.8836), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2148, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 29 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.7476, speed: 1.0768)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 30",
+                scene_entity: Some((transform: (translation: (2.3237, -1.7741, 33.1302), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8086, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 30 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.0937, speed: 1.026)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 31",
+                scene_entity: Some((transform: (translation: (-7.9517, -0.978, -28.5132), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2244, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 31 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.0037, speed: 1.0083)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 32",
+                scene_entity: Some((transform: (translation: (9.3586, -2.3993, 31.1195), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.7231, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 32 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.5321, speed: 0.9301)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 33",
+                scene_entity: Some((transform: (translation: (3.7336, -0.9604, -25.8135), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8558, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 33 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.2448, speed: 1.0478)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 34",
+                scene_entity: Some((transform: (translation: (-3.6185, -2.016, 27.5987), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.9613, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 34 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.9108, speed: 1.0879)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 35",
+                scene_entity: Some((transform: (translation: (7.4719, -2.31, -26.3128), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8731, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 35 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.022, speed: 0.9701)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 36",
+                scene_entity: Some((transform: (translation: (-8.9488, -1.9497, 32.4815), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.9253, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 36 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.1592, speed: 0.9225)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 37",
+                scene_entity: Some((transform: (translation: (-0.9598, -2.437, -32.5187), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2865, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 37 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.8619, speed: 1.0435)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 38",
+                scene_entity: Some((transform: (translation: (-1.7007, -1.1328, 33.762), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 2.2349, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 38 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 2.glb"), materials: [Some("materials/koi orange.soxmaterial"), Some("materials/koi black.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.9541, speed: 1.0541)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 39",
+                scene_entity: Some((transform: (translation: (-8.1301, -2.2903, -27.4422), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.6196, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 39 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/koi gold.soxmaterial"), Some("materials/koi white.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.6368, speed: 0.9685)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "carp 40",
+                scene_entity: Some((transform: (translation: (0.8972, -2.3459, 32.2552), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "swimming", settings: (max_speed: 1.8625, acceleration: 3.0, deceleration: 3.0, capsule_half_height: 0.02, capsule_radius: 0.28, turn_rate_deg: 150.0, swim_speed_scale: 1.0))),
+                nav_agent_3d: Some((turn_radius: 1.2, arrive_radius: 1.5)),
+                avoidance: Some((radius: 0.28, neighbor_dist: 4.0, time_horizon: 1.5)),
+                scripts: Some([(path: "logic/traveller.rhai", values: {"kind": "Carp", "low": -3.2, "high": -0.7, "near": 14.0, "far": 30.0, "lean": 0.0})]),
+                children: [
+                    (
+                        name: "carp 40 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/carp 1.glb"), materials: [Some("materials/koi white.soxmaterial"), Some("materials/koi orange.soxmaterial"), Some("materials/koi fin.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_player: Some((clip: "swim", time: 0.7982, speed: 1.0728)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 1",
+                scene_entity: Some((transform: (translation: (-106.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 850, seed: 5, half_extents: (58.0, 120.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, altitude: Some((1.5, 90.0)), ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 2",
+                scene_entity: Some((transform: (translation: (106.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 850, seed: 6, half_extents: (58.0, 120.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, altitude: Some((1.5, 90.0)), ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 3",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, -140.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 460, seed: 7, half_extents: (48.0, 50.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, altitude: Some((1.5, 90.0)), ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 4",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 150.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 300, seed: 8, half_extents: (48.0, 50.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, altitude: Some((1.5, 90.0)), ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 1",
+                scene_entity: Some((transform: (translation: (-31.0, 0.0, -9.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 1, half_extents: (0.1, 0.1), min_scale: 1.1, max_scale: 1.2, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 2",
+                scene_entity: Some((transform: (translation: (35.0, 0.0, -9.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 2, half_extents: (0.1, 0.1), min_scale: 1.2, max_scale: 1.3, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 3",
+                scene_entity: Some((transform: (translation: (33.0, 0.0, 9.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 3, half_extents: (0.1, 0.1), min_scale: 1.1, max_scale: 1.2, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 4",
+                scene_entity: Some((transform: (translation: (-36.0, 0.0, 8.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 4, half_extents: (0.1, 0.1), min_scale: 1.3, max_scale: 1.4, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 5",
+                scene_entity: Some((transform: (translation: (24.5, 0.0, -34.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 5, half_extents: (0.1, 0.1), min_scale: 1.2, max_scale: 1.3, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 6",
+                scene_entity: Some((transform: (translation: (-35.0, 0.0, -31.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 6, half_extents: (0.1, 0.1), min_scale: 1.1, max_scale: 1.2, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass 1",
+                scene_entity: Some((transform: (translation: (-38.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 26000, seed: 1, half_extents: (17.0, 50.0), min_scale: 0.6, max_scale: 1.2, altitude: Some((0.9, 14.0)), cull_distance: 70.0, shadow_distance: 15.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, gusts: 0.7)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass 2",
+                scene_entity: Some((transform: (translation: (38.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 26000, seed: 2, half_extents: (17.0, 50.0), min_scale: 0.6, max_scale: 1.2, altitude: Some((0.9, 14.0)), cull_distance: 70.0, shadow_distance: 15.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, gusts: 0.7)))),
+            ),
+        ),
+    ],
+)
