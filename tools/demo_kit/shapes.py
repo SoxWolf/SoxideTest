@@ -272,8 +272,18 @@ class Mesh:
         print(f"{name}: {self.triangles()} triangles, {len(self.parts)} materials")
 
 
+def described(path):
+    """What the head of a mesh file says."""
+    with open(path, "rb") as f:
+        size = struct.unpack("<5I", f.read(20))[3]
+        return json.loads(f.read(size))
+
+
 def materials_of(path):
     """The names of the materials in a mesh file, in its order."""
-    data = Path(path).read_bytes()
-    size = struct.unpack_from("<I", data, 12)[0]
-    return [m["name"] for m in json.loads(data[20:20 + size]).get("materials", [])]
+    return [m["name"] for m in described(path).get("materials", [])]
+
+
+def triangles_of(path):
+    about = described(path)
+    return sum(about["accessors"][p["indices"]]["count"] for m in about["meshes"] for p in m["primitives"]) // 3
