@@ -136,3 +136,34 @@ See [ray-tracing-demo/README.md](ray-tracing-demo/README.md).
 room with a radio behind a door, and music that follows the danger. Open
 `audio-demo/audio-demo.soxproj` in the editor and press Play. See
 [audio-demo/README.md](audio-demo/README.md).
+
+## Also here: the weather demo
+
+`weather-demo/` is a separate project with no Rust code: a square where it
+rains, storms, snows and clears up, with puddles, a shelter that stays dry
+and the shadows of the clouds. Open `weather-demo/weather-demo.soxproj` in
+the editor and press Play. See [weather-demo/README.md](weather-demo/README.md).
+
+## Also here: the materials demo
+
+`materials-demo/` is a separate project with no Rust code: a car in flake
+paint, a portrait with skin and hair, and a table of glass, with a key to
+compare them with plain materials. Open
+`materials-demo/materials-demo.soxproj` in the editor and press Play. See
+[materials-demo/README.md](materials-demo/README.md).
+
+## Also here: the vehicles demo
+
+`vehicles-demo/` is a separate project with no Rust code: a race in a valley,
+with a coupe, a kart, a buggy and a truck with its trailer to drive, and a
+white car that goes around by itself. Open
+`vehicles-demo/vehicles-demo.soxproj` in the editor and press Play. See
+[vehicles-demo/README.md](vehicles-demo/README.md).
+
+## Also here: the multiplayer demo
+
+`multiplayer-demo/` is a separate project with no Rust code: a match for up
+to four players over the network in the court of a castle, with thrown balls,
+coins and chat. Open
+`multiplayer-demo/multiplayer-demo.soxproj` in the editor and press Play. See
+[multiplayer-demo/README.md](multiplayer-demo/README.md).

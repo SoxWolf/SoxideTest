@@ -1,0 +1,8 @@
+(
+    base_color: (0.2, 0.15, 0.12, 1.0),
+    metallic: 0.0,
+    roughness: 0.8,
+    base_color_texture: Some("textures/driver lashes.png"),
+    blend_mode: Blend,
+    double_sided: true,
+)

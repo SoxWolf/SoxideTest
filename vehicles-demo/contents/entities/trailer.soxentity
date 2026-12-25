@@ -1,0 +1,24 @@
+(
+    name: "Trailer",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    mesh3d: Some((mesh_path: Some("meshes/trailer.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/rubber.soxmaterial"), Some("materials/hay.soxmaterial"), Some("materials/rope.soxmaterial")])),
+    rigid_body: Some((kind: Dynamic, mass: 900.0)),
+    collider: Some((shape: Compound([(translation: (0.0, 0.2, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), shape: Cuboid(half_extents: (1.1, 0.25, 1.9)))]), restitution: 0.0, friction: 0.5)),
+    // No engine: it only rolls and brakes.
+    vehicle: Some((engine: (torque: 0.0), suspension: (up: 0.1, down: 0.1), drag: 0.6)),
+    joint: Some((kind: Ball, target: Tag("Vehicle.Truck"), local_anchor: (0.0, -0.06, -2.9), target_anchor: (0.0, -0.2, 3.7))),
+    children: [
+        (
+            name: "Wheel left",
+            scene_entity: Some((transform: (translation: (-1.0, -0.24, 0.35), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/wheel_car.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+            wheel: Some((handbrake: true)),
+        ),
+        (
+            name: "Wheel right",
+            scene_entity: Some((transform: (translation: (1.0, -0.24, 0.35), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/wheel_car.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+            wheel: Some((handbrake: true)),
+        ),
+    ],
+)

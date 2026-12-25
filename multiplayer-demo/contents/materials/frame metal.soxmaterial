@@ -1,0 +1,5 @@
+(
+    base_color: (0.3, 0.31, 0.33, 1.0),
+    metallic: 0.9,
+    roughness: 0.35,
+)

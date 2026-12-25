@@ -1,7 +1,7 @@
 # Audio demo
 
-A small Soxide project to try the audio tools: a stone hall that rings, a
-wooden room with a radio, a door between them, a generator outside, and music
+A small Soxide project to try the audio tools: an old stone hall that rings, a
+timber room with a radio, a door between them, a generator outside, and music
 that follows how dangerous it gets.
 
 It needs an engine with the modules `audio-mixer`, `sound-events`,
@@ -50,3 +50,13 @@ to play and **Shift+F5** to stop.
 
 All sounds are made by `tools/make_sounds.py` (Python, numpy and ffmpeg), so
 they are free to use.
+
+The hall, the room and the scene are written by `tools/make_hall.py`, with the
+shared pieces of `../tools/demo_kit`. Running it again writes over what was
+changed in the editor.
+
+## Pictures
+
+`soxide-editor test audio-demo --update-screenshots` takes them, in
+`tests/screenshots`. The photographs of plaster and wood are in the public
+domain: their authors are in `../weather-demo/CREDITS.md`.

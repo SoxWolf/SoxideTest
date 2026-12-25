@@ -1,0 +1,6 @@
+// The same paint without varnish and flakes.
+(
+    base_color: (0.008, 0.085, 0.34, 1.0),
+    metallic: 0.35,
+    roughness: 0.42,
+)

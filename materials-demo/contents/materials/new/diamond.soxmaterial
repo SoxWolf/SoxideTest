@@ -1,0 +1,6 @@
+// The highest index of all, and it splits the colors.
+(
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    roughness: 0.0,
+    shading: Glass(ior: 2.4, thickness: 0.05, dispersion: 1.0),
+)

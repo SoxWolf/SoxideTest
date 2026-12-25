@@ -1,0 +1,16 @@
+(
+    reference_height: 1080.0,
+    roots: [
+        (rect: (anchor: Left, offset: (70.0, 0.0), size: (600.0, 640.0)), widget: Panel(color: (0.022, 0.016, 0.012, 0.80))),
+        (rect: (anchor: Left, offset: (70.0, -318.0), size: (600.0, 4.0)), widget: Panel(color: (1.0, 0.70, 0.25, 1.0))),
+        (rect: (anchor: Left, offset: (110.0, -250.0), size: (520.0, 64.0)), widget: Label(text: "The four colors", px_size: 54.0, color: (0.95, 0.88, 0.74, 1.0), align: Left)),
+        (rect: (anchor: Left, offset: (110.0, -195.0), size: (520.0, 34.0)), widget: Label(text: "A match for up to four players", px_size: 24.0, color: (0.66, 0.58, 0.46, 1.0), align: Left)),
+        (rect: (anchor: Left, offset: (110.0, -130.0), size: (520.0, 30.0)), widget: Label(text: "Your name", px_size: 22.0, color: (0.66, 0.58, 0.46, 1.0), align: Left)),
+        (rect: (anchor: Left, offset: (110.0, -86.0), size: (520.0, 54.0)), widget: TextInput(name: "name", text: "", hint: "Player", px_size: 26.0, max_chars: 16, bg_color: (0.05, 0.038, 0.028, 0.95), text_color: (0.95, 0.88, 0.74, 1.0), hint_color: (0.45, 0.39, 0.31, 1.0), accent: (1.0, 0.70, 0.25, 1.0))),
+        (rect: (anchor: Left, offset: (110.0, -8.0), size: (520.0, 64.0)), widget: Button(name: "host", label: "Host a match", px_size: 28.0, text_color: (1.0, 0.95, 0.85, 1.0), normal: (0.30, 0.045, 0.03, 0.96), hover: (0.45, 0.075, 0.045, 1.0), pressed: (0.18, 0.025, 0.018, 1.0))),
+        (rect: (anchor: Left, offset: (110.0, 72.0), size: (520.0, 30.0)), widget: Label(text: "Address of the host", px_size: 22.0, color: (0.66, 0.58, 0.46, 1.0), align: Left)),
+        (rect: (anchor: Left, offset: (110.0, 116.0), size: (520.0, 54.0)), widget: TextInput(name: "address", text: "", hint: "address:port", px_size: 26.0, max_chars: 80, bg_color: (0.05, 0.038, 0.028, 0.95), text_color: (0.95, 0.88, 0.74, 1.0), hint_color: (0.45, 0.39, 0.31, 1.0), accent: (1.0, 0.70, 0.25, 1.0))),
+        (rect: (anchor: Left, offset: (110.0, 194.0), size: (520.0, 64.0)), widget: Button(name: "join", label: "Join a match", px_size: 28.0, text_color: (1.0, 0.95, 0.85, 1.0), normal: (0.30, 0.045, 0.03, 0.96), hover: (0.45, 0.075, 0.045, 1.0), pressed: (0.18, 0.025, 0.018, 1.0))),
+        (name: "status", rect: (anchor: Left, offset: (110.0, 268.0), size: (520.0, 40.0)), widget: Label(text: "", px_size: 22.0, color: (1.0, 0.70, 0.25, 1.0), align: Left)),
+    ],
+)

@@ -1,0 +1,6 @@
+// Cut glass: every facet bends what is behind it.
+(
+    base_color: (0.97, 0.99, 0.98, 1.0),
+    roughness: 0.0,
+    shading: Glass(thickness: 0.02),
+)
