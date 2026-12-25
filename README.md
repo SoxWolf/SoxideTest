@@ -172,6 +172,14 @@ whose walls break into stones and thousands of chips that pile up. Open
 `siege-demo/siege-demo.soxproj` in the editor and press Play. See
 [siege-demo/README.md](siege-demo/README.md).
 
+## Also here: the hair demo
+
+`hair-demo/` is a separate project with no Rust code: a girl with four
+hairstyles, a horse with a flying mane and a shaggy Highland cow on a windy
+pasture, all in single strands grown from text files. Open
+`hair-demo/hair-demo.soxproj` in the editor and press Play. See
+[hair-demo/README.md](hair-demo/README.md).
+
 ## Also here: the weather demo
 
 `weather-demo/` is a separate project with no Rust code: a square where it

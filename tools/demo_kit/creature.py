@@ -80,6 +80,19 @@ class Rig:
             follows[:, self.index[bone]] = 1
             self.add(material, points, np.concatenate(part.normals), np.concatenate(part.uvs), np.concatenate(part.faces), follows)
 
+    def split(self, material, new, test):
+        """Gives the faces of `material` whose middle passes `test(points)` to
+        the material `new`."""
+        kept, taken = [], []
+        for points, normals, uvs, corners, most, share in self.parts.pop(material):
+            faces = corners.reshape(-1, 3)
+            mine = test(points[faces].mean(1))
+            for some, to in ((faces[~mine], kept), (faces[mine], taken)):
+                if len(some):
+                    used, back = np.unique(some, return_inverse=True)
+                    to.append((points[used], normals[used], uvs[used], back.reshape(-1), most[used], share[used]))
+        self.parts[material], self.parts[new] = kept, taken
+
     def materials(self):
         return list(self.parts)
 
