@@ -158,6 +158,13 @@ mountain village over three lanes and spread when one is crowded or shut. Open
 `crowd-demo/crowd-demo.soxproj` in the editor and press Play. See
 [crowd-demo/README.md](crowd-demo/README.md).
 
+## Also here: the migration demo
+
+`migration-demo/` is a separate project with no Rust code: more than 3,000 gnus
+and zebras that ford a river, drawn as one crowd, with a key to animate them
+one by one instead. Open `migration-demo/migration-demo.soxproj` in the editor
+and press Play. See [migration-demo/README.md](migration-demo/README.md).
+
 ## Also here: the weather demo
 
 `weather-demo/` is a separate project with no Rust code: a square where it

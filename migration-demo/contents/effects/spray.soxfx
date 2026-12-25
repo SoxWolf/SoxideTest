@@ -1,0 +1,29 @@
+// Drops the hooves throw up, and the mist over them.
+(
+    capacity: 5000,
+    rate: 4200,
+    shape: Box(half_extents: (10, 0.02, 26)),
+    initial_speed: (0.6, 2.8),
+    lifetime: (0.3, 0.75),
+    size: (0.02, 0.055),
+    gravity: (0, -8, 0),
+    color_curve: ([(0, (0.95, 0.86, 0.72, 0.9)), (1, (0.95, 0.86, 0.72, 0.3))]),
+    blend: Alpha,
+    sort: false,
+    render_mode: Stretched(stretch: 0.10),
+    layers: [
+        (
+            name: "mist",
+            capacity: 260,
+            rate: 130,
+            shape: Box(half_extents: (10, 0.05, 26)),
+            initial_speed: (0.2, 0.8),
+            lifetime: (0.9, 1.9),
+            size: (0.9, 2),
+            gravity: (0, -0.15, 0),
+            color_curve: ([(0, (0.9, 0.8, 0.66, 0)), (0.3, (0.9, 0.8, 0.66, 0.16)), (1, (0.9, 0.8, 0.66, 0))]),
+            blend: Alpha,
+            soft_fade: 0.6,
+        ),
+    ],
+)
