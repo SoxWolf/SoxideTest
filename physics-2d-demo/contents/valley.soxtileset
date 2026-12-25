@@ -1,0 +1,5 @@
+(
+    texture: "pictures/valley.png",
+    grid: (cell: (512, 896)),
+    filter: Linear,
+)

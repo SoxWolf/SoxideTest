@@ -1,0 +1,50 @@
+(
+    reference_height: 1080,
+    roots: [
+        // How many balls lie in the basket.
+        (
+            rect: (anchor: TopRight, offset: (-32, 32), size: (196, 84)),
+            widget: Panel(color: (0.012, 0.008, 0.02, 0.62)),
+            children: [
+                (rect: (anchor: Left, offset: (18, 0), size: (56, 56)), widget: Image(texture: "pictures/ball.png")),
+                (name: "scored", rect: (anchor: Right, offset: (-22, 0), size: (84, 60)),
+                 widget: Label(text: "0", px_size: 46, color: (0.99, 0.94, 0.82, 1.0), align: Right)),
+            ],
+        ),
+        (
+            rect: (anchor: Bottom, offset: (0, -26), size: (1126, 58)),
+            widget: Panel(color: (0.012, 0.008, 0.02, 0.62)),
+            layout: Horizontal(spacing: 10, padding: 10),
+            children: [
+                (rect: (size: (84, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (84, 38)), widget: Label(text: "A D", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (74, 38)), widget: Label(text: "walk", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+                (rect: (size: (96, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (96, 38)), widget: Label(text: "Space", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (78, 38)), widget: Label(text: "jump", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+                (rect: (size: (48, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (48, 38)), widget: Label(text: "S", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (74, 38)), widget: Label(text: "drop", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+                (rect: (size: (48, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (48, 38)), widget: Label(text: "F", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (68, 38)), widget: Label(text: "ball", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+                (rect: (size: (48, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (48, 38)), widget: Label(text: "E", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (58, 38)), widget: Label(text: "dig", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+                (rect: (size: (48, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (48, 38)), widget: Label(text: "G", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (100, 38)), widget: Label(text: "gravity", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+                (rect: (size: (48, 38)), widget: Panel(color: (0.10, 0.075, 0.12, 0.95)), children: [
+                    (rect: (size: (48, 38)), widget: Label(text: "R", px_size: 22, color: (0.99, 0.86, 0.55, 1.0))),
+                ]),
+                (rect: (size: (84, 38)), widget: Label(text: "again", px_size: 22, color: (0.98, 0.93, 0.82, 1.0), align: Left)),
+            ],
+        ),
+    ],
+)
