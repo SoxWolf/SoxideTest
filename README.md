@@ -167,3 +167,11 @@ to four players over the network in the court of a castle, with thrown balls,
 coins and chat. Open
 `multiplayer-demo/multiplayer-demo.soxproj` in the editor and press Play. See
 [multiplayer-demo/README.md](multiplayer-demo/README.md).
+
+## Also here: the languages demo
+
+`languages-demo/` is a separate project with no Rust code: a market stall in
+English, Italian, Japanese, Arabic and Hindi, with a list that scrolls and
+signs in the 3D world. Open `languages-demo/languages-demo.soxproj` in the
+editor and press Play. See
+[languages-demo/README.md](languages-demo/README.md).
