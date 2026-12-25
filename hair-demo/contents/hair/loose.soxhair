@@ -1,0 +1,25 @@
+// Long, loose, with a parting in the middle.
+(
+    strands: 42000,
+    length: 0.44,
+    uneven: 0.2,
+    thickness: 0.00016,
+    material: "materials/hair chestnut.soxmaterial",
+    // The girl's sixth material is her scalp.
+    grows: Slots([5]),
+    toward: (0, -0.5, -1),
+    lift: 0.3,
+    fall: 0.5,
+    volume: 0.016,
+    combs: [
+        // A parting: the front goes to both sides.
+        (at: (0.05, 1.69, 0.115), size: (0.05, 0.07, 0.08), toward: Some((1, 0.1, -0.9)), lift: Some(0.5)),
+        (at: (-0.05, 1.69, 0.115), size: (0.05, 0.07, 0.08), toward: Some((-1, 0.1, -0.9)), lift: Some(0.5)),
+        // Behind the shoulders.
+        (at: (0.12, 1.47, 0.04), size: (0.11, 0.12, 0.13), toward: Some((-0.2, -0.5, -1))),
+        (at: (-0.12, 1.47, 0.04), size: (0.11, 0.12, 0.13), toward: Some((0.2, -0.5, -1))),
+    ],
+    curl: (width: 0.012, every: 0.13, from: 0.35, flat: true),
+    locks: (width: 0.013, pull: 0.5),
+    color: (varied: 0.55, tips: (1.6, 1.5, 1.35)),
+)

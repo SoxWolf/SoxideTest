@@ -23,8 +23,10 @@ KINDS = {
 }
 
 
-def grazer(kind, seed=1, cell=0.030):
-    look = KINDS[kind]
+def grazer(kind, seed=1, cell=0.030, look=None):
+    """`look`: the shape of a kind that is not in `KINDS`. It gets no hair of
+    its own, nor horns."""
+    look = look or KINDS[kind]
     nape, poll = (np.array(p, float) for p in look["neck"])
     nose, r = np.array(look["head"], float), look["body"]
     rig = Rig(kind)
@@ -39,7 +41,7 @@ def grazer(kind, seed=1, cell=0.030):
         rig.bone(f"ear_{n}", "head", poll + (0.07 * s, 0.05, -0.01), poll + (0.19 * s, 0.12, -0.05))
         for leg, z in LEGS:
             back = -0.075 if leg == "hind" else 0.02
-            x = 0.145
+            x = look.get("stance", 0.145)
             rig.bone(f"{leg}_upper_{n}", "chest" if leg == "fore" else "hips", (x * s, 0.80, z), (x * s, 0.46, z + back))
             rig.bone(f"{leg}_lower_{n}", f"{leg}_upper_{n}", (x * s, 0.46, z + back), (x * s, 0.085, z))
             rig.bone(f"{leg}_foot_{n}", f"{leg}_lower_{n}", (x * s, 0.085, z), (x * s, 0.0, z + 0.035))
@@ -47,11 +49,13 @@ def grazer(kind, seed=1, cell=0.030):
     f.limb("chest", (0, BACK - 0.02, 0.0), (0, BACK + 0.00, 0.36), r, r * 0.98, 0.92)
     f.limb("chest", (0, BACK + 0.10, 0.20), (0, BACK + 0.10 + look["hump"], 0.44), r * 0.70, r * 0.66, 0.80)
     f.limb("hips", (0, BACK - 0.01, 0.0), (0, BACK + 0.03, -0.46), r * 0.97, r * 0.96, 0.95)
-    f.limb("neck", nape - (0, 0.03, 0.05), nape * 0.4 + poll * 0.6, 0.20, 0.135, 0.72)
-    f.limb("neck", nape * 0.4 + poll * 0.6, poll, 0.135, 0.105, 0.75)
+    thick = look.get("throat", 0.135)
+    f.limb("neck", nape - (0, 0.03, 0.05), nape * 0.4 + poll * 0.6, 0.20, thick, 0.72)
+    f.limb("neck", nape * 0.4 + poll * 0.6, poll, thick, 0.105, 0.75)
     way = nose - poll
-    f.limb("head", poll, poll + way * 0.42, 0.105, 0.088, 0.88, 0.04)
-    f.limb("head", poll + way * 0.42, poll + way * 0.98, 0.080, 0.068 if kind == "gnu" else 0.058, 1.0, 0.04)
+    skull, jaw, bridge, muzzle = look.get("face", (0.105, 0.088, 0.080, 0.068 if kind == "gnu" else 0.058))
+    f.limb("head", poll, poll + way * 0.42, skull, jaw, look.get("forehead", 0.88), 0.04)
+    f.limb("head", poll + way * 0.42, poll + way * 0.98, bridge, muzzle, look.get("nose", 1.0), 0.04)
     f.limb("tail", *rig.ends["tail"], 0.034, 0.022, melt=0.03)
     for n, s in SIDES:
         f.around(f"ear_{n}", 0.034, 0.016, melt=0.02)
@@ -68,8 +72,9 @@ def grazer(kind, seed=1, cell=0.030):
     p = (points[which][face] - LOW) / (HIGH - LOW)
     uv[face] = np.stack([0.02 + 0.96 * (1 - p[:, 2]), (0.02 + 0.96 * (1 - p[:, 1])) / 3], 1)
     rig.add(f"{kind} coat", points[which], normals[which], uv, faces, follows[which])
-    eyes(rig, "head", poll + way * 0.30 + (0.088 if kind == "gnu" else 0.080, 0.045, 0.01), 0.021)
-    hair(rig, kind, nape, poll, nose, np.random.default_rng(seed))
+    eyes(rig, "head", poll + way * 0.30 + (look.get("eye", 0.088 if kind == "gnu" else 0.080), 0.045, 0.01), 0.021)
+    if kind in KINDS:
+        hair(rig, kind, nape, poll, nose, np.random.default_rng(seed))
     if kind == "gnu":
         horns(rig, poll)
     clips(rig)
@@ -166,13 +171,15 @@ def clips(rig):
     rig.clip("graze", 8.0, graze, 65)
 
 
-def coat(contents, kind, n=1024):
-    """The picture of the hide, seen from the side, from above and in front."""
+def coat(contents, kind, n=1024, look=None, paint=None):
+    """The picture of the hide, seen from the side, from above and in front.
+    `paint` colors a kind that is not in `KINDS`."""
     third, step = n // 3, surfaces.smooth
     down, right = (np.mgrid[0:third, 0:n] + 0.5) / [[[third]], [[n]]]
     patch, grain = surfaces.noise(n, 5, 9), surfaces.noise(n, 6, 160, 0.4)
     color = np.zeros((n, n, 3))
-    look = KINDS[kind]
+    look = look or KINDS[kind]
+    paint = paint or (gnu if kind == "gnu" else zebra)
     nape, poll, nose = np.array(look["neck"][0]), np.array(look["neck"][1]), np.array(look["head"])
     for view in range(3):
         here = slice(view * third, (view + 1) * third)
@@ -182,7 +189,6 @@ def coat(contents, kind, n=1024):
         y = HIGH[1] - b * (HIGH[1] - LOW[1]) if view != 1 else 1.22 + 0.3 * step(z, 0.6, 0.95) * (kind == "zebra")
         x = {0: 0.2, 1: b * HIGH[0], 2: a * HIGH[0]}[view]
         z, y = z + 0.012 * spread, y + 0.012 * spread
-        paint = gnu if kind == "gnu" else zebra
         color[here] = paint(x, y, z, view, step, nape, poll, nose) * (1 + 0.10 * grain[here] + 0.05 * spread)[..., None]
     surfaces.save(contents / "textures", f"{kind}_coat", color, 0.0006 * grain, 2.4, 0.86)
     material(contents / "materials", f"{kind} coat", surface=f"{kind}_coat", metal=0.0)

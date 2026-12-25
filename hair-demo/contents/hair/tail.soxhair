@@ -1,0 +1,17 @@
+// The tail of the horse.
+(
+    strands: 9000,
+    length: 0.72,
+    uneven: 0.3,
+    thickness: 0.0005,
+    material: "materials/hair flaxen.soxmaterial",
+    grows: InCombs,
+    toward: (0, -0.8, -0.5),
+    lift: 0.4,
+    fall: 0.6,
+    volume: 0.02,
+    combs: [(at: (0, 0.93, -0.83), size: (0.09, 0.19, 0.09))],
+    locks: (width: 0.03, pull: 0.5),
+    curl: (width: 0.015, every: 0.2, flat: true),
+    color: (varied: 0.4),
+)

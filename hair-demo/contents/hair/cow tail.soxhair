@@ -1,0 +1,14 @@
+(
+    strands: 4000,
+    length: 0.5,
+    uneven: 0.3,
+    thickness: 0.0009,
+    material: "materials/hair ginger.soxmaterial",
+    grows: InCombs,
+    toward: (0, -1, -0.2),
+    lift: 0.3,
+    fall: 0.6,
+    combs: [(at: (0, 0.87, -0.86), size: (0.08, 0.12, 0.08))],
+    locks: (width: 0.03, pull: 0.5),
+    color: (from_skin: true, varied: 0.3, tips: (1.5, 1.4, 1.25)),
+)
