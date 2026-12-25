@@ -1,0 +1,14 @@
+(
+    parameters: {"speed": (source: Some(Speed), smooth_secs: 0.06)},
+    layers: [(
+        name: "Body",
+        states: [
+            (name: "Rest", motion: Clip("rest"), transitions: [(to: "Crawl", when: [Greater("speed", 0.12)], blend_secs: 0.12)]),
+            (
+                name: "Crawl",
+                motion: Blend1D(parameter: "speed", points: [(at: 0.4, clip: "creep"), (at: 1.6, clip: "run")]),
+                transitions: [(to: "Rest", when: [Less("speed", 0.07)], blend_secs: 0.2)],
+            ),
+        ],
+    )],
+)

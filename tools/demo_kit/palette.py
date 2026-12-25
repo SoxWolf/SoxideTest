@@ -68,6 +68,12 @@ MATERIALS = {
     "eagle brown": dict(color=(0.11, 0.065, 0.035), rough=0.8), "eagle dark": dict(color=(0.035, 0.024, 0.017), rough=0.8), "eagle gold": dict(color=(0.36, 0.20, 0.08), rough=0.8),
     "koi white": dict(color=(0.82, 0.76, 0.68), rough=0.25), "koi orange": dict(color=(0.85, 0.20, 0.02), rough=0.25), "koi black": dict(color=(0.03, 0.03, 0.035), rough=0.25),
     "koi gold": dict(color=(0.80, 0.48, 0.06), rough=0.25), "koi fin": dict(color=(0.85, 0.55, 0.40), rough=0.35, **BOTH_SIDES),
+    # Geckos and butterflies
+    "gecko green": dict(color=(0.13, 0.42, 0.045), rough=0.45), "gecko red": dict(color=(0.62, 0.045, 0.02), rough=0.45), "gecko pale": dict(color=(0.62, 0.62, 0.40), rough=0.6),
+    "gecko slate": dict(color=(0.075, 0.115, 0.16), rough=0.5), "gecko orange": dict(color=(0.80, 0.22, 0.03), rough=0.5),
+    "gecko sand": dict(color=(0.72, 0.42, 0.10), rough=0.5), "gecko brown": dict(color=(0.09, 0.05, 0.03), rough=0.5),
+    "wing blue": dict(color=(0.02, 0.22, 0.80), rough=0.25, emissive="(0.0, 0.03, 0.12)"), "wing dark": dict(color=(0.012, 0.012, 0.02), rough=0.6),
+    "ivy light": dict(color=(0.16, 0.26, 0.07), rough=0.6, **BOTH_SIDES),
     # Vehicles
     "paint red": dict(color=(0.42, 0.012, 0.012), rough=0.16), "paint cream": dict(color=(0.74, 0.67, 0.50), rough=0.18),
     "paint blue": dict(color=(0.02, 0.09, 0.26), rough=0.18), "paint orange": dict(color=(0.72, 0.17, 0.015), rough=0.16),
