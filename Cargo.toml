@@ -6,7 +6,7 @@ members = ["."]
 version = "0.1.0"
 edition = "2021"
 # Matches the engine's real MSRV (enforced in the engine's CI).
-rust-version = "1.88"
+rust-version = "1.95"
 
 [package]
 name = "sausage_playground"
