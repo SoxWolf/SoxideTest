@@ -1,0 +1,1037 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (4.6, 2.0, 6.6), rotation: (0.0331, 0.2896, -0.01, 0.9565), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.9, z_near: 0.05, z_far: 900.0, clear_color: (0.4, 0.6, 0.8, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.4, -1.0, -0.35), color: (1.0, 0.93, 0.82), intensity: 3.2, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 15.7, day_length_minutes: 0.0, latitude_deg: 42.0, north_deg: 0.0, clouds: (coverage: 0.30))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "land",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/land.glb"), materials: [Some("materials/earth.soxmaterial"), Some("materials/meadow.soxmaterial"), Some("materials/hills.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cloister",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/cloister.glb"), materials: [Some("materials/masonry.soxmaterial"), Some("materials/cobbles.soxmaterial"), Some("materials/stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rubble",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/rubble.glb"), materials: [Some("materials/masonry.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "dressed stones",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/dressed stones.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tower",
+                scene_entity: Some((transform: (translation: (10.9, 0.0, -2.1), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/tower.glb"), materials: [Some("materials/masonry.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/gap.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ivy",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/ivy.glb"), materials: [Some("materials/leaves.soxmaterial"), Some("materials/ivy light.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "column 1",
+                scene_entity: Some((transform: (translation: (-6.6, 0.0, 4.4), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "column 2",
+                scene_entity: Some((transform: (translation: (-3.4, 0.0, 4.9), rotation: (0.0, 0.1045, -0.0, 0.9945), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column stump.glb"), materials: [Some("materials/stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "column 3",
+                scene_entity: Some((transform: (translation: (8.4, 0.0, 3.9), rotation: (0.0, 0.2079, -0.0, 0.9781), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column stump.glb"), materials: [Some("materials/stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fallen column",
+                scene_entity: Some((transform: (translation: (-4.6, 0.24, 3.2), rotation: (0.0, 0.2079, -0.0, 0.9781), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum.glb"), materials: [Some("materials/stone.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "beam",
+                scene_entity: Some((transform: (translation: (4.98, 5.54, -2.1), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                children: [
+                    (
+                        name: "beam wood",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/beam.glb"), materials: [Some("materials/timber.soxmaterial"), Some("materials/iron.soxmaterial")])),
+                    ),
+                    (
+                        name: "beam solid",
+                        scene_entity: Some((transform: (translation: (2.13, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                        collider: Some((shape: Cuboid(half_extents: (2.13, 0.13, 0.17)), restitution: 0.1, friction: 0.7)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "lantern 1",
+                scene_entity: Some((transform: (translation: (-6.8, 4.8, -2.1), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/lantern.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "lantern light 1",
+                scene_entity: Some((transform: (translation: (-6.8, 3.3, -2.1), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.62, 0.3), intensity: 5.0, range: 7.0, cast_shadows: true, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "lantern 2",
+                scene_entity: Some((transform: (translation: (0.0, 4.8, -2.1), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/lantern.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "lantern light 2",
+                scene_entity: Some((transform: (translation: (0.0, 3.3, -2.1), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.62, 0.3), intensity: 5.0, range: 7.0, cast_shadows: true, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ruin",
+                scene_entity: Some((transform: (translation: (1.2, 4.6, -1.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                nav_volume: Some((half_extents: (13.0, 5.0, 7.0), voxel: 0.15, medium: Air)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 1",
+                scene_entity: Some((transform: (translation: (2.0625, 0.12, 1.9516), rotation: (-0.0, 0.9988, -0.0, -0.0481), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0429, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 1 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8646, 0.8646, 0.8646)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 2",
+                scene_entity: Some((transform: (translation: (-3.1079, 2.3676, -3.8), rotation: (0.0, 0.1418, -0.0, 0.9899), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9244, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 2 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.1198, 1.1198, 1.1198)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 3",
+                scene_entity: Some((transform: (translation: (0.1546, 0.12, -1.7757), rotation: (0.0, 0.9792, -0.0, 0.2029), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3871, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 3 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0924, 1.0924, 1.0924)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 4",
+                scene_entity: Some((transform: (translation: (2.6529, 2.3532, -3.8), rotation: (0.0, 0.9998, -0.0, 0.0219), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2383, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 4 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8664, 0.8664, 0.8664)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 5",
+                scene_entity: Some((transform: (translation: (-1.055, 0.12, -1.5356), rotation: (-0.0, 0.3691, -0.0, -0.9294), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9321, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 5 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0334, 1.0334, 1.0334)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 6",
+                scene_entity: Some((transform: (translation: (2.9761, 2.2046, -3.8), rotation: (-0.0, 0.3226, -0.0, -0.9465), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3361, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 6 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.855, 0.855, 0.855)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 7",
+                scene_entity: Some((transform: (translation: (0.8437, 0.12, -3.2922), rotation: (-0.0, 0.9999, -0.0, -0.0106), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1183, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 7 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9049, 0.9049, 0.9049)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 8",
+                scene_entity: Some((transform: (translation: (-3.8382, 2.7256, -3.8), rotation: (0.0, 0.8383, -0.0, 0.5452), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9745, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 8 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0386, 1.0386, 1.0386)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 9",
+                scene_entity: Some((transform: (translation: (-2.3932, 0.12, 1.8931), rotation: (0.0, 0.6742, -0.0, 0.7385), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0599, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/hunter.rhai")]),
+                children: [
+                    (
+                        name: "gecko 9 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.066, 1.066, 1.066)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 10",
+                scene_entity: Some((transform: (translation: (-1.5616, 2.4557, -3.8), rotation: (0.0, 0.6758, -0.0, 0.7371), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9073, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 10 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.102, 1.102, 1.102)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 11",
+                scene_entity: Some((transform: (translation: (-6.9272, 0.12, 2.192), rotation: (0.0, 0.9151, -0.0, 0.4032), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3755, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 11 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9578, 0.9578, 0.9578)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 12",
+                scene_entity: Some((transform: (translation: (3.8055, 2.5005, -3.8), rotation: (0.0, 0.6849, -0.0, 0.7287), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2707, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 12 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0321, 1.0321, 1.0321)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 13",
+                scene_entity: Some((transform: (translation: (0.5526, 0.12, -0.2851), rotation: (0.0, 0.642, -0.0, 0.7667), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2205, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 13 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8789, 0.8789, 0.8789)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 14",
+                scene_entity: Some((transform: (translation: (0.7528, 2.5718, -3.8), rotation: (0.0, 0.9257, -0.0, 0.3783), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2993, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 14 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9024, 0.9024, 0.9024)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 15",
+                scene_entity: Some((transform: (translation: (-3.1193, 0.12, 1.8866), rotation: (0.0, 0.9303, -0.0, 0.3667), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2566, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 15 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0154, 1.0154, 1.0154)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 16",
+                scene_entity: Some((transform: (translation: (3.8625, 2.8925, -3.8), rotation: (-0.0, 0.7631, -0.0, -0.6463), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3044, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 16 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8913, 0.8913, 0.8913)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 17",
+                scene_entity: Some((transform: (translation: (0.9111, 0.12, 2.2096), rotation: (0.0, 0.9522, -0.0, 0.3054), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1766, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 17 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9795, 0.9795, 0.9795)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 18",
+                scene_entity: Some((transform: (translation: (4.0815, 2.2856, -3.8), rotation: (0.0, 0.9531, -0.0, 0.3028), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9005, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 18 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9634, 0.9634, 0.9634)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 19",
+                scene_entity: Some((transform: (translation: (-0.107, 0.12, 2.7772), rotation: (-0.0, 0.2375, -0.0, -0.9714), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0637, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 19 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.117, 1.117, 1.117)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 20",
+                scene_entity: Some((transform: (translation: (-5.5541, 2.7409, -3.8), rotation: (0.0, 0.4742, -0.0, 0.8804), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1025, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 20 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8698, 0.8698, 0.8698)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 21",
+                scene_entity: Some((transform: (translation: (2.7255, 0.12, 2.0872), rotation: (0.0, 0.4252, -0.0, 0.9051), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1636, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 21 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9197, 0.9197, 0.9197)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 22",
+                scene_entity: Some((transform: (translation: (-1.7528, 2.4979, -3.8), rotation: (0.0, 0.3277, -0.0, 0.9448), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3322, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 22 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9252, 0.9252, 0.9252)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 23",
+                scene_entity: Some((transform: (translation: (-2.411, 0.12, -2.9278), rotation: (0.0, 0.0086, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9976, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 23 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9423, 0.9423, 0.9423)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 24",
+                scene_entity: Some((transform: (translation: (3.7014, 2.8008, -3.8), rotation: (0.0, 0.9981, -0.0, 0.0612), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1274, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 24 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0301, 1.0301, 1.0301)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 25",
+                scene_entity: Some((transform: (translation: (2.7344, 0.12, -1.1076), rotation: (-0.0, 0.6038, -0.0, -0.7971), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0995, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 25 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0104, 1.0104, 1.0104)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 26",
+                scene_entity: Some((transform: (translation: (1.3183, 2.4512, -3.8), rotation: (-0.0, 0.8257, -0.0, -0.5641), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2487, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 26 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8515, 0.8515, 0.8515)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 27",
+                scene_entity: Some((transform: (translation: (-7.5117, 0.12, -2.3313), rotation: (0.0, 0.6219, -0.0, 0.7831), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0016, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 27 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8632, 0.8632, 0.8632)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 28",
+                scene_entity: Some((transform: (translation: (-5.1849, 2.5409, -3.8), rotation: (-0.0, 0.3503, -0.0, -0.9366), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0748, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 28 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9489, 0.9489, 0.9489)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 29",
+                scene_entity: Some((transform: (translation: (-2.7907, 0.12, 1.1222), rotation: (-0.0, 0.6246, -0.0, -0.781), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3705, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 29 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9514, 0.9514, 0.9514)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 30",
+                scene_entity: Some((transform: (translation: (0.9347, 2.3075, -3.8), rotation: (-0.0, 0.5252, -0.0, -0.851), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0153, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 30 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0852, 1.0852, 1.0852)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 31",
+                scene_entity: Some((transform: (translation: (-1.6862, 0.12, 1.4147), rotation: (-0.0, 0.994, -0.0, -0.1097), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0581, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 31 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9835, 0.9835, 0.9835)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 32",
+                scene_entity: Some((transform: (translation: (-7.2694, 2.0387, -3.8), rotation: (-0.0, 0.9956, -0.0, -0.094), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1386, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 32 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0749, 1.0749, 1.0749)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 33",
+                scene_entity: Some((transform: (translation: (-7.7485, 0.12, 0.3197), rotation: (0.0, 0.9996, -0.0, 0.0294), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.199, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 33 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.047, 1.047, 1.047)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 34",
+                scene_entity: Some((transform: (translation: (-1.3407, 2.5067, -3.8), rotation: (0.0, 0.9997, -0.0, 0.0258), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.2076, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 34 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.917, 0.917, 0.917)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 35",
+                scene_entity: Some((transform: (translation: (-1.0923, 0.12, 1.0705), rotation: (0.0, 0.565, -0.0, 0.8251), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.3952, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 35 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0515, 1.0515, 1.0515)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 36",
+                scene_entity: Some((transform: (translation: (4.0416, 2.2646, -3.8), rotation: (0.0, 0.9843, -0.0, 0.1766), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.0307, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 36 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.8626, 0.8626, 0.8626)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 37",
+                scene_entity: Some((transform: (translation: (-7.7915, 0.12, -1.6961), rotation: (-0.0, 0.4222, -0.0, -0.9065), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9818, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 37 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0362, 1.0362, 1.0362)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 38",
+                scene_entity: Some((transform: (translation: (-4.7827, 2.059, -3.8), rotation: (0.0, 0.5685, -0.0, 0.8227), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.239, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 38 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9854, 0.9854, 0.9854)))),
+                        mesh3d: Some((mesh_path: Some("meshes/tokay.glb"), materials: [Some("materials/gecko slate.soxmaterial"), Some("materials/gecko orange.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 39",
+                scene_entity: Some((transform: (translation: (-1.1371, 0.12, -0.3544), rotation: (0.0, 0.7591, -0.0, 0.651), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 1.1442, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 39 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0991, 1.0991, 1.0991)))),
+                        mesh3d: Some((mesh_path: Some("meshes/banded gecko.glb"), materials: [Some("materials/gecko sand.soxmaterial"), Some("materials/gecko brown.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "gecko 40",
+                scene_entity: Some((transform: (translation: (-5.3813, 2.6595, -3.8), rotation: (0.0, 0.7096, -0.0, 0.7046), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "climbing", settings: (max_speed: 0.9967, acceleration: 7.0, deceleration: 7.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 540.0))),
+                nav_agent_3d: Some((moves: Climb, arrive_radius: 0.25)),
+                avoidance: Some((radius: 0.17, neighbor_dist: 1.2, time_horizon: 0.7)),
+                scripts: Some([(path: "logic/wanderer.rhai")]),
+                children: [
+                    (
+                        name: "gecko 40 body",
+                        scene_entity: Some((transform: (translation: (0.0, -0.092, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (0.9374, 0.9374, 0.9374)))),
+                        mesh3d: Some((mesh_path: Some("meshes/day gecko.glb"), materials: [Some("materials/gecko green.soxmaterial"), Some("materials/gecko red.soxmaterial"), Some("materials/gecko pale.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                        animation_graph: Some((graph: "animations/gecko.soxanimgraph")),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "butterfly 1",
+                scene_entity: Some((transform: (translation: (-5.9794, 3.8384, 1.4207), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 1.5, acceleration: 5.0, deceleration: 5.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 300.0))),
+                nav_agent_3d: Some((turn_radius: 0.4, arrive_radius: 0.3)),
+                avoidance: Some((radius: 0.12, neighbor_dist: 1.5, time_horizon: 1.0)),
+                scripts: Some([(path: "logic/butterfly.rhai")]),
+                children: [
+                    (
+                        name: "butterfly 1 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/butterfly.glb"), materials: [Some("materials/bird eye.soxmaterial"), Some("materials/wing blue.soxmaterial"), Some("materials/wing dark.soxmaterial")])),
+                        animation_player: Some((clip: "flutter", time: 0.0281)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "butterfly 2",
+                scene_entity: Some((transform: (translation: (-7.0, 1.6511, 1.1649), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 1.5, acceleration: 5.0, deceleration: 5.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 300.0))),
+                nav_agent_3d: Some((turn_radius: 0.4, arrive_radius: 0.3)),
+                avoidance: Some((radius: 0.12, neighbor_dist: 1.5, time_horizon: 1.0)),
+                scripts: Some([(path: "logic/butterfly.rhai")]),
+                children: [
+                    (
+                        name: "butterfly 2 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/butterfly.glb"), materials: [Some("materials/bird eye.soxmaterial"), Some("materials/wing blue.soxmaterial"), Some("materials/wing dark.soxmaterial")])),
+                        animation_player: Some((clip: "flutter", time: 0.0668)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "butterfly 3",
+                scene_entity: Some((transform: (translation: (-0.3827, 3.9526, 2.3138), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 1.5, acceleration: 5.0, deceleration: 5.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 300.0))),
+                nav_agent_3d: Some((turn_radius: 0.4, arrive_radius: 0.3)),
+                avoidance: Some((radius: 0.12, neighbor_dist: 1.5, time_horizon: 1.0)),
+                scripts: Some([(path: "logic/butterfly.rhai")]),
+                children: [
+                    (
+                        name: "butterfly 3 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/butterfly.glb"), materials: [Some("materials/bird eye.soxmaterial"), Some("materials/wing blue.soxmaterial"), Some("materials/wing dark.soxmaterial")])),
+                        animation_player: Some((clip: "flutter", time: 0.0388)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "butterfly 4",
+                scene_entity: Some((transform: (translation: (-0.273, 3.8039, 0.9727), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 1.5, acceleration: 5.0, deceleration: 5.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 300.0))),
+                nav_agent_3d: Some((turn_radius: 0.4, arrive_radius: 0.3)),
+                avoidance: Some((radius: 0.12, neighbor_dist: 1.5, time_horizon: 1.0)),
+                scripts: Some([(path: "logic/butterfly.rhai")]),
+                children: [
+                    (
+                        name: "butterfly 4 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/butterfly.glb"), materials: [Some("materials/bird eye.soxmaterial"), Some("materials/wing blue.soxmaterial"), Some("materials/wing dark.soxmaterial")])),
+                        animation_player: Some((clip: "flutter", time: 0.1366)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "butterfly 5",
+                scene_entity: Some((transform: (translation: (-2.6432, 3.4542, 1.3484), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                character_mover: Some((mode: "flying", settings: (max_speed: 1.5, acceleration: 5.0, deceleration: 5.0, capsule_half_height: 0.0, capsule_radius: 0.09, turn_rate_deg: 300.0))),
+                nav_agent_3d: Some((turn_radius: 0.4, arrive_radius: 0.3)),
+                avoidance: Some((radius: 0.12, neighbor_dist: 1.5, time_horizon: 1.0)),
+                scripts: Some([(path: "logic/butterfly.rhai")]),
+                children: [
+                    (
+                        name: "butterfly 5 body",
+                        scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                        mesh3d: Some((mesh_path: Some("meshes/butterfly.glb"), materials: [Some("materials/bird eye.soxmaterial"), Some("materials/wing blue.soxmaterial"), Some("materials/wing dark.soxmaterial")])),
+                        animation_player: Some((clip: "flutter", time: 0.1001)),
+                    ),
+                ],
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 1, seed: 3, half_extents: (8.0, 8.0), paint: Some((density: 26.0, tiles: {(-2, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000099", "00000000000000000000000000000999", "00000000000000000000000000098899", "00000000000000000000000000999999", "00000000000000000000000009999999", "00000000000000000000000099999999", "00000000000000000000000999999999", "00000000000000000000009999999999", "00000000000000000000099999999999", "00000000000000000000999999999999", "00000000000000000009999999999999", "00000000000000000099999999999999", "00000000000000000999999999999999", "00000000000000009999699999999999", "00000000000000009999999999999999", "00000000000000099999999999999999", "00000000000000999999999999999999", "00000000000000999999999999999999"], (-2, -1): ["00000000000009999999999999999999", "00000000000099999999999999999999", "00000000000099999999999999999999", "00000000000999999999999999999999", "00000000000999999999999999999999", "00000000009999999999999999999999", "00000000009899999999999999999999", "00000000099999999999999999989999", "00000000099999999999998999989999", "00000000999999999999999999999999", "00000000999889999999999999999999", "00000000999999999999999999999999", "00000009999999999999999999999999", "00000009999999999999999999999999", "00000009999999999999999999999999", "00000099999999999999999999999999", "00000099999999999999999999999999", "00000099999999999999999999999999", "00000099999999999999999999999999", "00000999999999999987999999999999", "00000999999999999999999999999799", "00000999999999999999999999999799", "00000999999999999999999999999999", "00000999999998999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999899999", "00009999999999999999999999999999", "00009999999999999999999999999999"], (-2, 0): ["00009999999999999999889999999999", "00009999999999999999999999999999", "00009899998999999999999999999999", "00009899999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00009999999999999999999999999999", "00000999999999999999999999999999", "00000999999999999999999999999999", "00000999999999999999999999999999", "00000999999999999999999999999999", "00000999999999999999999999999999", "00000099999999999999999999999999", "00000099999999999999999999999999", "00000099999979999999999999999999", "00000099999999999999999999999999", "00000009999999999999999999999999", "00000009999999999999999999999999", "00000009999999999999999999999999", "00000000999999999999999999999999", "00000000999999999999999996899999", "00000000999999999999999999999999", "00000000099999999999999999999999", "00000000078999999999999999999999", "00000000009999999999999999999999", "00000000009999999999999999999999", "00000000000999999999999999999999", "00000000000999899999999999999999", "00000000000099999999999999999999", "00000000000099999999999999999999", "00000000000009999999999999999999"], (-2, 1): ["00000000000000999999999999999999", "00000000000000999999999999999999", "00000000000000099999999999969999", "00000000000000009999999999999999", "00000000000000009899999999999999", "00000000000000000999999999999999", "00000000000000000099999999989999", "00000000000000000009999999999999", "00000000000000000000999999999999", "00000000000000000000099999999999", "00000000000000000000009999999999", "00000000000000000000000999999999", "00000000000000000000000099999999", "00000000000000000000000009999999", "00000000000000000000000000999999", "00000000000000000000000000099899", "00000000000000000000000000000999", "00000000000000000000000000000099", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-1, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000099999999", "00000000000000000009999999999999", "00000000000000099999999999999999", "00000000000099999999999999999999", "00000000099999999999999999999999", "00000009999999999999999999999999", "00000999999999999999999999999999", "00099999999999999999999899999999", "09999999999999999999999999999999", "99999999999977999999999999999999", "99999999999999999999999999999999", "99999999999999999999999799999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99987999999999999999999999999999", "99998999999999999999999999999999", "99999999999999689999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999"], (-1, -1): ["99999999999999999999999999978999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999989999999999999999999999999", "99999999999999999999999999999999", "99999999999999998999999999999999", "99999999999999999999999999999999", "99999989999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999899", "99999999999999999999999999999999", "99999999999999999997999999999999", "99999999999999999997999999999999", "99999999999999999999999999999889", "99989999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999990000000000000000000", "99999999999990000000000000000000", "99999999999990000000000000000000", "99999999998990000000000000000000", "99999999997890000000000000000000", "99999999999990000000000000000000", "99999999999990000000000000000000", "99999999999990000000000000000000", "99999999997890000000000000000000"], (-1, 0): ["99999989999990000000000000000000", "99999937888998533555310000245555", "99999900000000000000000000000000", "99999900000000000000000000000000", "99999900000000000000000000000000", "99999900000000000000000000000000", "99999900001000340000010000000000", "99999973355101686115997799300003", "99999999999635999779999999700007", "99999999999999999999998799800006", "98799999999999999999999999910004", "99999999999999999999999999990001", "99999999999989999999999999990000", "99999999999999999999999999980000", "99999999999999999999999999994000", "99999999999999999999999999999000", "99999999999999999999999999999200", "99999999999999999999999999999000", "99999999999999999999999998897000", "99999999999999999999999999999000", "99999999999999999998899999999000", "99999999999999999999999999998000", "99999999999999999999999999993000", "99976999999999999999999999994000", "99999999999999999999999999995000", "99999999999999999999999999990000", "99999999999999999999999999910000", "99999999999999999999999999700004", "99999999999999999999999999800059", "99999999999999998799999999600079", "99999999999999999999999999300028", "99999999999999999999999999200017"], (-1, 1): ["99999999999999999999999999500049", "99999999999999999999989999800039", "99999999999999999999999999900004", "99999999999999999999999999900000", "99999889999999999999999999950000", "99999999999999999999999999991001", "99999999999999999999999999993000", "99999999999999999999999999993000", "99999999999999999999999999996000", "99999999999999999999999999998000", "99999999999999999988999999998000", "99999999999999999999999999996000", "99999999899999999999999999995000", "99999999999999999999999999996000", "99999999999999999998999999996000", "99999999999999999999999999995000", "99999999999999999999999999994000", "99999999999999999999999999992000", "99999999999999999999999999960000", "09999999999999999999999999840000", "00099999999999999999999999820000", "00000999999999999999999999500004", "00000009999999999999999997000007", "00000000099999999999999997000018", "00000000000099999999999999300006", "00000000000000099999999999600006", "00000000000000000009999999400006", "00000000000000000000000099500005", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "99999999000000000000000000000000", "99999999999990000000000000000000", "99999999999979999000000000000000", "99999999999999999999000000000000", "99899999999999999999999000000000", "99999999999999999999999990000000", "99999999999999999999999999900000", "99999999999999999999999999999000", "99999999999999999999999999999990", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999899999999999", "99999999999999999999999999999999", "99999999999999999999999999999968", "99986999999999999999999999999999", "99999999999999999999999999999999", "99999999999999889999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999989999", "99999999999999999999999999999999", "99999999999999999999978999999999"], (0, -1): ["99999999999999999999998999999999", "99999999999999999999999999999999", "99999869999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999998999999999999", "99999999999999999999999999999999", "99999999999999999999999999999899", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999998999999999999999999", "99999999999998999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999899999", "99999999999999999999999999999999", "00000000000000000999900999999999", "00000000000000000990000009999999", "00000000000000000900000000999999", "00000000000000000900000000999999", "00000000000000000000000000999999", "00000000000000000000000000999999", "00000000000000000900000000999999", "00000000000000000900000009999999", "00000000000000000990000099999999"], (0, 0): ["00000000000000000447999999999999", "44468864344324786214774245997999", "00000000000000452000000000996999", "00000000000000000000000000999999", "00000000000000000000000000999999", "00000000000000000000000000999999", "00000000022000243113300000999999", "52134200599534897679962257999999", "99999988999988987689998899999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "89999999999999999999999999999999", "69999999999999999999999999999999", "39999999999999999998999999999999", "19999999999999999999999999999989", "09999999989999999999999999999989", "09999999999999999999999999999999", "09999999999999999998799999999999", "09999999999999999999999999999999", "09999999999999999999999999999999", "29999999999999999999999999999999", "19999999999999999999999999999999", "09999999999999999999999999999999", "39999999999999999999999999999999", "79999999999999999999999999999999", "69999999999999999999999999999999", "48999999999999999999999999999999", "79999999999999999999999999999999", "99999999998699999999999999999999", "99999999999999999999999999999999", "99999999999999999999977999999999", "99999999999999999999999999999999"], (0, 1): ["99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999989999999", "69999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "69999999999999999999999999999999", "16799999999999999999999999999999", "27899999999999999999999999999999", "59999999999987999999999999999999", "49999999999999999999999999999999", "04679999999999999999999999999999", "05799999999999999999999999999999", "39999999999999999999999999999999", "49999999999999999999999999999999", "09999999999999999999999999899999", "07999999999999999999999999999999", "39999999999999999999999999999999", "79999999999999999999999999999999", "69999999999999999999999999799990", "59999999999999999999999999999000", "99999999999999999999999999900000", "99999999999999999999999990000000", "99999999999999999999999000000000", "99997799999999999999000000000000", "99999999999999999000000000000000", "99999999999990000000000000000000", "99999999000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (1, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "99000000000000000000000000000000", "99900000000000000000000000000000", "99999000000000000000000000000000", "99999900000000000000000000000000", "99999990000000000000000000000000", "99999999000000000000000000000000", "99999999900000000000000000000000", "99999999990000000000000000000000", "99999999989000000000000000000000", "99999999999900000000000000000000", "99999999999990000000000000000000", "99999999999999000000000000000000", "99999999999789900000000000000000", "99999999999999990000000000000000", "99999999999999990000000000000000", "99999999999999999000000000000000", "99999999999999999900000000000000", "99999999999999999900000000000000"], (1, -1): ["99999999999999999990000000000000", "79999999999999999999000000000000", "99999999999999999999000000000000", "99999999999999999999900000000000", "99999999999999999999900000000000", "99999999999999999999990000000000", "99999999999999999999990000000000", "99999999999996999999999000000000", "99999999999998999999999000000000", "99999999999999999999999800000000", "99999999999999999999999900000000", "99999999999999999999999900000000", "99999999999999999999999990000000", "99999999999999999999999990000000", "99999999999999999999999990000000", "99999999999999999999999999000000", "99999999999999999999999999000000", "99999999999999999999999999000000", "99999999999999999999999999000000", "99999999999999999999999999900000", "99999999999999989999999999900000", "99999999999999999999999999900000", "99998799999999999999999999900000", "99999899999999999999999999900000", "99999999999999989999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000"], (1, 0): ["99999999999999999999999999990000", "99999999999999999999997999990000", "99999999999999999999999999990000", "99999988999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999990000", "99999999999999999999999999900000", "99999999999999999998899999900000", "99999999999999999998899999900000", "99999999999999999999999999900000", "99999999999999999999999999900000", "99999999999999999999999999000000", "99999999999999999999999999000000", "99999999999999999999999999000000", "99999999999999999999999999000000", "99999999999999999999999990000000", "99999999999999999999999990000000", "99999999999999999999999990000000", "99999999999999999999999900000000", "99999999999999999999999900000000", "99999999999999999999999900000000", "98999999999999999999999000000000", "99999999999899999999999000000000", "99999999999799999999990000000000", "99999999999999999999990000000000", "99999899999999999999900000000000", "99999999999999999999900000000000", "99999999999999999999000000000000", "99999999999999999999000000000000", "99999999999999999990000000000000"], (1, 1): ["99999999999999999900000000000000", "99999999999999999900000000000000", "99999999999999999000000000000000", "99999999999999990000000000000000", "99779999999999990000000000000000", "99999999999998900000000000000000", "99999999999997000000000000000000", "99999999999990000000000000000000", "99999999999900000000000000000000", "99999999999000000000000000000000", "99999999990000000000000000000000", "99999999900000000000000000000000", "99999999000000000000000000000000", "99999990000000000000000000000000", "99999900000000000000000000000000", "99999000000000000000000000000000", "99900000000000000000000000000000", "99000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"]})), min_scale: 0.75, max_scale: 1.25, align_to_normal: true, max_slope: 50.0, cull_distance: 70.0, shadow_distance: 20.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.0, flutter: 0.0, gusts: 0.6)), altitude: Some((-1.0, 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "flowers",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/flowers.glb", count: 1, seed: 4, half_extents: (8.0, 8.0), paint: Some((density: 5.0, tiles: {(-2, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000099", "00000000000000000000000000000499", "00000000000000000000000000000699", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000990", "00000000000000000000000000037998", "00000000000000000000000000960997", "00000000000000000000000039990000", "00000000000000000000000019995000", "00000000000000000000000023053000", "00000000000000000000000002069000", "00000000000000000000000000099990", "00000000000000000000000000099990", "00000000000000000000000000099790", "00000000000000000000000000099700", "00000000000000000000000000099400", "00000000000000000000000000099909", "00000000000000000000000000999609", "00000000000000000000900003996009", "00000000000000000000900000690009", "00000000000000000000900000000009", "00000000000000000000000000000009", "00000000000000000000000000000001", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-2, 0): ["00000000000000000000000000000000", "00000000000000000000000000001000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000099", "00000000000000000000000000000499", "00000000000000000000000000000099", "00000000000000000000000000000020", "00000000000000000000050000000000", "00000000000000000000009000000000", "00000000000000000000009000000000", "00000000000000000000009808990000", "00000000000000000000009999997200", "00000000000000000000000999117900", "00000000000000000000000999700000", "00000000000000000000000099900000", "00000000000000000000000099900000", "00000000000000000000000009990000", "00000000000000000000000009990000", "00000000000000000000000000800000", "00000000000000000000000000900000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-1, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000009999", "00000000000000000000000000059999", "00000000000000000000000000069999", "00000000000000000000000000099999", "00000000000000000000000000099999", "00000000000000000000060000069999", "00000000000000000000992200000999", "00000000000000000000982999100599", "00000000000000000000000395999039", "00000000000000000000000010999603", "00000000000000000000000009999900", "00000000000000000000000000009930"], (-1, -1): ["00030000000000000000000000008800", "00000000000000000000000100000000", "00000000000007300000000000000099", "00000310000099200000000000000099", "00000690090097000000000000000049", "90000780099000000000990000000004", "95000073999010000000999000000000", "90000001999000000049999000000000", "90000000999000000099999900000000", "00000000700000000070039940000000", "00000000900000000040005900000000", "00000009999000400300000000000000", "99000007999900106900000000000000", "00000000999950009999000000003890", "00000000099990000099900990099990", "00000000099999000097000000000800", "00000000099999900000007990000000", "00000000002999000000079990000000", "00000000000990000000099991000000", "00000000000030000000999999000000", "00000000000100000009999999999000", "00000000009990000089999999990000", "00000700009980000004999999920000", "90099990000000000000000000000000", "99699990000000000000000000000000", "99532000000000000000000000000000", "99000000000000000000000000000000", "95000000000000000000000000000000", "90000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-1, 0): ["00000000000000000000000000000000", "00000000000000033553000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00003500000000000000000000000000", "00000500000000240000000000000000", "90000000000001380000000000000000", "00000000000005600000000000000000", "00000000000000960000000000000000", "00000000000000999900000000000000", "00000000000002999900000000000000", "00000990000000999999400000000000", "00009999000002999999900000000000", "00003990000000969999900000000000", "00000000000000999995000000000000", "00000000000002999230000000000000", "00000000000000010000000000000000", "00000000000000000000000000000000", "00000000006551000000000000000000", "00000000000069000000000000000000", "00000000000000400010000000000000", "00000000000001999990000000000000", "00000000002606999990000000000000", "00000000009900999920000000000000", "00000000099900099993000000000000", "00000000099930009999900000000000", "00000000099500009999900000000000", "00000000000300039999800000000000", "00000000000000000000000000000000", "00000999000000000000000000000000", "00003999999300000000000000000000"], (-1, 1): ["00000999999800000000000000000000", "00099990009900000000000000000009", "00000000001500000000006000000004", "00000000000000000000005000000000", "00000000000030000000000000000000", "00000000002040000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000002000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "99999920000000000000000000000000", "99986900000000000000000000000000", "99999900000000000000000000000000", "99999920000000000000000000000000", "99999900000000000090000000000000", "93999000000000000999900000000000", "90004000000000008999700000000000", "93000000000000002990000000000000", "90000000000000000000000000000000", "30003000000000000000000000000000", "08999900000000000009900000000000", "02999900000000000099900000000000"], (0, -1): ["00999920000000000999900000000000", "00999999962000000990000000000000", "94999869990200000000000000000000", "90000099990000000000000000000000", "90000099990000000000000000000000", "40009999992000000000000000000000", "00049999999000000000000000690000", "00007899999990000000000000000000", "00000499999990000000000000000000", "00000799999999000000000000000040", "00000999999991000000000000000010", "00600099999990000000000000065000", "00000899999000000000000000099999", "00007999999982000000000000009999", "03496999999997000000000000006999", "00991599999997000000000000000999", "00990299999999000000000000000999", "00370299999999900000000000000000", "00000000990999999000000000000000", "00000000990029994000000000000000", "00000002332000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000001", "00000000000000000900000000000009", "00000000000000000900000000000047", "00000000000000000000000000000099", "00000000000000000000000000000999", "00000000000000000900000000008990", "00000000000000000900000000009990", "00000000000000000900000092009910"], (0, 0): ["00000000000000000400005992009910", "00000004300004786000000245197990", "00000000000000452000000000596992", "00000000000000000000000000069999", "00000000000000000000000000000999", "00000000000000000000000000000999", "00000000022000000000000000009999", "00000000596000000000000000099991", "00000000699000002630000000999990", "00000000799000000990000000999940", "00000000098000007999990000009930", "00000000009000999999990000009910", "00000000089400999999994100000009", "00000000002000999998999890000009", "00000000000000019990099970000009", "00000000030000000000009990000009", "00000000000000000000000490438000", "00000000000000000000000001599900", "00000000000000000000000004999980", "00000000000000000000000000999970", "00000000000000100000000000970058", "00000000000009990000000005000000", "00000000009009992006991089000000", "00780000000009999000991099964000", "00090000000000999300999676499000", "00000000000000999900999999999000", "00000000000000999999999999997000", "00000040000009999999999999200000", "00000092000009999999999999004900", "00000490000008999999999999079940", "00000290000000299999007999399900", "00004490090000000029300997999110"], (0, 1): ["00029960090000000000000100090000", "93599090010000000000000000000000", "99999198990000000000000000000000", "69999097960000000000000000000000", "99990210040000079000000000000000", "00048991013000069899300000000000", "00099999909400000399800000000000", "00099999404400000990000000000000", "00099999200000000000000000000000", "00019999000000000000000000000000", "00002999400000000000000000000000", "03659990000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (1, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00006000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "10000000000000000000000000000000", "80000000000000000000000000000000", "50000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "09900000000000000000000000000000", "09900000000000000000000000000000", "99000000000000000000000000000000", "99000000000000000000000000000000", "90000000000000000000000000000000", "00000000000000000000000000000000", "00000290003500000000000000000000", "00059099000500000000000000000000", "00055699000800000000000000000000", "00000097000400000000000000000000", "00000000010000000000000000000000"], (1, 0): ["00000000010000000000000000000000", "00000000069900000000000000000000", "00000000000500000000000000000000", "60000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000920000000000000000000000000", "00000100000000000000000000000000", "99990000000000000000000000000000", "99999000000000000000000000000000", "99995004000000000000000000000000", "99920000000000000000000000000000", "99900000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "40000000000000000000000000000000", "40000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "04000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"]})), min_scale: 0.8, max_scale: 1.2, align_to_normal: true, max_slope: 40.0, cull_distance: 55.0, shadow_distance: 15.0, translucency: 0.4, two_sided: true, wind: Some((strength: 0.12, frequency: 0.8, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.0, flutter: 0.0, gusts: 0.6)), altitude: Some((-1.0, 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "bushes",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/bush.glb", count: 1, seed: 6, half_extents: (8.0, 8.0), paint: Some((density: 0.35, tiles: {(-3, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000006000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-3, 0): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000960", "00000000000000000000000000002402", "00000000000000000000000000000003", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000266", "00000000000000000000000000000799", "00000000000000000000000000000999", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-2, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000499", "00000000000000000000000000000299", "00000000000000000000000000000499", "00000000000000000000000000000699", "00000000000000000000000000000099", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000004", "00000000000000000000000000000007", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000010000000000000000000", "00000000000992000000000000000000", "00000000009999900000000000000000", "00000000099999990000000000000000", "00000000099999990000000000000000", "00000000999999990000000000000000", "00000009999999990000000000000000", "00000009999999900000000000000000", "00000099999900000000000000000000", "00000999999000000000000000000000", "00000999999000000000000000000000", "00009999999100000000000000000000"], (-2, -1): ["00009999998000000000000000000000", "00009999900000000000000094000000", "00002320000000000000099999000000", "00000000000000000000999994000000", "00000000000000000016999990000000", "00000000000000000099999992000000", "00000000000000000099999999300000", "00000000000000001999999999900000", "00199100000000059999999999956990", "01999600000000099999999999999999", "00899000000000049999999999999999", "00002100000000059999999999999900", "00000000000000049999999999999000", "00000000000000001599999999970000", "00000000000000000079999999500000", "00000000000000000029999999300000", "00000000000000000004431000000204", "00000000000000000000000000001000", "00000000000000000000000000004302", "00000000000000000000000000079965", "00000000000000000000000000099200", "00000000000000999000000000000000", "00000000000008999100000093000000", "00000000000003999000000799000000", "00000000000000394000002999200000", "00000000000000000000000599000006", "00000000000000000000000099000002", "00000000000000000000000007409999", "00000000000000000000000003999999", "00000000000000000000000008999999", "00000000000000000000000009999999", "00000000000000000000000003999993"], (-2, 0): ["00000000000000000000000003999993", "00720000000000000000070000499910", "06520000000000000000040000699900", "22010000000000000000066000999940", "20160000000000000000099999999994", "40000000000000000000099999999990", "99000000000000000000019999999990", "99200000000000000000000999999980", "99900000008910000000000003800000", "99900000000970001200000000000000", "00000000000341019900000000000000", "00000000000499999970000000000000", "69964000009999999910000000000000", "99999900099999999200000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-1, -3): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000099900000", "00000000000000000099999999300000", "00000000000000890099999999000000", "00000000000000999599999980000000"], (-1, -2): ["00000000000000999039998000000000", "00000000000000461000010000000000", "00003873000000000000000000000000", "00009999000000000030000000000000", "60089996000000000000000000000000", "99999990000000000000000000000000", "99999991000000000000000000000000", "99999996000000000000000000000000", "99999999930000000000000000000000", "99999999990000000000000065000000", "00059999995000039910999999400000", "00009999999005999994899999000000", "00000199980069999999999990000000", "00000009500199999999999980000000", "00000000000999999999999990000000", "31000000009999999999999999790000", "99999200099999999999999999998480", "99999000799999999999999999999990", "00798000998999999999999999799990", "00350000612005009999000995069992", "00000000000000000194000000069990", "00400000000000000000000000047500", "00056300000000000000000000050000", "00000000000000000000000000010000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000099890000000", "00000000000000000000099999000000", "00000000000000000000099999000000", "00000000000000000000039999509700"], (-1, -1): ["00000000000000000000070099999900", "00000000000000000099892009999900", "00000000000400001999999009999950", "00000000000960099999999999989999", "00000000000432999999999999900000", "00000000000006999999999000000000", "00000000000000999999900000000000", "00000000000000799990000000000000", "00000000000000009000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "83000000000000000000000000000000", "60000000000000000000000000000000", "40000000000000000000000000000000", "00000000000000000000000000000000", "00000094000000000000000000000000", "00000090000000000000000000000000", "00002890000000000000000000000000", "99999790000000000000000000000000", "99999180000000000000000000000000", "99995000000000000000000000000000", "99994000000000000000000000000000", "99995000000000000000000000000000", "99990000000000000000000000000000", "99990000000000000000000000000000", "99990000000000000000000000000000", "44870000000000000000000000000000"], (-1, 0): ["44870000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00500000000000000000000000000000", "00400000000000000000000000000000", "02999999000000000000000000000000", "02999999000000000000000000000000", "00056899900000000000000000000000", "00000010300000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, -3): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00999209000000000000000000000000", "00999899999999000000000000000000", "00899999999999000000000000000000", "00799999999999027999990000000000"], (0, -2): ["00089999999999999999999900000000", "00002999999999999999999999800000", "00000999999999999999999999940000", "00005999999999999999969999990000", "00009999997599999999908999990000", "00006997300099999999301998900000", "00000302600099999999200300470000", "00000023610099999996100632799000", "00004999999999999999966851699300", "00799999999999999999999993897000", "00999999999999999999999999997000", "00099999999999999999999999996000", "00000999999999999999999999999000", "00000029999999999999999999999000", "00000000999999934999999999999930", "00000000199999963599999999999997", "00000000019999996109999999999999", "00000000009999999600999999999979", "00000000007999999900099999991004", "20000000000999999900006999990000", "00000000000999999950000999990000", "00000000000199999999406999990000", "00000000000009999999319999950000", "00000000000007999999009996000000", "00000000000000999999749990000000", "00000000000000130399999980000000", "00000000000000000079999900000000", "00000000000000000079999400000000", "00000000000000000049501200000000", "00000000000000000000000000060000", "00000000000000000000099899999900", "00000000000000000000499999999970"], (0, -1): ["00000000000000000000899999999999", "00000000000000000000999999999999", "00000000000000000008999999999999", "99300000000000000009999999999999", "00000000000000000009999999999999", "00000000000000000009999999999000", "00000000000000000000999999990000", "00000000000000000000099999950000", "00000000000000000000099999000000", "00000000000000000000099930000000", "00000000000000000000030000000000", "00000000000000000000000000000000", "00000000000000000005000000000000", "00000000000000000000000000000000", "00000000000000000000055200000000", "00000000000000000000009970000000", "00000000000000000000009999968000", "00000000000000000000000999999000", "00000000000000000000000999999000", "00000000000000000000000000001000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000002", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, 0): ["00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000998899", "00000000000000000000000009999999", "00000000000000000000000009999999", "00000000000000000000000005999999", "00000000000000000000000000994499", "00000000000000000000000000200000", "00000000000000000000000052000000", "00000000000000000000000960000000", "00000000000000000000000990000000", "00000000000000000000009990000000", "00000000000000000000009900000000", "00000000000000000000099900000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (1, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000200000000000000000000000000", "00000040000000000000000000000000", "03999100000000000000000000000000", "08995000000000000000000000000000", "00120000000000000000000000000000", "00200000000000000000000000000000", "00920002980000000000000000000000", "29970009999113000000000000000000", "99990009999999000000000000000000", "99999149999996000000000000000000", "99999962999999000000000000000000", "99999930483990000000000000000000", "00065400000000000000000000000000", "00000200000000000000000000000000", "00000400000000000000000000000000", "00000200000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000006930000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000320000000000000000035500000", "00000990000000000000000002490000"], (1, -1): ["50000990000000000000000000260000", "96000770000000000000000000009000", "99100050000000000000000000009000", "99000000000000000000000000000900", "50000000000000000000970000000500", "00000000000000000009993000000990", "00000000000000000009998000000990", "00000000000000000099999000000690", "00000000000000000099999000000099", "00000000000000000899999000000499", "00000000000000000599999000000099", "00000000000000000000999000000039", "00000000000000000000999000000099", "00000000000000000000999999100089", "00000000000000000000999999900099", "00000000000000000000049999900099", "00000000999000000000003999400099", "00000029999900000000000042000008", "00000099999900000000000000000004", "00012499999900000000000000000001", "00006699999000000000000000000000", "09000089994000000000000000000000", "99900019500000000000000000000000", "99900000000000000000000000000000", "99900000000000004799999900000000", "97000000000000008999999990000000", "00000000000061000999999993000000", "00000000000293000099999999001900", "00020000000496000009999999999600", "00699000004995000009999999999000", "17999700069996000009999999999000", "99999963389992000009999999999000"], (1, 0): ["99999963389992000009999999999000", "99999998009990000002999999990000", "99999990002900000000899999990000", "99999300000000000000089999995000", "99996000000000000000009999999940", "99999000000000000000099999999999", "20998000000000000000699999999999", "00897000000000000000999999999999", "00280000000000000000999999999999", "00000000000000000000999999999999", "00000000000000000000999999999999", "00000000000000000000299999999999", "00000000000000000000000999999999", "00000000000000000000000199999999", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (2, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "70000000000000000000000000000000", "50000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "99000000000000000000000000000000", "99000000000000000000000000000000", "99000000000000000000000000000000", "99000000000000000000000000000000", "99900000000000000000000000000000", "49900000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (2, 0): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00030000000000000000000000000000", "71090000000000000000000000000000", "99990000000000000000000000000000", "99200000000000000000000000000000", "99000000000000000000000000000000", "92000000000000000000000000000000", "80000000000000000000000000000000", "70000000000000000000000000000000", "20000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"]})), min_scale: 0.8, max_scale: 1.5, max_slope: 40.0, cull_distance: 160.0, shadow_distance: 50.0, translucency: 0.5, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.08, frequency: 0.6, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.1, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 1",
+                scene_entity: Some((transform: (translation: (-78.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 620, seed: 5, half_extents: (52.0, 90.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 2",
+                scene_entity: Some((transform: (translation: (82.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 620, seed: 6, half_extents: (52.0, 90.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 3",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, -74.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 480, seed: 7, half_extents: (40.0, 48.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 1",
+                scene_entity: Some((transform: (translation: (-15.5, 0.0, -7.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 1, half_extents: (0.1, 0.1), min_scale: 1.0, max_scale: 1.1, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 2",
+                scene_entity: Some((transform: (translation: (3.5, 0.0, -12.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 2, half_extents: (0.1, 0.1), min_scale: 1.2, max_scale: 1.3, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 3",
+                scene_entity: Some((transform: (translation: (17.0, 0.0, -9.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 3, half_extents: (0.1, 0.1), min_scale: 1.1, max_scale: 1.2, translucency: 0.4, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+    ],
+)
