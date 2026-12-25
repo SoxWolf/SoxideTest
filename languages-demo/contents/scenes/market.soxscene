@@ -1,0 +1,207 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (0.0, 1.9, 7.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.9, z_near: 0.05, z_far: 500.0, clear_color: (0.4, 0.6, 0.8, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                directional_light: Some((direction: (-0.45, -0.8, -0.6), color: (1.0, 0.86, 0.7), intensity: 2.8, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 17.0, clouds: (coverage: 0.35))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ground",
+                scene_entity: Some((transform: (translation: (0.0, -0.5, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (80.0, 1.0, 80.0)))),
+                mesh3d: Some((materials: [Some("materials/grass.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "path",
+                scene_entity: Some((transform: (translation: (0.0, 0.01, 2.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (30.0, 0.04, 3.0)))),
+                mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "counter",
+                scene_entity: Some((transform: (translation: (0.0, 0.5, -0.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (4.2, 1.0, 0.9)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "post 1",
+                scene_entity: Some((transform: (translation: (-2.0, 1.45, -1.6), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.12, 2.9, 0.12)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "post 2",
+                scene_entity: Some((transform: (translation: (2.0, 1.45, -1.6), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.12, 2.9, 0.12)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "post 3",
+                scene_entity: Some((transform: (translation: (-2.0, 1.45, 0.1), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.12, 2.9, 0.12)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "post 4",
+                scene_entity: Some((transform: (translation: (2.0, 1.45, 0.1), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.12, 2.9, 0.12)))),
+                mesh3d: Some((materials: [Some("materials/wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 1",
+                scene_entity: Some((transform: (translation: (-1.83, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/red.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 2",
+                scene_entity: Some((transform: (translation: (-1.2200000000000002, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 3",
+                scene_entity: Some((transform: (translation: (-0.6100000000000001, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/red.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 4",
+                scene_entity: Some((transform: (translation: (0.0, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 5",
+                scene_entity: Some((transform: (translation: (0.6099999999999999, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/red.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 6",
+                scene_entity: Some((transform: (translation: (1.2199999999999998, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "awning 7",
+                scene_entity: Some((transform: (translation: (1.83, 2.95, -0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.08, 2.4)))),
+                mesh3d: Some((materials: [Some("materials/red.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "board",
+                scene_entity: Some((transform: (translation: (0.0, 2.6, 0.2), rotation: (0.0, 0.0, 0.0, 1.0), scale: (3.4, 0.62, 0.08)))),
+                mesh3d: Some((materials: [Some("materials/dark.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sign",
+                scene_entity: Some((transform: (translation: (0.0, 2.6, 0.26), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                world_text: Some((text: "@sign.shop", size: 0.42, color: (1.0, 0.6, 0.15, 1.0), outline: 0.0, facing: Fixed, font: "fonts/title.ttf")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "merchant",
+                scene_entity: Some((transform: (translation: (0.2, 0.714, -1.2), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.5, 1.428, 0.32)))),
+                mesh3d: Some((materials: [Some("materials/red.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "merchant head",
+                scene_entity: Some((transform: (translation: (0.2, 1.615, -1.2), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 0.3, 0.3)))),
+                mesh3d: Some((materials: [Some("materials/skin.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "merchant name",
+                scene_entity: Some((transform: (translation: (0.2, 2.12, -1.2), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                world_text: Some((text: "@who.merchant", size: 0.2, color: (1.0, 1.0, 1.0, 1.0), outline: 0.06, facing: Camera)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "guard",
+                scene_entity: Some((transform: (translation: (3.0, 0.777, 0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.5, 1.554, 0.32)))),
+                mesh3d: Some((materials: [Some("materials/dark.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "guard head",
+                scene_entity: Some((transform: (translation: (3.0, 1.7575, 0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.3, 0.3, 0.3)))),
+                mesh3d: Some((materials: [Some("materials/skin.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "guard name",
+                scene_entity: Some((transform: (translation: (3.0, 2.27, 0.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                world_text: Some((text: "@who.guard", size: 0.2, color: (1.0, 1.0, 1.0, 1.0), outline: 0.06, facing: Camera)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cat",
+                scene_entity: Some((transform: (translation: (-1.2, 1.16, -0.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.42, 0.3, 0.24)))),
+                mesh3d: Some((materials: [Some("materials/white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cat head",
+                scene_entity: Some((transform: (translation: (-0.96, 1.38, -0.25), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.22, 0.2, 0.2)))),
+                mesh3d: Some((materials: [Some("materials/white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cat name",
+                scene_entity: Some((transform: (translation: (-1.2, 1.72, -0.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                world_text: Some((text: "@who.cat", size: 0.2, color: (1.0, 1.0, 1.0, 1.0), outline: 0.06, facing: Camera)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "floor writing",
+                scene_entity: Some((transform: (translation: (0.0, 0.05, 2.2), rotation: (-0.70710678, 0.0, 0.0, 0.70710678), scale: (1.0, 1.0, 1.0)))),
+                world_text: Some((text: "@sign.floor", size: 0.5, color: (0.15, 0.12, 0.1, 0.85), outline: 0.0, facing: Fixed)),
+            ),
+        ),
+    ],
+)
