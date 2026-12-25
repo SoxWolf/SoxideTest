@@ -148,7 +148,7 @@ class Market:
         self.around()
         writing(s, "sign", "@sign.shop", (0, 2.86, 1.075), 0.42, (1.0, 0.66, 0.2, 1.0), 0.0, facing="Fixed", font="title.ttf")
         writing(s, "merchant name", "@who.merchant", (0.12, 2.10, -1.10), 0.2)
-        writing(s, "guard name", "@who.guard", (2.5, 2.12, 0.85), 0.2)
+        writing(s, "guard name", "@who.guard", (2.74, 2.12, 0.85), 0.2)
         writing(s, "cat name", "@who.cat", (-1.28, STEP + 0.54, -0.40), 0.17)
         writing(s, "floor writing", "@sign.floor", (0, 0.02, 2.3), 0.55, (0.95, 0.92, 0.84, 0.9), 0.0, spin(0, -90), "Fixed")
         s.write(CONTENTS / "scenes" / "market.soxscene")
