@@ -1,0 +1,5 @@
+(
+    name: "dust",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0)))),
+    fx_emitter: Some((fx_path: "effects/dust.soxfx")),
+)

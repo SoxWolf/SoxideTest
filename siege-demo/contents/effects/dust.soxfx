@@ -1,0 +1,22 @@
+// What hangs in the air where masonry was hit.
+(
+    capacity: 40,
+    rate: 0.0,
+    burst: 40,
+    shape: Sphere(radius: 0.5),
+    initial_speed: (0.6, 2.6),
+    lifetime: (1.6, 3.6),
+    size: (0.7, 1.5),
+    gravity: (0.0, -0.25, 0.0),
+    drag: 1.8,
+    turbulence: 0.5,
+    turbulence_freq: 0.3,
+    size_curve: ([(0.0, 0.35), (0.3, 1.0), (1.0, 1.9)]),
+    color_curve: ([
+        (0.0, (0.30, 0.265, 0.22, 0.0)),
+        (0.08, (0.30, 0.265, 0.22, 0.16)),
+        (1.0, (0.34, 0.31, 0.27, 0.0)),
+    ]),
+    blend: Alpha,
+    soft_fade: 0.8,
+)
