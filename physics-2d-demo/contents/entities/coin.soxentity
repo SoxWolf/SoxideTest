@@ -1,7 +1,8 @@
 (
     name: "coin",
-    transform2d: Some((translation: (0.0, 0.0), rotation: 0.0, scale: (1.0, 1.0), z: 0.1)),
-    sprite: Some((texture_path: "things.png", region: Some((x: 72, y: 16, w: 16, h: 16)), anchor: (0.5, 0.5), color: (1.0, 1.0, 1.0, 1.0))),
+    transform2d: Some((translation: (0.0, 0.0), rotation: 0.0, scale: (1.0, 1.0), z: -0.6)),
+    sprite: Some((texture_path: "pictures/coin.png", size: Some((1.0, 1.0)), anchor: (0.5, 0.5), filter: Linear, color: (1.0, 1.0, 1.0, 1.0))),
+    sprite_animator: Some((sheet: "coin.soxspritesheet", clip: "turn")),
     collider2d: Some((shape: Circle(radius: 0.35), sensor: true)),
     scripts: Some([(path: "logic/coin.rhai")]),
 )

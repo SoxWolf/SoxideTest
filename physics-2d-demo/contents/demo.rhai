@@ -6,13 +6,16 @@ const JUMP = 13.0;
 const THROW = [10.0, 7.0];
 const MOST_BALLS = 60;
 const START = [4.0, 3.5];
+// Layers of level.soxtilemap.
+const GROUND = 1;
+const GRASS = 2;
 
 let facing = 1.0;
 let balls = [];
 let scored = -1;
 
 fn start() {
-    ui_reference_height(1080.0);
+    ui_load("hud.soxui");
 }
 
 fn update(dt) {
@@ -34,7 +37,7 @@ fn update(dt) {
         balls.push(throw_ball(at, facing, THROW));
         if balls.len() > MOST_BALLS { despawn(balls.remove(0)); }
     }
-    if key_just_pressed("e") { dig(at); }
+    if key_just_pressed("e") { dig(at, GROUND, GRASS); }
     if key_just_pressed("g") {
         let down = gravity_2d()[1] < 0.0;
         set_gravity_2d(0.0, if down { 6.0 } else { -30.0 });
@@ -44,7 +47,7 @@ fn update(dt) {
         balls = [];
         load_scene("scenes/playground.soxscene");
     }
-    // In the lava, or out through a hole.
+    // In the river, or out through a hole.
     if at[1] < 1.9 && at[0] > 38.0 && at[0] < 50.0 || at[1] < -4.0 {
         set_position_2d(hero, START[0], START[1]);
         body_set_velocity(hero, 0.0, 0.0);
@@ -54,7 +57,7 @@ fn update(dt) {
     let now = script_get(find_by_name("goal"), "balls");
     if now != scored {
         scored = now;
-        show_text(scored);
+        ui_set_text("scored", "" + scored);
     }
 }
 
@@ -76,26 +79,22 @@ fn throw_ball(at, facing, speed) {
 }
 
 // Takes away the tile under the feet. What lay on it falls.
-fn dig(at) {
+fn dig(at, GROUND, GRASS) {
     let level = find_by_name("level");
     let below = at[1] - 0.7;
     if tile_solid(at[0], below) {
         let cell = tile_cell(level, at[0], below);
-        tile_set(level, 1, cell[0], cell[1], -1);
+        tile_set(level, GROUND, cell[0], cell[1], -1);
+        // The grass that grew on it, which reaches into the cell above.
+        tile_set(level, GRASS, cell[0], cell[1], -1);
+        tile_set(level, GRASS, cell[0], cell[1] + 1, -1);
     }
 }
 
 fn follow(at, dt) {
     let camera = find_by_name("camera");
     let from = get_position_2d(camera);
-    let x = min(max(at[0], 12.0), 52.0);
+    let x = min(max(at[0], 10.67), 53.33);
     let ease = 1.0 - exp(-8.0 * dt);
-    set_position_2d(camera, from[0] + (x - from[0]) * ease, 7.0);
-}
-
-fn show_text(scored) {
-    ui_clear();
-    ui_add_label("Balls in the basket: " + scored, 34.0, "top", 0.0, 32.0, 700.0, 44.0);
-    ui_add_label("A D: walk    Space: jump    S: drop    F: ball    E: dig    G: gravity    R: again",
-                 26.0, "bottom", 0.0, -28.0, 1600.0, 40.0);
+    set_position_2d(camera, from[0] + (x - from[0]) * ease, 6.5);
 }

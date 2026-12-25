@@ -10,4 +10,9 @@
         resizable: true,
         vsync: true,
     ),
+    // The colors of the pictures, without the film curve meant for 3D light.
+    render_settings: Some((
+        bloom: false,
+        post: (lut: (path: "as_painted.cube")),
+    )),
 )

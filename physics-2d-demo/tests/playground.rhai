@@ -81,3 +81,12 @@ fn test_the_plank_tips_under_the_hero() {
     set_position_2d(hero, 35.6, 5.2);
     wait_until(|| get_rotation_2d(plank) < -8.0, 3);
 }
+
+fn test_a_crate_floats_in_the_river() {
+    let crate = spawn_entity("entities/crate.soxentity");
+    set_position_2d(crate, 46.0, 5.0);
+    wait_until(|| y_of(crate) < 2.0, 3);
+    wait(3.0);
+    check_near(y_of(crate), 2.2, 0.25);
+    check(x_of(crate) > 46.5, "the water carries it along");
+}
