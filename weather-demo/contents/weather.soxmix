@@ -1,0 +1,12 @@
+(
+    buses: [
+        (name: "Master"),
+        (name: "Ambience"),
+        (name: "Thunder"),
+    ],
+    params: [
+        (name: "weather_rain", min: 0.0, max: 1.0, start: 0.0, rise: 0.5, fall: 0.5),
+        (name: "weather_wind", min: 0.0, max: 1.0, start: 0.0, rise: 0.5, fall: 0.5),
+        (name: "sheltered", min: 0.0, max: 1.0, start: 0.0, rise: 0.3, fall: 0.3),
+    ],
+)

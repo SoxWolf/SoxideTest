@@ -1,0 +1,7 @@
+(
+    base_color: (0.02, 0.02, 0.02, 1.0),
+    metallic: 0.0,
+    roughness: 0.08,
+    emissive: (2.6, 1.9, 1.2),
+    emissive_texture: Some("textures/room_color.jpg"),
+)

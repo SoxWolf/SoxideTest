@@ -1,0 +1,11 @@
+(
+    bus: "Ambience",
+    space: None,
+    root: (
+        modulations: [
+            (param: "weather_wind", steers: VolumeDb, curve: [(0.0, -80.0), (0.1, -24.0), (0.6, -10.0), (1.0, -4.0)]),
+            (param: "sheltered", steers: Lowpass, curve: [(0.0, 20000.0), (1.0, 1400.0)]),
+        ],
+        plays: Clip(path: "sounds/wind.ogg", looping: true, stream: true),
+    ),
+)

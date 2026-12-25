@@ -1,7 +1,7 @@
 # Physical animation demo
 
-A small Soxide project to try characters with a body: a person, a dog and a
-spider that follow their animation with muscles, take a step when they are
+A small Soxide project to try characters with a body: in the square of a
+village stand a person, a dog and a spider that follow their animation with muscles, take a step when they are
 pushed, fall when it is too much, and get up again. Nobody animated any of
 that: it comes out of the physics, and works the same on two, four or eight
 legs.
@@ -41,5 +41,15 @@ The line at the top left says what the chosen one is doing: `animated`,
 - **Another creature**: any skinned mesh takes a `physical_body` in the scene.
   Its legs are the chains of bones that end on the ground.
 
-The meshes are written by `tools/make_creatures.py` (needs Python with
-numpy).
+The creatures are written by `tools/make_creatures.py`: bones, and flesh
+around them, as numbers. The person is made from the data of
+[MakeHuman](http://www.makehumancommunity.org), see `CREDITS.md`. The square
+and the scene are written by `tools/make_square.py`, with the shared pieces of
+`../tools/demo_kit`. Running them again writes over what was changed in the
+editor.
+
+## Tests
+
+`soxide-editor test physical-animation-demo` pushes all three and checks that
+they stay up. With `--update-screenshots` it also takes the pictures in
+`tests/screenshots`.

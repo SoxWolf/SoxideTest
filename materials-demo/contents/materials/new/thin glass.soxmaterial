@@ -1,0 +1,6 @@
+// Blown glass has no thickness worth bending light.
+(
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    roughness: 0.0,
+    shading: Glass(),
+)

@@ -2,8 +2,10 @@
 // sinks, R makes a ring in front of the raft.
 
 const PUSH = 360.0;
-const EDGE = 55.0;
+// Behind it the lake has no shore.
+const EDGE = 62.0;
 const FOLLOW = 5.0;
+const AWAY = 12.0;
 
 fn start() {
     ui_reference_height(1080.0);
@@ -22,9 +24,7 @@ fn update(dt) {
     if key_pressed("a") { x -= 1.0; }
     if key_pressed("s") { z += 1.0; }
     if key_pressed("w") { z -= 1.0; }
-    // No push outwards near the edge of the water: nothing solid is there.
-    if (at[0] > EDGE && x > 0.0) || (at[0] < -EDGE && x < 0.0) { x = 0.0; }
-    if (at[2] > EDGE && z > 0.0) || (at[2] < -EDGE && z < 0.0) { z = 0.0; }
+    if at[2] > EDGE && z > 0.0 { z = 0.0; }
     if x != 0.0 || z != 0.0 {
         physics_apply_impulse(raft, x * PUSH * dt, 0.0, z * PUSH * dt);
     }
@@ -45,6 +45,6 @@ fn update(dt) {
     let ease = 1.0 - exp(-FOLLOW * dt);
     set_translation(camera,
         from[0] + (at[0] - from[0]) * ease,
-        7.0,
-        from[2] + (at[2] + 14.0 - from[2]) * ease);
+        4.6,
+        from[2] + (at[2] + AWAY - from[2]) * ease);
 }

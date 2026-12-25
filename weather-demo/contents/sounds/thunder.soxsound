@@ -1,0 +1,12 @@
+(
+    bus: "Thunder",
+    priority: 180,
+    space: None,
+    root: (
+        pitch: (-2.0, 1.0),
+        plays: Group(pick: Random(avoid: 1), items: [
+            (node: (plays: Clip(path: "sounds/thunder_1.ogg"))),
+            (node: (plays: Clip(path: "sounds/thunder_2.ogg"))),
+        ]),
+    ),
+)
