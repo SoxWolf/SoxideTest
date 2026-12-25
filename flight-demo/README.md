@@ -20,7 +20,7 @@ play and **Shift+F5** to stop.
 |---|---|
 | `1` to `5` | shut or open an arch |
 | `G` | shut or open all of them: the gulls then fly over the top, the carps wait |
-| `C` | next view: the lake, a gull, the eagle, under water |
+| `C` | next view: the lake, a gull, the eagle, a carp |
 | arrows | around the lake, higher and lower |
 
 Select a gull in the editor while playing and its way is drawn; select `air`

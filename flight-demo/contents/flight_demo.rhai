@@ -1,11 +1,11 @@
 // 1 to 5 shut and open the arches, G all of them. C goes from view to view:
-// the lake, a gull, the eagle, under water. Left and right turn around the
+// the lake, a gull, the eagle, a carp. Left and right turn around the
 // lake, up and down change the height.
 
 const SHUT = -6.25;
 const OPEN = -21.0;
 const GATE_SPEED = 7.0;
-const VIEWS = ["the lake", "a gull", "the eagle", "under water"];
+const VIEWS = ["the lake", "a gull", "the eagle", "a carp"];
 
 let gates = [false, false, false, false, false];
 let view = 0;
@@ -50,16 +50,12 @@ fn look(dt) {
     let camera = find_by_name("camera");
     if view == 1 { follow!(camera, find_by_name("gull 7"), 3.0, 0.8, dt); return; }
     if view == 2 { follow!(camera, find_by_name("eagle"), 5.0, 1.4, dt); return; }
+    if view == 3 { follow!(camera, find_by_name("carp 7"), 2.4, 0.3, dt); return; }
     if key_pressed("left") { angle -= 40.0 * dt; }
     if key_pressed("right") { angle += 40.0 * dt; }
     if key_pressed("up") { height = (height + 6.0 * dt).min(22.0); }
     if key_pressed("down") { height = (height - 6.0 * dt).max(1.0); }
     let a = angle * 0.0174533;
-    if view == 3 {
-        set_translation(camera, sin(a) * 10.5, -2.4, cos(a) * 10.5);
-        look_at(camera, 0.0, -1.9, 0.0);
-        return;
-    }
     set_translation(camera, sin(a) * 27.0, height, cos(a) * 27.0);
     look_at(camera, 0.0, 5.6, 0.0);
 }

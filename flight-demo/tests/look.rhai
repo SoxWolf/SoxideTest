@@ -81,8 +81,8 @@ fn test_picture_of_the_eagle() {
     screenshot("the eagle");
 }
 
-fn test_picture_under_water() {
+fn test_picture_of_a_carp() {
     tap("c"); tap("c"); tap("c");
     wait(6.0);
-    screenshot("under water");
+    screenshot("a carp");
 }
