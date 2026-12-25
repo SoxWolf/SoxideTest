@@ -1,0 +1,5 @@
+.soxide/
+tests/screenshots/
+__pycache__/
+# Too large, and under a licence of its own.
+/contents/motionbricks.onnx
