@@ -62,6 +62,17 @@ MATERIALS = {
     "stone green": dict(color=(0.24, 0.42, 0.24), surface="stone"), "stone yellow": dict(color=(0.80, 0.56, 0.24), surface="stone"),
     "gold": dict(color=(0.95, 0.62, 0.18), rough=0.22, metal=1.0, emissive="(0.16, 0.085, 0.015)"),
     "ball light": dict(color=(0.62, 0.42, 0.25), rough=0.5), "ball dark": dict(color=(0.34, 0.12, 0.06), rough=0.5),
+    # A market: `awning` takes the color of a stall
+    "sign wood": dict(color=(0.13, 0.055, 0.03), surface="beam", rough=0.7), "wicker": dict(color=(0.42, 0.25, 0.11), rough=0.75),
+    "grain": dict(color=(0.60, 0.40, 0.17), rough=0.95), "crust": dict(color=(0.42, 0.17, 0.045), rough=0.6), "crumb": dict(color=(0.76, 0.52, 0.25), rough=0.85),
+    "cheese": dict(color=(0.90, 0.60, 0.17), rough=0.45), "cheese rind": dict(color=(0.78, 0.38, 0.06), rough=0.4), "cheese hole": dict(color=(0.52, 0.28, 0.05), rough=0.6),
+    "honey": dict(color=(0.46, 0.13, 0.004), rough=0.08, emissive="(0.07, 0.018, 0.0)"), "label paper": dict(color=(0.80, 0.72, 0.54), rough=0.8, **BOTH_SIDES),
+    "cork": dict(color=(0.46, 0.28, 0.14), rough=0.9), "steel": dict(color=(0.66, 0.68, 0.71), rough=0.22, metal=1.0),
+    "potion purple": dict(color=(0.22, 0.02, 0.34), rough=0.06, emissive="(0.13, 0.01, 0.24)"), "potion green": dict(color=(0.03, 0.30, 0.09), rough=0.06, emissive="(0.01, 0.17, 0.04)"),
+    "potion blue": dict(color=(0.02, 0.13, 0.42), rough=0.06, emissive="(0.01, 0.07, 0.26)"),
+    "boot leather": dict(color=(0.13, 0.055, 0.025), rough=0.42), "boot cuff": dict(color=(0.30, 0.15, 0.07), rough=0.6),
+    "cloak": dict(color=(0.035, 0.13, 0.075), surface="canvas", **BOTH_SIDES), "pumpkin": dict(color=(0.75, 0.24, 0.02), rough=0.45), "cabbage": dict(color=(0.24, 0.42, 0.11), rough=0.55, **BOTH_SIDES),
+    "petals yellow": dict(color=(0.90, 0.58, 0.04), rough=0.7, **BOTH_SIDES), "petals white": dict(color=(0.85, 0.82, 0.78), rough=0.7, **BOTH_SIDES),
     # Vehicles
     "paint red": dict(color=(0.42, 0.012, 0.012), rough=0.16), "paint cream": dict(color=(0.74, 0.67, 0.50), rough=0.18),
     "paint blue": dict(color=(0.02, 0.09, 0.26), rough=0.18), "paint orange": dict(color=(0.72, 0.17, 0.015), rough=0.16),

@@ -1,0 +1,6 @@
+(
+    base_color: (0.115, 0.055, 0.028, 1.0),
+    metallic: 0.0,
+    roughness: 0.5,
+    normal_texture: Some("textures/guard clothes_normal.jpg"),
+)
