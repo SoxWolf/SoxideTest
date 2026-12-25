@@ -1,5 +1,5 @@
 // 1-3 change scene. G, B, H, R, L switch the ray traced effects one by one,
-// T all of them. WASD fly (Shift faster), Q / E down and up, arrows or the
+// T all of them. N shares the rays out by need, V shows them. WASD fly (Shift faster), Q / E down and up, arrows or the
 // right mouse button look. Z / C move the sun or the softbox, Space stops what
 // moves by itself.
 
@@ -36,6 +36,14 @@ fn effects() {
         #{ key: "h", option: "rt_shadows", name: "Ray traced shadows" },
         #{ key: "r", option: "rt_reflections", name: "Ray traced reflections" },
         #{ key: "l", option: "stochastic_lights", name: "Lights by sampling", needs: "rt_shadows" },
+    ]
+}
+
+// How the rays are spent, whatever effect they are for.
+fn ray_options() {
+    [
+        #{ key: "n", option: "adaptive_rays", name: "Rays by need" },
+        #{ key: "v", option: "show_rays", name: "Show the rays" },
     ]
 }
 
@@ -77,7 +85,7 @@ fn enter() {
 }
 
 fn switch_effects() {
-    for effect in effects() {
+    for effect in effects() + ray_options() {
         if key_just_pressed(effect.key) {
             set_graphics(effect.option, !get_graphics(effect.option));
         }
@@ -170,10 +178,10 @@ fn show(dt) {
     }
     if key_just_pressed("p") { this.panel = !this.panel; }
     if !this.panel { return; }
-    hud_rect(20.0, 20.0, 400.0, 262.0, 0.0, 0.0, 0.0, 0.55);
+    hud_rect(20.0, 20.0, 400.0, 346.0, 0.0, 0.0, 0.0, 0.55);
     hud_text(36.0, 32.0, 24.0, this.scene + "   " + this.fps + " fps");
     let y = 72.0;
-    for effect in effects() {
+    for effect in effects() + ray_options() {
         let on = get_graphics(effect.option);
         let waits = on && effect.contains("needs") && !get_graphics(effect.needs);
         let state = if waits { "waits" } else if on { "on" } else { "off" };
@@ -182,6 +190,10 @@ fn show(dt) {
         hud_text_color(350.0, y, 20.0, c[0], c[1], c[2], 1.0, state);
         y += 28.0;
     }
+    let rays = (traced_rays() / 10000.0).round() / 100.0;
+    hud_text(36.0, y, 20.0, "Rays in a frame");
+    hud_text(350.0, y, 20.0, rays + " M");
+    y += 28.0;
     hud_text(36.0, y + 6.0, 20.0, "T   all on / all off      P   hide");
     hud_text(36.0, y + 34.0, 20.0, "1 Hall   2 Market   3 Studio");
 }

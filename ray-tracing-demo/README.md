@@ -34,6 +34,8 @@ The editor's launcher can open `ray-tracing-demo.soxproj` as well. Press
 | `R` | ray traced reflections |
 | `L` | light picked by sampling: the cost no longer grows with the lamps (waits for `H`) |
 | `T` | all of them on, or all off |
+| `N` | rays by need: many where the light is noisy, few where it is clean |
+| `V` | show how many rays each pixel gets: blue a quarter of a ray per frame, green one, yellow four, red sixteen |
 | `P` | hide or show the panel |
 | `W` `A` `S` `D`, `Q` `E` | fly, down and up |
 | `Shift` (hold) | faster |
@@ -55,13 +57,25 @@ back.
 - **Studio**: `H` softens the shadows of the slats with their distance from
   the wall. `R` off leaves the metal balls black but for the lights.
 
+- **Everywhere**: `N` off gives every pixel the same number of rays. The
+  picture stays, the frame takes several times as many (the count is on the
+  panel). `V` shows where they go: the edges of soft shadows, the light of
+  far lamps, and whatever has just come into view as you fly.
+
 ## What to change
 
 - **What is on at the start**: Project Settings, or
   `ray-tracing-demo.soxproj`.
 - **Lamps and panels**: select one in the Scene panel; colour, intensity,
   range and size are in the Inspector.
+- **How many rays**: Project Settings, *Ray budget*.
 - **The controls**: `contents/ray_tracing_demo.rhai`.
 - **The scenes themselves**: `tools/make_scenes.py` (Python, numpy and
   Pillow) writes scenes, materials, the ball and the star pattern, and with
   that undoes what was changed by hand.
+
+The pictures and the counts are checked by `tests/rays.rhai`:
+
+```sh
+cargo run -p soxide-editor -- test ../SoxideTest/ray-tracing-demo
+```
