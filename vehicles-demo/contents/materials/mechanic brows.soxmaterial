@@ -1,0 +1,8 @@
+(
+    base_color: (0.3, 0.2, 0.14, 0.85),
+    metallic: 0.0,
+    roughness: 0.8,
+    base_color_texture: Some("textures/mechanic brows.png"),
+    blend_mode: Blend,
+    double_sided: true,
+)

@@ -1,0 +1,6 @@
+(
+    base_color: (0.35, 0.22, 0.16, 1.0),
+    metallic: 0.0,
+    roughness: 0.6,
+    base_color_texture: Some("textures/man shoes.jpg"),
+)

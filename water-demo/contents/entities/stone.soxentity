@@ -1,8 +1,14 @@
 (
     name: "stone",
-    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.7, 0.7, 0.7)))),
-    mesh3d: Some((materials: [Some("materials/stone.soxmaterial")])),
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
     rigid_body: Some((kind: Dynamic, mass: 80.0)),
-    collider: Some((shape: Cuboid(half_extents: (0.5, 0.5, 0.5)), restitution: 0.1, friction: 0.5)),
+    collider: Some((shape: Cuboid(half_extents: (0.35, 0.275, 0.3)), restitution: 0.1, friction: 0.5)),
     buoyancy: Some((lift: 0.4)),
+    children: [
+        (
+            name: "stone looks",
+            scene_entity: Some((transform: (translation: (0.0, -0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+        ),
+    ],
 )

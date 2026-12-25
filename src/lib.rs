@@ -869,6 +869,8 @@ pub fn build_chunk_mesh_with(
         // Engine added LOD meshes to MeshAsset; we generate a single
         // full-detail mesh per chunk, so no extra LOD levels.
         lods: Default::default(),
+        morph: None,
+        impostor: None,
     })
 }
 
@@ -939,6 +941,7 @@ pub fn generate_chunked_terrain(world: &mut World, cfg: &VoxelConfig) -> usize {
                     restitution: 0.0,
                     friction: 0.9,
                     sensor: false,
+                    layer: String::new(),
                     handle: None,
                 },
             );
@@ -1284,6 +1287,7 @@ pub fn chunk_stream_tick(world: &mut World) {
                 restitution: 0.0,
                 friction: 0.9,
                 sensor: false,
+                layer: String::new(),
                 handle: None,
             },
         );

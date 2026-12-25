@@ -1,0 +1,6 @@
+// See-through, and bends nothing.
+(
+    base_color: (0.95, 0.90, 0.84, 0.45),
+    roughness: 0.45,
+    blend_mode: Blend,
+)

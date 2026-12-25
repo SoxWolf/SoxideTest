@@ -1,7 +1,8 @@
 # Particles demo
 
-A small Soxide project to try the particle effects: a campfire with smoke
-and embers, a nozzle that throws sparks, a cloud that rains, a rocket that
+A small Soxide project to try the particle effects, in a camp in the woods at
+nightfall: a campfire with smoke and embers in front of the tent, a pipe on a
+barrel that throws sparks, a cloud that rains on the trough, a rocket that
 leaves its smoke behind, explosions.
 
 It needs an engine whose effects can hold several emitters (`layers`) and
@@ -47,3 +48,12 @@ also while playing.
   `cloud.soxfx`, with `lifetime_loss: 1.0`.
 - **The light of the fire**: the `glow` emitter in `campfire.soxfx`.
 - **The controls and the rocket's path**: `contents/particles_demo.rhai`.
+- **The camp**: the land, the tent, the rocket and the scene are written by
+  `tools/make_camp.py`, with the shared pieces of `../tools/demo_kit`. Running
+  it again writes over what was changed in the editor.
+
+## Pictures
+
+`soxide-editor test particles-demo --update-screenshots` takes them, in
+`tests/screenshots`. The photographs of plaster and wood on the cabin are in
+the public domain: their authors are in `../weather-demo/CREDITS.md`.

@@ -1,5 +1,9 @@
 (
-    base_color: (0.55, 0.43, 0.28, 1.0),
-    metallic: 0.0,
-    roughness: 0.9,
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/sand_color.jpg"),
+    normal_texture: Some("textures/sand_normal.jpg"),
+    metallic_roughness_texture: Some("textures/sand_orm.jpg"),
+    occlusion_texture: Some("textures/sand_orm.jpg"),
 )

@@ -1,0 +1,4 @@
+(
+    name: "Move",
+    value_kind: Axis2D,
+)

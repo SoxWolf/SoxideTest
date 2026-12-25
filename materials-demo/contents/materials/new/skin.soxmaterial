@@ -1,0 +1,8 @@
+// Light that enters comes out nearby, and crosses the ears.
+(
+    base_color: (0.92, 0.80, 0.74, 1.0),
+    roughness: 0.52,
+    base_color_texture: Some("textures/skin.jpg"),
+    normal_texture: Some("textures/skin_normal.jpg"),
+    shading: Skin(scatter_radius: 0.010, translucency: 0.7, thickness: 0.005),
+)

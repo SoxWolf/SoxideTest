@@ -1,0 +1,4 @@
+(
+    name: "Brake",
+    value_kind: Axis1D,
+)

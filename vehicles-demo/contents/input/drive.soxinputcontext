@@ -1,0 +1,21 @@
+// The same actions walk and drive: x = right, y = ahead.
+(
+    mappings: [
+        (action: "Move", key: Key(D)),
+        (action: "Move", key: Key(A), modifiers: [(kind: "Negate")]),
+        (action: "Move", key: Key(W), modifiers: [(kind: "Swizzle", params: (order: "YXZ"))]),
+        (action: "Move", key: Key(S), modifiers: [(kind: "Swizzle", params: (order: "YXZ")), (kind: "Negate")]),
+        (action: "Move", key: PadAxis(LeftStickX), modifiers: [(kind: "DeadZone", params: (lower: 0.1))]),
+        (action: "Throttle", key: PadAxis(RightZ)),
+        (action: "Brake", key: PadAxis(LeftZ)),
+
+        (action: "Jump", key: Key(Space)),
+        (action: "Jump", key: Pad(South)),
+        (action: "Interact", key: Key(E)),
+        (action: "Interact", key: Pad(North)),
+
+        (action: "Look", key: Key(ArrowRight), modifiers: [(kind: "Scalar", params: (scale: [8.0, 0.0, 0.0]))]),
+        (action: "Look", key: Key(ArrowLeft), modifiers: [(kind: "Scalar", params: (scale: [-8.0, 0.0, 0.0]))]),
+        (action: "Look", key: PadAxis(RightStickX), modifiers: [(kind: "DeadZone", params: (lower: 0.15)), (kind: "Scalar", params: (scale: [8.0, 0.0, 0.0]))]),
+    ],
+)

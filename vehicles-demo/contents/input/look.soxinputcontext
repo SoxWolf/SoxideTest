@@ -1,0 +1,7 @@
+// On while the right mouse button is held.
+(
+    mappings: [
+        (action: "Look", key: MouseAxis(X)),
+        (action: "Look", key: MouseAxis(Y), modifiers: [(kind: "Swizzle", params: (order: "YXZ"))]),
+    ],
+)

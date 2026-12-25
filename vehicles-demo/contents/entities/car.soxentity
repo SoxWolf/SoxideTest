@@ -1,0 +1,35 @@
+(
+    name: "Car",
+    tags: ["Vehicle"],
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    mesh3d: Some((mesh_path: Some("meshes/car.glb"), materials: [Some("materials/paint red.soxmaterial"), Some("materials/paint cream.soxmaterial"), Some("materials/paint white.soxmaterial"), Some("materials/paint black.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/lamp.soxmaterial"), Some("materials/lamp yellow.soxmaterial"), Some("materials/amber.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/mirror.soxmaterial"), Some("materials/leather.soxmaterial")])),
+    rigid_body: Some((kind: Dynamic, mass: 1250.0)),
+    collider: Some((shape: Compound([(translation: (0.0, 0.06, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), shape: Cuboid(half_extents: (0.86, 0.32, 2.05)))]), restitution: 0.0, friction: 0.5)),
+    vehicle: Some((engine: (torque: 420.0, max_rpm: 7000.0, peak_rpm: 4500.0), drag: 0.42, downforce: 0.4)),
+    children: [
+        (
+            name: "Wheel front left",
+            scene_entity: Some((transform: (translation: (-0.78, -0.24, -1.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/wheel_car.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+            wheel: Some((steers: 1.0)),
+        ),
+        (
+            name: "Wheel front right",
+            scene_entity: Some((transform: (translation: (0.78, -0.24, -1.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/wheel_car.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+            wheel: Some((steers: 1.0)),
+        ),
+        (
+            name: "Wheel rear left",
+            scene_entity: Some((transform: (translation: (-0.78, -0.24, 1.32), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/wheel_car.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+            wheel: Some((drives: true, handbrake: true)),
+        ),
+        (
+            name: "Wheel rear right",
+            scene_entity: Some((transform: (translation: (0.78, -0.24, 1.32), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/wheel_car.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+            wheel: Some((drives: true, handbrake: true)),
+        ),
+    ],
+)

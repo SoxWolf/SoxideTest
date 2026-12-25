@@ -1,7 +1,7 @@
 // F lights the fire, the arrows aim the hose, Space sprays. G lifts the gate
 // of the basin, T opens its tap, Y its drain. V turns the wind on, P rain.
 // C looks into the house: H sets fire to its crates, O slides the door, U the
-// hatch in the roof, N runs the smoke machine.
+// hatch in the roof, N makes the pot on the stove steam.
 // R starts over.
 
 const AIM_SPEED = 55.0;
@@ -43,7 +43,7 @@ fn start() {
                  28.0, "bottom", 0.0, -116.0, 1700.0, 40.0);
     ui_add_label("G: basin gate   T: tap   Y: drain",
                  28.0, "bottom", 0.0, -76.0, 1700.0, 40.0);
-    ui_add_label("C: look into the house   H: light it   O: door   U: roof hatch   N: smoke machine",
+    ui_add_label("C: look into the house   H: light it   O: door   U: roof hatch   N: steam",
                  28.0, "bottom", 0.0, -36.0, 1700.0, 40.0);
 }
 
@@ -111,7 +111,7 @@ fn update(dt) {
     if key_just_pressed("h") { ignite_at(-2.55, 0.9, -9.4, 0.4); }
     if key_just_pressed("n") {
         smoking = !smoking;
-        set_gas_emitter(find_by_name("smoke machine nozzle"), smoking);
+        set_gas_emitter(find_by_name("steam"), smoking);
     }
     if key_just_pressed("o") { door_open = !door_open; }
     let door = find_by_name("door");
