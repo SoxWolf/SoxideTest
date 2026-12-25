@@ -137,6 +137,13 @@ room with a radio behind a door, and music that follows the danger. Open
 `audio-demo/audio-demo.soxproj` in the editor and press Play. See
 [audio-demo/README.md](audio-demo/README.md).
 
+## Also here: the flight demo
+
+`flight-demo/` is a separate project with no Rust code: gulls, an eagle and
+carps that find their way through the arches of an old aqueduct, and another
+way when an arch is shut. Open `flight-demo/flight-demo.soxproj` in the editor
+and press Play. See [flight-demo/README.md](flight-demo/README.md).
+
 ## Also here: the weather demo
 
 `weather-demo/` is a separate project with no Rust code: a square where it

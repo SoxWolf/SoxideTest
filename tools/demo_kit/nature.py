@@ -89,6 +89,22 @@ def rock(size=(1.0, 0.7, 0.8), seed=1, material="stone", steps=3):
 
 # --- By the water -------------------------------------------------------------
 
+def crag(size=(5.0, 12.0, 4.5), seed=1, material="dark stone", stones=7):
+    """A tall rock grown out of several, narrower towards its top; `size`
+    metres across, the origin in its middle."""
+    m, rng = mesh(38), np.random.default_rng(seed)
+    wide, tall, deep = size
+    for i in range(stones):
+        t = i / (stones - 1)
+        share = 1.0 - 0.62 * t ** 1.3
+        piece = (wide * share * rng.uniform(0.75, 1.0), tall * rng.uniform(0.34, 0.5), deep * share * rng.uniform(0.75, 1.0))
+        way = turn(rng.uniform(0, 360)) @ turn(rng.uniform(-13, 13), "x")
+        reach = 0.16 * share
+        at = (wide * rng.uniform(-reach, reach), tall * (-0.32 + 0.60 * t), deep * rng.uniform(-reach, reach))
+        m.put(rock(piece, seed * 31 + i, material), at, way)
+    return m
+
+
 def raft(wide=3.0, deep=2.2, tall=0.5):
     """Logs lashed together, a deck, a mast with a lantern. Its middle is the
     origin, as that of the box it floats with."""
