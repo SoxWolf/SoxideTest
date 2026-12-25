@@ -1,0 +1,9 @@
+(
+    base_color: (0.13, 0.055, 0.03, 1.0),
+    metallic: 1.0,
+    roughness: 0.7,
+    base_color_texture: Some("textures/beam_color.jpg"),
+    normal_texture: Some("textures/beam_normal.jpg"),
+    metallic_roughness_texture: Some("textures/beam_orm.jpg"),
+    occlusion_texture: Some("textures/beam_orm.jpg"),
+)

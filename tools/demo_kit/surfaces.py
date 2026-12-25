@@ -315,6 +315,56 @@ def paper_label(path, title, lines, size=(640, 512)):
     picture.save(path, quality=90)
 
 
+def treasure_map(path, size=(1024, 736), seed=17):
+    """An island in ink on old parchment, with a way to a cross; no words, so
+    that it can be read in every language."""
+    w, h = size
+    scale = 2
+    x, y = np.meshgrid(np.linspace(0, 1, w * scale), np.linspace(0, h / w, h * scale))
+    rough = noise(w * scale, seed, 6, 1.5)[:h * scale] * 0.055
+    land = 0.30 - np.hypot((x - 0.50) * 0.80, (y - 0.36) * 1.15) - rough
+    stains = noise(w * scale, seed + 1, 5, 1.5)[:h * scale]
+    fibres = noise(w * scale, seed + 2, 160, 0.4)[:h * scale]
+    edge = np.minimum(np.minimum(x, 1 - x), np.minimum(y, h / w - y))
+    color = np.array([0.83, 0.71, 0.49]) * (1 + 0.05 * stains + 0.02 * fibres)[..., None]
+    color *= (1 - 0.42 * np.exp(-edge / 0.030) - 0.10 * (stains > 1.3))[..., None]
+    ink = np.array([0.23, 0.13, 0.07])
+    color = np.where((land > 0)[..., None], color * [0.97, 0.99, 0.86], color * [0.90, 0.97, 1.0])
+    lines = np.exp(-(land / 0.0035) ** 2)
+    for out, strength in ((0.018, 0.45), (0.034, 0.28), (0.050, 0.16)):
+        lines = np.maximum(lines, strength * np.exp(-((land + out) / 0.0016) ** 2))
+    color += (ink - color) * lines[..., None]
+    image = Image.fromarray(np.uint8(np.clip(color, 0, 1) * 255))
+    draw, unit = ImageDraw.Draw(image), w * scale
+    dark, red = (62, 36, 20), (158, 28, 18)
+    at = lambda px, py: (px * unit, py * unit)
+    for px, py, s in ((0.42, 0.24, 0.036), (0.47, 0.21, 0.046), (0.53, 0.235, 0.038), (0.50, 0.265, 0.032)):
+        draw.polygon([at(px - s, py + s * 0.8), at(px, py - s), at(px + s, py + s * 0.8)], fill=(196, 168, 118))
+        draw.line([at(px - s, py + s * 0.8), at(px, py - s), at(px + s, py + s * 0.8)], fill=dark, width=unit // 340, joint="curve")
+        for k in range(4):
+            draw.line([at(px + s * (0.12 + 0.2 * k), py - s * (0.72 - 0.36 * k)), at(px + s * (0.02 + 0.2 * k), py + s * 0.55)], fill=dark, width=unit // 700)
+    rng = np.random.default_rng(seed)
+    for _ in range(16):
+        px, py = rng.normal(0.36, 0.030), rng.normal(0.41, 0.026)
+        draw.polygon([at(px - 0.010, py), at(px, py - 0.027), at(px + 0.010, py)], fill=(120, 124, 72), outline=dark)
+    way = [(0.32, 0.31), (0.37, 0.335), (0.43, 0.36), (0.47, 0.42), (0.54, 0.44), (0.60, 0.41), (0.645, 0.36)]
+    for (ax, ay), (bx, by) in zip(way, way[1:]):
+        for k in range(0, 5, 2):
+            p, q = k / 5, (k + 1) / 5
+            draw.line([at(ax + (bx - ax) * p, ay + (by - ay) * p), at(ax + (bx - ax) * q, ay + (by - ay) * q)], fill=red, width=unit // 210)
+    for s in (-1, 1):
+        draw.line([at(0.665 - 0.022, 0.335 - 0.022 * s), at(0.665 + 0.022, 0.335 + 0.022 * s)], fill=red, width=unit // 120)
+    cx, cy = 0.875, 0.575
+    for k in range(16):
+        a, long = np.pi * k / 8, (0.078, 0.034, 0.052, 0.034)[k % 4]
+        tip, left = (cx + long * np.sin(a), cy - long * np.cos(a)), (cx + 0.012 * np.sin(a - 0.5), cy - 0.012 * np.cos(a - 0.5))
+        draw.polygon([at(cx, cy), at(*left), at(*tip)], fill=dark)
+        draw.line([at(cx, cy), at(cx + 0.012 * np.sin(a + 0.5), cy - 0.012 * np.cos(a + 0.5)), at(*tip)], fill=dark, width=unit // 900)
+    draw.ellipse([*at(cx - 0.058, cy - 0.058), *at(cx + 0.058, cy + 0.058)], outline=dark, width=unit // 600)
+    draw.rectangle([*at(0.022, 0.022), *at(0.978, h / w - 0.022)], outline=dark, width=unit // 500)
+    image.resize(size, Image.LANCZOS).save(path, quality=88)
+
+
 def race_banner(path, text, size=(1536, 216)):
     """Cream cloth with red letters between chequered ends."""
     w, h = size

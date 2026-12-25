@@ -1,0 +1,7 @@
+(
+    base_color: (0.92, 0.8, 0.74, 1.0),
+    metallic: 0.0,
+    roughness: 0.55,
+    base_color_texture: Some("textures/guard skin.jpg"),
+    normal_texture: Some("textures/skin_normal.jpg"),
+)
