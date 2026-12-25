@@ -30,3 +30,13 @@ fn test_the_list_scrolls_to_what_costs_too_much() {
     check_eq(ui_text("coins"), "30 coins");
     check_eq(ui_text("toast text"), "@shop.poor");
 }
+
+fn test_the_camera_steps_aside_for_the_mirrored_window() {
+    let camera = find_by_name("camera");
+    set_language("en");
+    wait(2.0);
+    check(get_translation(camera)[0] < -1.0, "the window hides the stall in English");
+    set_language("ar");
+    wait(2.0);
+    check(get_translation(camera)[0] > 1.0, "the window hides the stall in Arabic");
+}

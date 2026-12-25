@@ -34,9 +34,9 @@
                             children: [
                                 (
                                     name: "icon",
-                                    rect: (anchor: Left, offset: (16.0, 0.0), size: (60.0, 60.0)),
-                                    widget: Panel(color: (0.5, 0.5, 0.5, 1.0)),
-                                    style: (radius: (30.0, 30.0, 30.0, 30.0), border: 3.0, border_color: (1.0, 1.0, 1.0, 0.25)),
+                                    rect: (anchor: Left, offset: (8.0, 0.0), size: (76.0, 76.0)),
+                                    widget: Image(texture: "ui/icons/apple.jpg"),
+                                    style: (radius: (12.0, 12.0, 12.0, 12.0), border: 1.5, border_color: (1.0, 0.72, 0.25, 0.30)),
                                 ),
                                 (
                                     name: "name",
@@ -50,7 +50,7 @@
                                 ),
                                 (
                                     rect: (anchor: Right, offset: (-16.0, 0.0), size: (140.0, 52.0)),
-                                    widget: Button(name: "buy", label: "@shop.buy", px_size: 22.0, text_color: (0.02, 0.01, 0.0, 1.0), normal: (0.9, 0.45, 0.08, 1.0), hover: (1.0, 0.6, 0.18, 1.0), pressed: (0.6, 0.28, 0.04, 1.0)),
+                                    widget: Button(name: "buy", label: "@shop.buy", px_size: 22.0, text_color: (1.0, 0.94, 0.84, 1.0), normal: (0.42, 0.11, 0.02, 1.0), hover: (0.62, 0.19, 0.035, 1.0), pressed: (0.25, 0.06, 0.01, 1.0)),
                                     style: (radius: (26.0, 26.0, 26.0, 26.0)),
                                     motion: (hover: Some((pose: (scale: 1.05), seconds: 0.12, ease: Out))),
                                 ),
