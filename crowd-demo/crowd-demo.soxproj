@@ -1,0 +1,26 @@
+(
+    name: "crowd-demo",
+    version: "0.1.0",
+    contents_path: "contents",
+    default_scene: Some("scenes/alp.soxscene"),
+    window: (
+        title: "Soxide Crowd",
+        width: 1600,
+        height: 900,
+        resizable: true,
+        vsync: true,
+    ),
+    render_settings: Some((
+        render_path: Deferred,
+        clustered_lighting: true,
+        soft_shadows: true,
+        bloom: true,
+        bloom_intensity: 0.05,
+        ssao: true,
+        taa: true,
+        post: (
+            auto_exposure: (enabled: true, min_ev: -1.0, max_ev: 1.6, compensation: 0.0),
+            grading: (contrast: 1.04, saturation: 0.95),
+        ),
+    )),
+)

@@ -74,6 +74,9 @@ MATERIALS = {
     "gecko sand": dict(color=(0.72, 0.42, 0.10), rough=0.5), "gecko brown": dict(color=(0.09, 0.05, 0.03), rough=0.5),
     "wing blue": dict(color=(0.02, 0.22, 0.80), rough=0.25, emissive="(0.0, 0.03, 0.12)"), "wing dark": dict(color=(0.012, 0.012, 0.02), rough=0.6),
     "ivy light": dict(color=(0.16, 0.26, 0.07), rough=0.6, **BOTH_SIDES),
+    # Sheep
+    "fleece": dict(color=(0.46, 0.41, 0.33), rough=1.0), "fleece old": dict(color=(0.31, 0.26, 0.20), rough=1.0), "fleece brown": dict(color=(0.10, 0.065, 0.045), rough=1.0),
+    "sheep dark": dict(color=(0.035, 0.030, 0.028), rough=0.8), "sheep pale": dict(color=(0.42, 0.33, 0.27), rough=0.85),
     # Vehicles
     "paint red": dict(color=(0.42, 0.012, 0.012), rough=0.16), "paint cream": dict(color=(0.74, 0.67, 0.50), rough=0.18),
     "paint blue": dict(color=(0.02, 0.09, 0.26), rough=0.18), "paint orange": dict(color=(0.72, 0.17, 0.015), rough=0.16),
