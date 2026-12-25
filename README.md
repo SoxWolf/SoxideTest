@@ -144,6 +144,20 @@ carps that find their way through the arches of an old aqueduct, and another
 way when an arch is shut. Open `flight-demo/flight-demo.soxproj` in the editor
 and press Play. See [flight-demo/README.md](flight-demo/README.md).
 
+## Also here: the climbing demo
+
+`climbing-demo/` is a separate project with no Rust code: geckos that run over
+the walls, the vault and the tower of a cloister in ruins, after butterflies.
+Open `climbing-demo/climbing-demo.soxproj` in the editor and press Play. See
+[climbing-demo/README.md](climbing-demo/README.md).
+
+## Also here: the crowd demo
+
+`crowd-demo/` is a separate project with no Rust code: 300 sheep that cross a
+mountain village over three lanes and spread when one is crowded or shut. Open
+`crowd-demo/crowd-demo.soxproj` in the editor and press Play. See
+[crowd-demo/README.md](crowd-demo/README.md).
+
 ## Also here: the weather demo
 
 `weather-demo/` is a separate project with no Rust code: a square where it
