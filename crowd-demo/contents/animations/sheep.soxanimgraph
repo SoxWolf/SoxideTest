@@ -1,0 +1,23 @@
+(
+    parameters: {"speed": (source: Some(Speed), smooth_secs: 0.15)},
+    layers: [(
+        name: "Body",
+        states: [
+            (name: "Graze", motion: Clip("graze"), transitions: [(to: "Go", when: [Greater("speed", 0.25)], blend_secs: 0.35)]),
+            (
+                name: "Look",
+                motion: Clip("look"),
+                looping: false,
+                transitions: [
+                    (to: "Go", when: [Greater("speed", 0.25)], blend_secs: 0.2),
+                    (to: "Graze", exit_time: Some(0.9), blend_secs: 0.8),
+                ],
+            ),
+            (
+                name: "Go",
+                motion: Blend1D(parameter: "speed", points: [(at: 0.9, clip: "walk"), (at: 2.6, clip: "trot")]),
+                transitions: [(to: "Look", when: [Less("speed", 0.12)], blend_secs: 0.3)],
+            ),
+        ],
+    )],
+)

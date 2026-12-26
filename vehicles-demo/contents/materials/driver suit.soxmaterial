@@ -1,0 +1,7 @@
+(
+    base_color: (0.86, 0.8, 0.66, 1.0),
+    metallic: 0.0,
+    roughness: 0.9,
+    base_color_texture: Some("textures/driver suit.jpg"),
+    normal_texture: Some("textures/driver suit_normal.jpg"),
+)

@@ -1,0 +1,32 @@
+(
+    name: "migration-demo",
+    version: "0.1.0",
+    contents_path: "contents",
+    default_scene: Some("scenes/plain.soxscene"),
+    window: (
+        title: "Soxide Migration",
+        width: 1600,
+        height: 900,
+        resizable: true,
+        vsync: true,
+    ),
+    render_settings: Some((
+        render_path: Deferred,
+        clustered_lighting: true,
+        soft_shadows: true,
+        bloom: true,
+        bloom_intensity: 0.06,
+        ssao: true,
+        taa: true,
+        fog: true,
+        fog_density: 0.0005,
+        fog_height_falloff: 0.03,
+        fog_color: (0.42, 0.34, 0.27),
+        fog_scatter: 0.5,
+        fog_max_distance: 900,
+        post: (
+            auto_exposure: (enabled: true, min_ev: -1.0, max_ev: 1.4, compensation: 0.0),
+            grading: (contrast: 1.06, saturation: 1.02),
+        ),
+    )),
+)

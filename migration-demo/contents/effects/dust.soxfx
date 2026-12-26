@@ -1,0 +1,16 @@
+(
+    capacity: 420,
+    rate: 60,
+    shape: Box(half_extents: (30, 0.2, 24)),
+    initial_speed: (0.2, 0.9),
+    lifetime: (4, 7),
+    size: (3.5, 7),
+    gravity: (0.10, 0.10, -0.06),
+    drag: 0.5,
+    turbulence: 0.5,
+    turbulence_freq: 0.12,
+    size_curve: ([(0, 0.35), (1, 1.4)]),
+    color_curve: ([(0, (0.62, 0.44, 0.27, 0)), (0.25, (0.62, 0.44, 0.27, 0.06)), (1, (0.62, 0.46, 0.30, 0))]),
+    blend: Alpha,
+    soft_fade: 2.5,
+)

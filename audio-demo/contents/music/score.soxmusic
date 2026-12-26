@@ -1,0 +1,53 @@
+(
+    bus: "Music",
+    follow: "mood",
+    segments: [
+        (
+            name: "calm",
+            state: "calm",
+            bpm: 100.0,
+            bars: 4,
+            layers: [
+                (clip: "music/calm_pad.ogg"),
+                (clip: "music/calm_melody.ogg", volume_db: -3.0),
+            ],
+        ),
+        (
+            name: "fight",
+            state: "fight",
+            bpm: 100.0,
+            bars: 4,
+            layers: [
+                (clip: "music/fight_pad.ogg"),
+                (clip: "music/fight_bass.ogg"),
+                (
+                    clip: "music/fight_drums.ogg",
+                    modulations: [
+                        (param: "danger", steers: VolumeDb, curve: [(20.0, -80.0), (45.0, 0.0)]),
+                    ],
+                ),
+                (
+                    clip: "music/fight_lead.ogg",
+                    modulations: [
+                        (param: "danger", steers: VolumeDb, curve: [(60.0, -80.0), (90.0, 0.0)]),
+                    ],
+                ),
+            ],
+        ),
+        (
+            name: "fill",
+            bpm: 100.0,
+            bars: 1,
+            layers: [
+                (clip: "music/fill.ogg"),
+            ],
+        ),
+    ],
+    transitions: [
+        (from: "calm", to: "fight", when: Bar, fade_out: 0.6, via: "fill"),
+        (from: "fight", to: "calm", when: Bar, fade_out: 2.4, fade_in: 1.2),
+    ],
+    stingers: [
+        (name: "treasure", clip: "music/treasure.wav", volume_db: 2.0, when: Beat),
+    ],
+)

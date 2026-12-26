@@ -1,0 +1,29 @@
+(
+    name: "languages-demo",
+    version: "0.1.0",
+    contents_path: "contents",
+    default_scene: Some("scenes/market.soxscene"),
+    window: (
+        title: "Soxide Languages",
+        width: 1600,
+        height: 900,
+        resizable: true,
+        vsync: true,
+    ),
+    // A graphics card without ray tracing leaves out what needs it.
+    render_settings: Some((
+        render_path: Deferred,
+        clustered_lighting: true,
+        soft_shadows: true,
+        ssao: true,
+        taa: true,
+        gi: true,
+        bloom: true,
+        bloom_intensity: 0.06,
+        post: (
+            auto_exposure: (enabled: true, min_ev: -1.0, max_ev: 1.3, compensation: 0.0),
+            grading: (contrast: 1.04, saturation: 1.05),
+        ),
+    )),
+    language: "en",
+)

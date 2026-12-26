@@ -1,0 +1,4 @@
+(
+    source: "tower 1.glb",
+    virtual_geometry: true,
+)

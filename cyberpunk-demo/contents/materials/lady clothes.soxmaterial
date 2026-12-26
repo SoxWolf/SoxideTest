@@ -1,0 +1,7 @@
+(
+    base_color: (0.3, 0.03, 0.05, 1.0),
+    metallic: 0.0,
+    roughness: 0.62,
+    base_color_texture: Some("textures/lady clothes.jpg"),
+    normal_texture: Some("textures/lady clothes_normal.jpg"),
+)

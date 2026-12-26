@@ -1,0 +1,23 @@
+(
+    capacity: 900,
+    rate: 170.0,
+    shape: Cone(angle_deg: 12.0, radius: 0.08),
+    // World: the smoke stays where the rocket left it.
+    space: World,
+    initial_speed: (0.4, 1.2),
+    lifetime: (2.5, 4.5),
+    size: (0.45, 0.8),
+    gravity: (0.0, 0.12, 0.0),
+    drag: 0.8,
+    turbulence: 0.35,
+    turbulence_freq: 0.25,
+    size_curve: ([(0.0, 0.4), (0.2, 1.0), (1.0, 2.4)]),
+    color_curve: ([
+        (0.0, (0.41, 0.2, 0.081, 0.0)),
+        (0.05, (0.18, 0.15, 0.14, 0.35)),
+        (0.4, (0.12, 0.12, 0.14, 0.20)),
+        (1.0, (0.09, 0.099, 0.12, 0.0)),
+    ]),
+    blend: Alpha,
+    soft_fade: 0.5,
+)

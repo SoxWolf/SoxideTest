@@ -1,0 +1,4 @@
+(
+    source: "pink offices.glb",
+    virtual_geometry: true,
+)

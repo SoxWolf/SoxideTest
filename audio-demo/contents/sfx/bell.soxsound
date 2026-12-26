@@ -1,0 +1,19 @@
+(
+    bus: "Effects",
+    priority: 90,
+    space: Some((
+        min_distance: 1.5,
+        max_distance: 60.0,
+    )),
+    root: (
+        volume_db: (-10.0, -4.0),
+        plays: Group(pick: Random(avoid: 2), items: [
+            (node: (plays: Clip(path: "sfx/bell_1.wav"))),
+            (node: (plays: Clip(path: "sfx/bell_2.wav"))),
+            (node: (plays: Clip(path: "sfx/bell_3.wav"))),
+            (node: (plays: Clip(path: "sfx/bell_4.wav"))),
+            (node: (plays: Clip(path: "sfx/bell_5.wav"))),
+            (weight: 0.5, node: (plays: Clip(path: "sfx/bell_6.wav"))),
+        ]),
+    ),
+)

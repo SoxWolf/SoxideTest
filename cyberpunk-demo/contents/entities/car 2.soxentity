@@ -1,0 +1,46 @@
+(
+    name: "car 2",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    tags: ["Vehicle"],
+    mesh3d: Some((mesh_path: Some("meshes/wedge.glb"), materials: [Some("materials/car silver.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/glow cyan.soxmaterial"), Some("materials/glow white.soxmaterial"), Some("materials/glow red.soxmaterial")])),
+    rigid_body: Some((kind: Dynamic, mass: 1350.0)),
+    collider: Some((shape: Compound([(translation: (0.0, 0.04, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), shape: Cuboid(half_extents: (0.92, 0.3, 2.2)))]), restitution: 0.0, friction: 0.5)),
+    vehicle: Some((engine: (torque: 440.0, max_rpm: 7500.0, peak_rpm: 4500.0), drag: 0.42, downforce: 0.4)),
+    audio_source: Some((clip_path: "sounds/motor.ogg", volume: 0.55, looping: true, min_distance: 3.0, max_distance: 45.0, doppler: 1.0, output: "Street")),
+    children: [
+        (
+            name: "Wheel front left",
+            scene_entity: Some((transform: (translation: (-0.84, -0.21, -1.42), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/street wheel.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/glow cyan.soxmaterial")])),
+            wheel: Some((steers: 1.0)),
+        ),
+        (
+            name: "Wheel front right",
+            scene_entity: Some((transform: (translation: (0.84, -0.21, -1.42), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/street wheel.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/glow cyan.soxmaterial")])),
+            wheel: Some((steers: 1.0)),
+        ),
+        (
+            name: "Wheel rear left",
+            scene_entity: Some((transform: (translation: (-0.84, -0.21, 1.42), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/street wheel.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/glow cyan.soxmaterial")])),
+            wheel: Some((drives: true, handbrake: true)),
+        ),
+        (
+            name: "Wheel rear right",
+            scene_entity: Some((transform: (translation: (0.84, -0.21, 1.42), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/street wheel.glb"), materials: [Some("materials/rubber.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/glow cyan.soxmaterial")])),
+            wheel: Some((drives: true, handbrake: true)),
+        ),
+        (
+            name: "headlight",
+            scene_entity: Some((transform: (translation: (-0.62, 0.05, -2.32), rotation: (-0.061, 0.0, 0.0, 0.9981), scale: (1.0, 1.0, 1.0)))),
+            spot_light: Some((color: (0.80, 0.90, 1.0), intensity: 60.0, range: 26.0, inner_angle_deg: 12.0, outer_angle_deg: 30.0)),
+        ),
+        (
+            name: "headlight",
+            scene_entity: Some((transform: (translation: (0.62, 0.05, -2.32), rotation: (-0.061, 0.0, 0.0, 0.9981), scale: (1.0, 1.0, 1.0)))),
+            spot_light: Some((color: (0.80, 0.90, 1.0), intensity: 60.0, range: 26.0, inner_angle_deg: 12.0, outer_angle_deg: 30.0)),
+        ),
+    ],
+)

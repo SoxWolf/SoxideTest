@@ -1,0 +1,19 @@
+(
+    bus: "Guns",
+    priority: 180,
+    space: Some((
+        min_distance: 3.0,
+        max_distance: 120.0,
+        occlusion: true,
+    )),
+    limit: (count: 6),
+    root: (
+        volume_db: (-2.0, 0.0),
+        pitch: (-1.0, 1.0),
+        plays: Group(pick: Random(avoid: 1), items: [
+            (node: (plays: Clip(path: "sfx/shot_1.wav"))),
+            (node: (plays: Clip(path: "sfx/shot_2.wav"))),
+            (node: (plays: Clip(path: "sfx/shot_3.wav"))),
+        ]),
+    ),
+)

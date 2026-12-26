@@ -1,0 +1,8 @@
+// Metal flakes under a clear varnish. Color, metal and roughness are those of
+// the paint under it.
+(
+    base_color: (0.008, 0.085, 0.34, 1.0),
+    metallic: 0.35,
+    roughness: 0.42,
+    shading: ClearCoat(flakes: 0.6, flake_size: 0.0009, roughness: 0.03),
+)

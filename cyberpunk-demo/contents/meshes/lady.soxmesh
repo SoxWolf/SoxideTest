@@ -1,0 +1,4 @@
+(
+    source: "lady.glb",
+    lods: [(ratio: 0.35, screen: 0.30), (ratio: 0.12, screen: 0.10), (ratio: 0.04, screen: 0.035)],
+)

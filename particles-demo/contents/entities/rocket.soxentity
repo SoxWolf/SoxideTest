@@ -1,0 +1,24 @@
+(
+    // The nose points along -Z, which is where `look_at` aims an entity.
+    name: "rocket",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    children: [
+        (
+            name: "rocket body",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/rocket.glb"), materials: [Some("materials/rocket red.soxmaterial"), Some("materials/rocket white.soxmaterial"), Some("materials/iron.soxmaterial")])),
+        ),
+        // Turned 90 degrees around X: an effect goes up (+Y), here it has
+        // to go backwards (+Z).
+        (
+            name: "rocket smoke",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.7), rotation: (0.7071067811865476, 0.0, 0.0, 0.7071067811865476), scale: (1.0, 1.0, 1.0)))),
+            fx_emitter: Some((fx_path: "effects/trail.soxfx")),
+        ),
+        (
+            name: "rocket flame",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.65), rotation: (0.7071067811865476, 0.0, 0.0, 0.7071067811865476), scale: (1.0, 1.0, 1.0)))),
+            fx_emitter: Some((fx_path: "effects/thruster.soxfx")),
+        ),
+    ],
+)

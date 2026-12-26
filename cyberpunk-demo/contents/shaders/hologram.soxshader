@@ -1,0 +1,34 @@
+// A figure made of light: lines that climb, a bright outline, a jolt now and
+// then. The material needs `blend_mode: Blend`.
+(
+    about: "A see-through figure of light.",
+    parameters: {
+        "tint": Color(0.10, 0.75, 1.0),
+        "edge": Color(1.0, 0.15, 0.65),
+        "glow": Range(0.9, 0, 20),
+        // Lines per meter.
+        "lines": Range(9, 0, 200),
+        "solid": Range(0.35, 0, 1),
+        "jolt": Range(0.25, 0, 2),
+    },
+    nodes: {
+        "rim": Fresnel(power: 2.2),
+        "line": Code(code: "0.62 + 0.38 * smoothstep(0.25, 0.6, abs(fract(world_position.y * lines - time * 1.3) - 0.5) * 2.0)"),
+        "wave": Code(code: "0.75 + 0.25 * sin(world_position.y * 0.55 - time * 1.9) + 0.6 * pow(max(0.0, sin(world_position.y * 0.21 - time * 0.9)), 24.0)"),
+        "own": Grayscale(color: "material.base_color"),
+        "color": Mix(a: "tint", b: "edge", amount: "rim"),
+        // As if lit from the side, so that the folds are seen.
+        "form": Code(code: "0.10 + 0.90 * pow(0.5 + 0.5 * dot(normal, normalize(vec3<f32>(0.55, 0.5, 0.65))), 3.0)"),
+        "light": Code(gives: "vector3", code: "color * (form * (0.6 + 0.8 * own) + 1.1 * rim) * line * wave * glow"),
+        "seen": Code(code: "clamp((solid + 0.6 * rim + 0.25 * form) * line, 0.0, 1.0)"),
+        "push": Code(gives: "vector3", code: "let beat = step(0.94, fract(sin(floor(time * 6.0)) * 437.5)); let slice = fract(sin(floor(world_position.y * 1.7) + floor(time * 20.0)) * 917.3) - 0.5; return vec3<f32>(slice * beat * jolt, 0.0, 0.0);"),
+    },
+    surface: (
+        base_color: (0, 0, 0),
+        roughness: 1,
+        emissive: "light",
+        opacity: "seen",
+        offset: "push",
+    ),
+    offset_limit: 1,
+)

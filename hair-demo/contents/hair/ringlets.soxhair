@@ -1,0 +1,22 @@
+// A redhead's ringlets.
+(
+    strands: 30000,
+    length: 0.42,
+    uneven: 0.25,
+    thickness: 0.0002,
+    material: "materials/hair copper.soxmaterial",
+    grows: Slots([5]),
+    toward: (0, -0.5, -1),
+    lift: 0.35,
+    fall: 0.65,
+    volume: 0.022,
+    combs: [
+        // A parting: the front goes to both sides.
+        (at: (0.05, 1.69, 0.115), size: (0.05, 0.07, 0.08), toward: Some((1, 0.1, -0.9)), lift: Some(0.5)),
+        (at: (-0.05, 1.69, 0.115), size: (0.05, 0.07, 0.08), toward: Some((-1, 0.1, -0.9)), lift: Some(0.5)),
+    ],
+    curl: (width: 0.018, every: 0.075, from: 0.2),
+    locks: (width: 0.022, pull: 0.92),
+    frizz: 0.0012,
+    color: (varied: 0.5, tips: (1.4, 1.2, 1)),
+)

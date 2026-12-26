@@ -1,0 +1,19 @@
+(
+    bus: "Effects",
+    space: Some((
+        max_distance: 25.0,
+        occlusion: true,
+    )),
+    repeat: true,
+    gap: (0.3, 2.2),
+    root: (
+        volume_db: (-9.0, -2.0),
+        pitch: (-4.0, 4.0),
+        plays: Group(pick: Shuffle, items: [
+            (node: (plays: Clip(path: "sfx/drip_1.wav"))),
+            (node: (plays: Clip(path: "sfx/drip_2.wav"))),
+            (node: (plays: Clip(path: "sfx/drip_3.wav"))),
+            (node: (plays: Clip(path: "sfx/drip_4.wav"))),
+        ]),
+    ),
+)

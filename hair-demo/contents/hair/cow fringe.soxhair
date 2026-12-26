@@ -1,0 +1,18 @@
+// What hangs over her eyes.
+(
+    strands: 14000,
+    length: 0.36,
+    uneven: 0.3,
+    thickness: 0.0009,
+    tip: 0.2,
+    material: "materials/hair ginger.soxmaterial",
+    grows: InCombs,
+    toward: (0, -0.2, 1),
+    lift: 0.75,
+    fall: 0.5,
+    volume: 0.05,
+    combs: [(at: (0, 1.27, 0.94), size: (0.14, 0.11, 0.13))],
+    curl: (width: 0.012, every: 0.14, flat: true),
+    locks: (width: 0.03, pull: 0.65),
+    color: (from_skin: true, varied: 0.3, tips: (2.1, 2.1, 1.9)),
+)

@@ -1,0 +1,5 @@
+(
+    name: "flyer 1",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    mesh3d: Some((mesh_path: Some("meshes/flyer.glb"), materials: [Some("materials/flyer paint.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/glow white.soxmaterial"), Some("materials/glow red.soxmaterial"), Some("materials/glow cyan.soxmaterial")])),
+)

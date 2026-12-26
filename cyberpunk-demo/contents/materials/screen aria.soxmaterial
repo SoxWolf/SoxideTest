@@ -1,0 +1,8 @@
+(
+    base_color: (0.01, 0.01, 0.012, 1.0),
+    metallic: 0.0,
+    roughness: 0.25,
+    emissive: (0.25, 0.2, 0.3),
+    shader: Some("shaders/screen.soxshader"),
+    values: {"first": "textures/advert aria.jpg", "second": "textures/advert vanta.jpg", "phase": 13.5, "glow": 3.2},
+)

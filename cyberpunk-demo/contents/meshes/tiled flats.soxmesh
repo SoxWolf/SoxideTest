@@ -1,0 +1,4 @@
+(
+    source: "tiled flats.glb",
+    virtual_geometry: true,
+)

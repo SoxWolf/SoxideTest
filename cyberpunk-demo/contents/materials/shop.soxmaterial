@@ -1,0 +1,8 @@
+(
+    base_color: (0.012, 0.014, 0.016, 1.0),
+    metallic: 0.0,
+    roughness: 0.06,
+    emissive: (0.0873, 0.0541, 0.0367),
+    shader: Some("shaders/rooms.soxshader"),
+    values: {"size": (4.2, 3.4, 5.0), "lit": 0.97, "shelves": 0.9, "glow": 0.3, "blur_from": 120.0},
+)

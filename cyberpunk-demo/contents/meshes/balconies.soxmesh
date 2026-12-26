@@ -1,0 +1,4 @@
+(
+    source: "balconies.glb",
+    virtual_geometry: true,
+)

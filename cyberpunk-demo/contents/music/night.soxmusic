@@ -1,0 +1,17 @@
+(
+    bus: "Music",
+    segments: [
+        (
+            name: "night",
+            bpm: 92.0,
+            bars: 16,
+            layers: [
+                (clip: "music/pads.ogg"),
+                (clip: "music/bass.ogg", volume_db: -3.0),
+                (clip: "music/melody.ogg", volume_db: -4.0),
+                (clip: "music/drums.ogg", volume_db: -4.0, modulations: [(param: "trouble", steers: VolumeDb, curve: [(20.0, 0.0), (60.0, -80.0)])]),
+                (clip: "music/drums_hard.ogg", volume_db: -2.0, modulations: [(param: "trouble", steers: VolumeDb, curve: [(20.0, -80.0), (60.0, 0.0)])]),
+            ],
+        ),
+    ],
+)

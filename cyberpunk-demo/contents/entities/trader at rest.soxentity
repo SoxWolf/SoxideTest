@@ -1,0 +1,7 @@
+(
+    name: "trader at rest",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    mesh3d: Some((mesh_path: Some("meshes/trader.soxmesh"), materials: [Some("materials/trader clothes.soxmaterial"), Some("materials/trader shoes.soxmaterial"), Some("materials/trader hair.soxmaterial"), Some("materials/trader eyes.soxmaterial"), Some("materials/trader skin.soxmaterial"), Some("materials/glow cyan.soxmaterial"), Some("materials/umbrella.soxmaterial")])),
+    animation_player: Some((clip: "idle")),
+    crowd_animation: Some((near: 9.0)),
+)

@@ -1,0 +1,15 @@
+(
+    buses: [
+        (name: "Master"),
+        (name: "Music", volume_db: -9.0),
+        (name: "Ambience", volume_db: -3.0),
+        (name: "Thunder", volume_db: -2.0),
+        (name: "Street", volume_db: -4.0),
+    ],
+    params: [
+        (name: "weather_rain", min: 0.0, max: 1.0, start: 0.6, rise: 0.5, fall: 0.5),
+        (name: "sheltered", min: 0.0, max: 1.0, start: 0.0, rise: 0.3, fall: 0.3),
+        // Shots and blasts raise it, quiet lets it sink: the drums follow.
+        (name: "trouble", min: 0.0, max: 100.0, start: 0.0, rise: 200.0, fall: 8.0),
+    ],
+)

@@ -1,0 +1,26 @@
+(
+    name: "particles-demo",
+    version: "0.1.0",
+    contents_path: "contents",
+    default_scene: Some("scenes/particles.soxscene"),
+    window: (
+        title: "Soxide Particles",
+        width: 1600,
+        height: 900,
+        resizable: true,
+        vsync: true,
+    ),
+    render_settings: Some((
+        render_path: Deferred,
+        clustered_lighting: true,
+        bloom: true,
+        bloom_intensity: 0.06,
+        ssao: true,
+        taa: true,
+        soft_shadows: true,
+        post: (
+            auto_exposure: (enabled: true, min_ev: -2.0, max_ev: 2.6, compensation: 0.0),
+            grading: (contrast: 1.04, saturation: 1.0),
+        ),
+    )),
+)

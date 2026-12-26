@@ -1,0 +1,894 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (-6.0, 1.7, 8.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 1.05, z_near: 0.05, z_far: 1000.0, clear_color: (0.4, 0.6, 0.8, 1.0))),
+                audio_listener: Some((enabled: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.45, -1.0, -0.6), color: (1.0, 0.95, 0.86), intensity: 3.0, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 16.6, day_length_minutes: 0.0, latitude_deg: 44.0, north_deg: 215.0, clouds: (coverage: 0.35))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "land",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/land.glb"), materials: [Some("materials/meadow.soxmaterial"), Some("materials/hills.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ground",
+                scene_entity: Some((transform: (translation: (0.0, -0.5, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (45.0, 0.5, 45.0)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall floor",
+                scene_entity: Some((transform: (translation: (-6.0, 0.02, -8.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (6.0, 0.02, 6.0)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall west",
+                scene_entity: Some((transform: (translation: (-12.15, 3.15, -8.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.15, 3.15, 6.3)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall back",
+                scene_entity: Some((transform: (translation: (-6.0, 3.15, -14.15), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (6.0, 3.15, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall front left",
+                scene_entity: Some((transform: (translation: (-9.5, 3.15, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.5, 3.15, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall front right",
+                scene_entity: Some((transform: (translation: (-2.5, 3.15, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.5, 3.15, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall lintel",
+                scene_entity: Some((transform: (translation: (-6.0, 4.45, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (1.0, 1.85, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall roof",
+                scene_entity: Some((transform: (translation: (-6.0, 6.15, -8.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (6.3, 0.15, 6.3)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "middle back",
+                scene_entity: Some((transform: (translation: (0.15, 3.15, -9.95), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.15, 3.15, 4.35)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "middle front",
+                scene_entity: Some((transform: (translation: (0.15, 3.15, -3.05), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.15, 3.15, 1.35)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "middle lintel",
+                scene_entity: Some((transform: (translation: (0.15, 4.25, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.15, 2.05, 0.6)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 1 solid",
+                scene_entity: Some((transform: (translation: (-9.5, 3.0, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.35, 3.0, 0.35)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 2 solid",
+                scene_entity: Some((transform: (translation: (-9.5, 3.0, -11.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.35, 3.0, 0.35)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 3 solid",
+                scene_entity: Some((transform: (translation: (-2.5, 3.0, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.35, 3.0, 0.35)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 4 solid",
+                scene_entity: Some((transform: (translation: (-2.5, 3.0, -11.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.35, 3.0, 0.35)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room floor",
+                scene_entity: Some((transform: (translation: (3.3, 0.025, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (3.0, 0.025, 3.0)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room back",
+                scene_entity: Some((transform: (translation: (3.45, 1.6, -8.15), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (3.15, 1.6, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room east",
+                scene_entity: Some((transform: (translation: (6.45, 1.6, -4.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.15, 1.6, 3.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room front left",
+                scene_entity: Some((transform: (translation: (1.3, 1.6, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (1.0, 1.6, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room front right",
+                scene_entity: Some((transform: (translation: (5.1, 1.6, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (1.2, 1.6, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room front below",
+                scene_entity: Some((transform: (translation: (3.1, 0.45, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.8, 0.45, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room front above",
+                scene_entity: Some((transform: (translation: (3.1, 2.65, -1.85), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.8, 0.55, 0.15)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room roof",
+                scene_entity: Some((transform: (translation: (3.45, 3.1, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (3.15, 0.1, 3.3)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "table solid",
+                scene_entity: Some((transform: (translation: (5.3, 0.4, -7.2), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.7, 0.4, 0.4)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "long table solid",
+                scene_entity: Some((transform: (translation: (-6.0, 0.4, -9.2), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.45, 0.4, 2.3)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "generator solid",
+                scene_entity: Some((transform: (translation: (9.2, 0.5, -5.7), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.6, 0.5, 0.5)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "font solid",
+                scene_entity: Some((transform: (translation: (-9.0, 0.47, -12.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.42, 0.475, 0.42)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall air",
+                scene_entity: Some((transform: (translation: (-6.0, 3.0, -8.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_room: Some((size: (12.0, 6.0, 12.0), decay: 3.2, spaciousness: 0.75, damping: 0.25, reverb_db: -5.0, walls_db: -35.0, bus: "Rooms")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room air",
+                scene_entity: Some((transform: (translation: (3.3, 1.5, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_room: Some((size: (6.0, 3.0, 6.0), decay: 0.45, spaciousness: 0.25, damping: 0.6, reverb_db: -9.0, walls_db: -26.0, bus: "Rooms")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall entrance",
+                scene_entity: Some((transform: (translation: (-6.0, 1.3, -1.85), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_portal: Some((size: (2.0, 2.6), open: 1.0)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room window",
+                scene_entity: Some((transform: (translation: (3.1, 1.5, -1.85), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_portal: Some((size: (1.6, 1.2), open: 1.0)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "doorway",
+                scene_entity: Some((transform: (translation: (0.15, 1.1, -5.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                audio_portal: Some((size: (1.2, 2.2), open: 0.0)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "drips",
+                scene_entity: Some((transform: (translation: (-9.0, 5.5, -12.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_source: Some((clip_path: "sfx/drips.soxsound")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "radio sound",
+                scene_entity: Some((transform: (translation: (5.3, 1.0, -7.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_source: Some((clip_path: "ambience/radio.ogg", output: "Effects", looping: true, volume: 0.8, min_distance: 1.0, max_distance: 40.0, occlusion: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "generator sound",
+                scene_entity: Some((transform: (translation: (9.2, 0.8, -5.7), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                audio_source: Some((clip_path: "ambience/generator.ogg", output: "Ambience", looping: true, volume: 0.7, min_distance: 1.0, max_distance: 35.0, occlusion: true, spread: 0.2)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/hall.glb"), materials: [Some("materials/masonry.soxmaterial"), Some("materials/daylight.soxmaterial"), Some("materials/window dark.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/iron.soxmaterial"), Some("materials/shutter green.soxmaterial"), Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/clay.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 1",
+                scene_entity: Some((transform: (translation: (-9.5, 0.03, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier 1",
+                scene_entity: Some((transform: (translation: (-8.65, 0.04, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/brazier.glb"), materials: [Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier wood 1",
+                scene_entity: Some((transform: (translation: (-8.65, 0.62, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (0.5, 0.5, 0.5)))),
+                mesh3d: Some((mesh_path: Some("meshes/firewood.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier fire 1",
+                scene_entity: Some((transform: (translation: (-8.65, 0.72, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.6, 0.6)))),
+                fx_emitter: Some((fx_path: "effects/brazier.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier light 1",
+                scene_entity: Some((transform: (translation: (-8.65, 1.35, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.66, 0.36), intensity: 9.0, range: 11.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 2",
+                scene_entity: Some((transform: (translation: (-9.5, 0.03, -11.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier 2",
+                scene_entity: Some((transform: (translation: (-8.65, 0.04, -11.0), rotation: (0.0, 0.342, -0.0, 0.9397), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/brazier.glb"), materials: [Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier wood 2",
+                scene_entity: Some((transform: (translation: (-8.65, 0.62, -11.0), rotation: (0.0, 0.342, -0.0, 0.9397), scale: (0.5, 0.5, 0.5)))),
+                mesh3d: Some((mesh_path: Some("meshes/firewood.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier fire 2",
+                scene_entity: Some((transform: (translation: (-8.65, 0.72, -11.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.6, 0.6)))),
+                fx_emitter: Some((fx_path: "effects/brazier.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier light 2",
+                scene_entity: Some((transform: (translation: (-8.65, 1.35, -11.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.66, 0.36), intensity: 9.0, range: 11.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 3",
+                scene_entity: Some((transform: (translation: (-2.5, 0.03, -5.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier 3",
+                scene_entity: Some((transform: (translation: (-3.35, 0.04, -5.0), rotation: (0.0, 0.6428, -0.0, 0.766), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/brazier.glb"), materials: [Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier wood 3",
+                scene_entity: Some((transform: (translation: (-3.35, 0.62, -5.0), rotation: (0.0, 0.6428, -0.0, 0.766), scale: (0.5, 0.5, 0.5)))),
+                mesh3d: Some((mesh_path: Some("meshes/firewood.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier fire 3",
+                scene_entity: Some((transform: (translation: (-3.35, 0.72, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.6, 0.6)))),
+                fx_emitter: Some((fx_path: "effects/brazier.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier light 3",
+                scene_entity: Some((transform: (translation: (-3.35, 1.35, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.66, 0.36), intensity: 9.0, range: 11.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pillar 4",
+                scene_entity: Some((transform: (translation: (-2.5, 0.03, -11.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/column.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier 4",
+                scene_entity: Some((transform: (translation: (-3.35, 0.04, -11.0), rotation: (0.0, 0.866, -0.0, 0.5), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/brazier.glb"), materials: [Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier wood 4",
+                scene_entity: Some((transform: (translation: (-3.35, 0.62, -11.0), rotation: (0.0, 0.866, -0.0, 0.5), scale: (0.5, 0.5, 0.5)))),
+                mesh3d: Some((mesh_path: Some("meshes/firewood.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier fire 4",
+                scene_entity: Some((transform: (translation: (-3.35, 0.72, -11.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (0.6, 0.6, 0.6)))),
+                fx_emitter: Some((fx_path: "effects/brazier.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "brazier light 4",
+                scene_entity: Some((transform: (translation: (-3.35, 1.35, -11.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.66, 0.36), intensity: 9.0, range: 11.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chandelier 1",
+                scene_entity: Some((transform: (translation: (-6.0, 4.25, -5.6), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chandelier.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/candle.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chandelier 2",
+                scene_entity: Some((transform: (translation: (-6.0, 4.25, -10.4), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chandelier.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/candle.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall lamp",
+                scene_entity: Some((transform: (translation: (-6.0, 4.0, -8.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.66, 0.36), intensity: 10.0, range: 16.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "carpet",
+                scene_entity: Some((transform: (translation: (-6.0, 0.04, -7.6), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/carpet.glb"), materials: [Some("materials/blanket.soxmaterial"), Some("materials/rope.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "long table",
+                scene_entity: Some((transform: (translation: (-6.0, 0.045, -9.2), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/long table.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "long bench 1",
+                scene_entity: Some((transform: (translation: (-7.0, 0.04, -9.2), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/long bench.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "long bench 2",
+                scene_entity: Some((transform: (translation: (-5.0, 0.04, -9.2), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/long bench.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "candles 1",
+                scene_entity: Some((transform: (translation: (-6.0, 0.86, -7.9), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/candles.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/candle.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "candles 2",
+                scene_entity: Some((transform: (translation: (-6.0, 0.86, -10.4), rotation: (0.0, 0.2588, -0.0, 0.9659), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/candles.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/candle.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "banner 1",
+                scene_entity: Some((transform: (translation: (-10.6, 4.4, -13.99), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/banner.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/blanket.soxmaterial"), Some("materials/glazed white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "banner 2",
+                scene_entity: Some((transform: (translation: (-6.0, 4.9, -13.99), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/banner.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/blanket.soxmaterial"), Some("materials/glazed white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "banner 3",
+                scene_entity: Some((transform: (translation: (-1.4, 4.4, -13.99), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/banner.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/blanket.soxmaterial"), Some("materials/glazed white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "side banner 1",
+                scene_entity: Some((transform: (translation: (-0.01, 4.4, -10.8), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/banner.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/blanket.soxmaterial"), Some("materials/glazed white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "side banner 2",
+                scene_entity: Some((transform: (translation: (-0.01, 4.4, -2.9), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/banner.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/blanket.soxmaterial"), Some("materials/glazed white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "font",
+                scene_entity: Some((transform: (translation: (-9.0, 0.04, -12.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/font.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "font water",
+                scene_entity: Some((transform: (translation: (-9.0, 0.93, -12.3), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                water_surface: Some((size: (0.56, 0.56), height: 0.0, depth: 0.15, wave_height: 0.003, wave_length: 0.3, ripples: 0.6, clarity: 1.0, color: (0.02, 0.05, 0.05), foam: 0.0)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall barrel 1",
+                scene_entity: Some((transform: (translation: (-0.7, 0.04, -13.2), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall barrel 2",
+                scene_entity: Some((transform: (translation: (-1.5, 0.04, -13.4), rotation: (0.0, 0.4226, -0.0, 0.9063), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall crate 3",
+                scene_entity: Some((transform: (translation: (-0.75, 0.04, -12.2), rotation: (0.0, 0.6428, -0.0, 0.766), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crate.glb"), materials: [Some("materials/planks.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall barrel 4",
+                scene_entity: Some((transform: (translation: (-11.4, 0.04, -2.7), rotation: (0.0, 0.1736, -0.0, 0.9848), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "hall crate 5",
+                scene_entity: Some((transform: (translation: (-11.4, 0.04, -3.7), rotation: (0.0, 0.6756, -0.0, 0.7373), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crate.glb"), materials: [Some("materials/planks.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "loudspeaker 1",
+                scene_entity: Some((transform: (translation: (-8.1, 3.7, -1.52), rotation: (0.0, 0.1045, -0.0, 0.9945), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/horn.glb"), materials: [Some("materials/machine grey.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "loudspeaker 2",
+                scene_entity: Some((transform: (translation: (-3.9, 3.7, -1.52), rotation: (0.0, -0.1045, 0.0, 0.9945), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/horn.glb"), materials: [Some("materials/machine grey.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "timber room",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/timber room.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/grey boards.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shutter green.soxmaterial"), Some("materials/clay.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "door",
+                scene_entity: Some((transform: (translation: (0.37, 1.1, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/door.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+                rigid_body: Some((kind: Kinematic, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.05, 1.1, 0.6)), restitution: 0.0, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "table",
+                scene_entity: Some((transform: (translation: (5.3, 0.05, -7.2), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/table.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "radio",
+                scene_entity: Some((transform: (translation: (5.3, 1.005, -7.25), rotation: (0.0, -0.0698, 0.0, 0.9976), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/radio.glb"), materials: [Some("materials/varnish.soxmaterial"), Some("materials/canvas.soxmaterial"), Some("materials/dial.soxmaterial"), Some("materials/brass.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "dresser",
+                scene_entity: Some((transform: (translation: (2.3, 0.05, -7.94), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/dresser.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/shutter green.soxmaterial"), Some("materials/brass.soxmaterial"), Some("materials/glazed white.soxmaterial"), Some("materials/clay.soxmaterial"), Some("materials/glazed blue.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stove",
+                scene_entity: Some((transform: (translation: (5.6, 0.05, -2.8), rotation: (-0.0, 0.9848, -0.0, -0.1736), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/stove.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/glow.soxmaterial"), Some("materials/copper.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room bench",
+                scene_entity: Some((transform: (translation: (3.1, 0.05, -2.45), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/bench.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rug",
+                scene_entity: Some((transform: (translation: (3.3, 0.052, -5.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (0.33, 0.33, 0.33)))),
+                mesh3d: Some((mesh_path: Some("meshes/carpet.glb"), materials: [Some("materials/blanket.soxmaterial"), Some("materials/rope.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room barrel",
+                scene_entity: Some((transform: (translation: (0.75, 0.05, -7.5), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room crate",
+                scene_entity: Some((transform: (translation: (5.8, 0.05, -5.2), rotation: (0.0, 0.6947, -0.0, 0.7193), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crate.glb"), materials: [Some("materials/planks.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room lantern",
+                scene_entity: Some((transform: (translation: (3.3, 2.82, -5.1), rotation: (0.0, 0.1736, -0.0, 0.9848), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/lantern.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "room lamp",
+                scene_entity: Some((transform: (translation: (3.3, 2.35, -5.1), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.66, 0.36), intensity: 8.0, range: 9.0, cast_shadows: true, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "generator",
+                scene_entity: Some((transform: (translation: (9.2, 0.5, -5.7), rotation: (0.0, -0.2164, 0.0, 0.9763), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/generator.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/machine green.soxmaterial"), Some("materials/machine grey.soxmaterial"), Some("materials/rocket red.soxmaterial"), Some("materials/brass.soxmaterial"), Some("materials/glazed white.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "woodpile",
+                scene_entity: Some((transform: (translation: (5.2, 0.0, -1.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/woodpile.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "yard barrel 1",
+                scene_entity: Some((transform: (translation: (-0.6, 0.0, -0.9), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "yard barrel 2",
+                scene_entity: Some((transform: (translation: (0.2, 0.0, -0.95), rotation: (0.0, 0.5, -0.0, 0.866), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "yard crate 3",
+                scene_entity: Some((transform: (translation: (-11.2, 0.0, -0.9), rotation: (0.0, 0.0698, -0.0, 0.9976), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crate.glb"), materials: [Some("materials/planks.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "house 1",
+                scene_entity: Some((transform: (translation: (-30.0, -0.165, -20.0), rotation: (0.0, 0.4226, -0.0, 0.9063), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/gable house.glb"), materials: [Some("materials/window dark.soxmaterial"), Some("materials/frame.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shutter red.soxmaterial"), Some("materials/iron.soxmaterial"), Some("materials/masonry.soxmaterial"), Some("materials/planks.soxmaterial"), Some("materials/petals.soxmaterial"), Some("materials/leaves.soxmaterial"), Some("materials/plaster ochre.soxmaterial"), Some("materials/window lit.soxmaterial"), Some("materials/clay.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "house 2",
+                scene_entity: Some((transform: (translation: (24.0, -0.124, -22.0), rotation: (0.0, -0.3007, 0.0, 0.9537), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/balcony house.glb"), materials: [Some("materials/window dark.soxmaterial"), Some("materials/frame.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shutter green.soxmaterial"), Some("materials/iron.soxmaterial"), Some("materials/masonry.soxmaterial"), Some("materials/plaster cream.soxmaterial"), Some("materials/planks.soxmaterial"), Some("materials/window lit.soxmaterial"), Some("materials/clay.soxmaterial"), Some("materials/leaves.soxmaterial"), Some("materials/petals.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "house 3",
+                scene_entity: Some((transform: (translation: (-26.0, -0.1567, 12.0), rotation: (0.0, 0.7373, -0.0, 0.6756), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/balcony house.glb"), materials: [Some("materials/window dark.soxmaterial"), Some("materials/frame.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shutter blue.soxmaterial"), Some("materials/iron.soxmaterial"), Some("materials/masonry.soxmaterial"), Some("materials/plaster rose.soxmaterial"), Some("materials/planks.soxmaterial"), Some("materials/window lit.soxmaterial"), Some("materials/clay.soxmaterial"), Some("materials/leaves.soxmaterial"), Some("materials/petals.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "house 4",
+                scene_entity: Some((transform: (translation: (22.0, -0.2005, 14.0), rotation: (0.0, -0.766, 0.0, 0.6428), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/gable house.glb"), materials: [Some("materials/window dark.soxmaterial"), Some("materials/frame.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shutter green.soxmaterial"), Some("materials/iron.soxmaterial"), Some("materials/masonry.soxmaterial"), Some("materials/planks.soxmaterial"), Some("materials/petals.soxmaterial"), Some("materials/leaves.soxmaterial"), Some("materials/plaster white.soxmaterial"), Some("materials/window lit.soxmaterial"), Some("materials/clay.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 1",
+                scene_entity: Some((transform: (translation: (-15.5, 0.12, 1.5), rotation: (0.0, 0.0872, -0.0, 0.9962), scale: (1.1, 1.1, 1.1)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 2",
+                scene_entity: Some((transform: (translation: (12.5, 0.12, -9.0), rotation: (-0.0, 0.9848, -0.0, -0.1736), scale: (1.3, 1.3, 1.3)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 3",
+                scene_entity: Some((transform: (translation: (-15.0, 0.12, -9.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 4",
+                scene_entity: Some((transform: (translation: (13.0, 0.12, 4.0), rotation: (0.0, 0.342, -0.0, 0.9397), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 1",
+                scene_entity: Some((transform: (translation: (-120.0, 0.0, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 700, seed: 5, half_extents: (60.0, 110.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 2",
+                scene_entity: Some((transform: (translation: (120.0, 0.0, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 700, seed: 6, half_extents: (60.0, 110.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 3",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, -125.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 460, seed: 7, half_extents: (60.0, 56.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 4",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 110.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 380, seed: 8, half_extents: (60.0, 50.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 1",
+                scene_entity: Some((transform: (translation: (12.5, 0.0002, -14.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 1, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 2",
+                scene_entity: Some((transform: (translation: (-17.5, 0.0, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 2, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 3",
+                scene_entity: Some((transform: (translation: (-20.0, 0.0172, -18.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 3, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 4",
+                scene_entity: Some((transform: (translation: (17.0, -0.005, 2.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 4, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 5",
+                scene_entity: Some((transform: (translation: (18.5, 0.0044, -28.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 5, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 6",
+                scene_entity: Some((transform: (translation: (-17.0, 0.0043, 14.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 6, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 7",
+                scene_entity: Some((transform: (translation: (6.0, 0.0136, -24.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 7, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass 1",
+                scene_entity: Some((transform: (translation: (-6.0, 0.0, 16.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 17160, seed: 1, half_extents: (40.0, 16.5), min_scale: 0.5, max_scale: 1.1, cull_distance: 50.0, shadow_distance: 15.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, gusts: 0.7)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass 2",
+                scene_entity: Some((transform: (translation: (-6.0, 0.0, -34.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 18720, seed: 2, half_extents: (40.0, 18.0), min_scale: 0.5, max_scale: 1.1, cull_distance: 50.0, shadow_distance: 15.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, gusts: 0.7)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass 3",
+                scene_entity: Some((transform: (translation: (-30.0, 0.0, -8.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 3328, seed: 3, half_extents: (16.0, 8.0), min_scale: 0.5, max_scale: 1.1, cull_distance: 50.0, shadow_distance: 15.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, gusts: 0.7)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass 4",
+                scene_entity: Some((transform: (translation: (26.0, 0.0, -8.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 3744, seed: 4, half_extents: (18.0, 8.0), min_scale: 0.5, max_scale: 1.1, cull_distance: 50.0, shadow_distance: 15.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, gusts: 0.7)))),
+            ),
+        ),
+    ],
+)

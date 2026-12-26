@@ -1,0 +1,14 @@
+(
+    name: "blue player",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    character_mover: Some((settings: (max_speed: 6.0, air_control: 0.5))),
+    scripts: Some([(path: "logic/player.rhai")]),
+    children: [
+        (
+            name: "body",
+            scene_entity: Some((transform: (translation: (0.0, -0.9, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/woman.glb"), materials: [Some("materials/woman blue.soxmaterial"), Some("materials/woman shoes.soxmaterial"), Some("materials/woman hair.soxmaterial"), Some("materials/woman eyes.soxmaterial"), Some("materials/woman brows.soxmaterial"), Some("materials/woman lashes.soxmaterial"), Some("materials/woman skin.soxmaterial")])),
+            animation_player: Some((clip: "idle")),
+        ),
+    ],
+)

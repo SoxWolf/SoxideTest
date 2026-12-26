@@ -1,0 +1,9 @@
+// The cow without what it has learned: there is no network next to this file.
+(
+    mesh: "meshes/cow.glb",
+    gaits: [
+        (clip: "stand", speed: Some(0.0)),
+        (clip: "walk"),
+    ],
+    turn: 50.0,
+)

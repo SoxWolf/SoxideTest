@@ -1,0 +1,6 @@
+(
+    base_color: (0.94, 0.97, 1.0, 0.35),
+    metallic: 0.0,
+    roughness: 0.15,
+    blend_mode: Blend,
+)

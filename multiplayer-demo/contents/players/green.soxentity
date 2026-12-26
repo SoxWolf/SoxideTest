@@ -1,0 +1,14 @@
+(
+    name: "green player",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    character_mover: Some((settings: (max_speed: 6.0, air_control: 0.5))),
+    scripts: Some([(path: "logic/player.rhai")]),
+    children: [
+        (
+            name: "body",
+            scene_entity: Some((transform: (translation: (0.0, -0.9, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/man.glb"), materials: [Some("materials/man green.soxmaterial"), Some("materials/man shoes.soxmaterial"), Some("materials/man hair.soxmaterial"), Some("materials/man eyes.soxmaterial"), Some("materials/man brows.soxmaterial"), Some("materials/man lashes.soxmaterial"), Some("materials/man skin.soxmaterial")])),
+            animation_player: Some((clip: "idle")),
+        ),
+    ],
+)

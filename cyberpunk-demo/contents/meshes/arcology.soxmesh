@@ -1,0 +1,4 @@
+(
+    source: "arcology.glb",
+    virtual_geometry: true,
+)

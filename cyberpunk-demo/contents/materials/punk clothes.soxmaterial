@@ -1,0 +1,7 @@
+(
+    base_color: (0.14, 0.1, 0.18, 1.0),
+    metallic: 0.0,
+    roughness: 0.62,
+    base_color_texture: Some("textures/punk clothes.jpg"),
+    normal_texture: Some("textures/punk clothes_normal.jpg"),
+)

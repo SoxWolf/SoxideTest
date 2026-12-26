@@ -1,0 +1,6 @@
+(
+    base_color: (0.62, 0.015, 0.02, 1.0),
+    metallic: 0.0,
+    roughness: 0.12,
+    shading: Skin(scatter_radius: 0.12),
+)

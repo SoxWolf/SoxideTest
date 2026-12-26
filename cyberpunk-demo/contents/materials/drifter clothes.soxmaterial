@@ -1,0 +1,7 @@
+(
+    base_color: (0.16, 0.15, 0.13, 1.0),
+    metallic: 0.0,
+    roughness: 0.62,
+    base_color_texture: Some("textures/drifter clothes.jpg"),
+    normal_texture: Some("textures/drifter clothes_normal.jpg"),
+)

@@ -1,0 +1,5 @@
+(
+    name: "explosion",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    fx_emitter: Some((fx_path: "effects/explosion.soxfx")),
+)

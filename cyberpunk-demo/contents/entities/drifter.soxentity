@@ -1,0 +1,17 @@
+(
+    name: "drifter",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    tags: ["Citizen"],
+    character_mover: Some((settings: (max_speed: 1.3, acceleration: 20.0, deceleration: 20.0))),
+    nav_agent: Some((lookahead: 1.2, slowdown_radius: 1.0, stop_radius: 0.6)),
+    avoidance: Some((radius: 0.32, neighbor_dist: 2.0, time_horizon: 0.5)),
+    children: [
+        (
+            name: "body",
+            scene_entity: Some((transform: (translation: (0.0, -0.9, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/drifter.soxmesh"), materials: [Some("materials/drifter clothes.soxmaterial"), Some("materials/drifter shoes.soxmaterial"), Some("materials/drifter hair.soxmaterial"), Some("materials/drifter eyes.soxmaterial"), Some("materials/drifter skin.soxmaterial")])),
+            animation_player: Some((clip: "walk")),
+            crowd_animation: Some((near: 9.0)),
+        ),
+    ],
+)

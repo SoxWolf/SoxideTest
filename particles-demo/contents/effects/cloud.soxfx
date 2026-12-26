@@ -1,0 +1,43 @@
+(
+    name: "cloud",
+    capacity: 220,
+    rate: 40.0,
+    burst: 100,
+    shape: Box(half_extents: (2.4, 0.25, 1.6)),
+    space: Local,
+    initial_speed: (0.0, 0.15),
+    lifetime: (3.0, 5.0),
+    size: (1.6, 2.6),
+    turbulence: 0.1,
+    turbulence_freq: 0.2,
+    color_curve: ([
+        (0.0, (0.033, 0.037, 0.05, 0.0)),
+        (0.25, (0.033, 0.037, 0.05, 0.35)),
+        (0.75, (0.028, 0.033, 0.045, 0.35)),
+        (1.0, (0.025, 0.03, 0.043, 0.0)),
+    ]),
+    blend: Alpha,
+    soft_fade: 0.8,
+    layers: [
+        (
+            name: "rain",
+            offset: (0.0, -0.2, 0.0),
+            capacity: 2400,
+            rate: 1400.0,
+            shape: Box(half_extents: (2.6, 0.1, 1.8)),
+            initial_speed: (0.0, 0.3),
+            lifetime: (1.4, 1.6),
+            size: (0.022, 0.034),
+            gravity: (0.0, -9.81, 0.0),
+            color_curve: ([
+                (0.0, (0.36, 0.49, 0.72, 0.0)),
+                (0.08, (0.36, 0.49, 0.72, 0.6)),
+                (1.0, (0.36, 0.49, 0.72, 0.6)),
+            ]),
+            blend: Alpha,
+            render_mode: Stretched(stretch: 1.4),
+            // A drop dies on the first thing it touches.
+            collision: Some((plane_y: Some(0.0), scene_depth: true, bounce: 0.0, friction: 1.0, lifetime_loss: 1.0, radius: 0.03)),
+        ),
+    ],
+)

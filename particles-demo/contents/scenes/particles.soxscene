@@ -1,0 +1,347 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (0.0, 2.7, 12.6), rotation: (-0.0119, -0.0, -0.0, 0.9999), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.85, z_near: 0.1, z_far: 1000.0, clear_color: (0.02, 0.03, 0.05, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 18.55, day_length_minutes: 0.0, north_deg: 20.0, clouds: (coverage: 0.25))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.5, -1.0, -0.4), color: (0.6, 0.7, 1.0), intensity: 0.4, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "ambient",
+                ambient_light: Some((color: (0.5, 0.6, 0.9), intensity: 0.3)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "land",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/land.glb"), materials: [Some("materials/earth.soxmaterial"), Some("materials/meadow.soxmaterial"), Some("materials/hills.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "firewood",
+                scene_entity: Some((transform: (translation: (-6.0, 0.03, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.8, 1.8, 1.8)))),
+                mesh3d: Some((mesh_path: Some("meshes/firewood.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 1",
+                scene_entity: Some((transform: (translation: (-5.0, 0.1, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (0.85, 0.85, 0.85)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 2",
+                scene_entity: Some((transform: (translation: (-5.234, 0.1, 0.6428), rotation: (0.0, 0.6225, -0.0, 0.7826), scale: (0.95, 0.95, 0.95)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 3",
+                scene_entity: Some((transform: (translation: (-5.8264, 0.1, 0.9848), rotation: (0.0, 0.9744, -0.0, 0.225), scale: (1.05, 1.05, 1.05)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 4",
+                scene_entity: Some((transform: (translation: (-6.5, 0.1, 0.866), rotation: (-0.0, 0.9026, -0.0, -0.4305), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 5",
+                scene_entity: Some((transform: (translation: (-6.9397, 0.1, 0.342), rotation: (-0.0, 0.4384, -0.0, -0.8988), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 6",
+                scene_entity: Some((transform: (translation: (-6.9397, 0.1, -0.342), rotation: (-0.0, -0.2164, 0.0, -0.9763), scale: (0.85, 0.85, 0.85)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 7",
+                scene_entity: Some((transform: (translation: (-6.5, 0.1, -0.866), rotation: (-0.0, -0.7771, 0.0, -0.6293), scale: (0.95, 0.95, 0.95)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 8",
+                scene_entity: Some((transform: (translation: (-5.8264, 0.1, -0.9848), rotation: (-0.0, -1.0, 0.0, -0.0087), scale: (1.05, 1.05, 1.05)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fire stone 9",
+                scene_entity: Some((transform: (translation: (-5.234, 0.1, -0.6428), rotation: (0.0, -0.788, 0.0, 0.6157), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/fire stone.glb"), materials: [Some("materials/stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "campfire",
+                scene_entity: Some((transform: (translation: (-6.0, 0.25, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/campfire.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "log seat 1",
+                scene_entity: Some((transform: (translation: (-6.6, 0.0, 2.6), rotation: (0.0, -0.1219, 0.0, 0.9925), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/log seat.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "log seat 2",
+                scene_entity: Some((transform: (translation: (-8.7, 0.0, 0.6), rotation: (0.0, 0.6561, -0.0, 0.7547), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/log seat.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stump 1",
+                scene_entity: Some((transform: (translation: (-3.8, 0.0, -1.3), rotation: (0.0, 0.2588, -0.0, 0.9659), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/stump.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tent",
+                scene_entity: Some((transform: (translation: (-8.4, 0.0, -3.3), rotation: (0.0, 0.2756, -0.0, 0.9613), scale: (1.25, 1.25, 1.25)))),
+                mesh3d: Some((mesh_path: Some("meshes/tent.glb"), materials: [Some("materials/canvas.soxmaterial"), Some("materials/rope.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/blanket.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "woodpile",
+                scene_entity: Some((transform: (translation: (-3.7, 0.0, -4.2), rotation: (0.0, -0.1045, 0.0, 0.9945), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/woodpile.glb"), materials: [Some("materials/bark.soxmaterial"), Some("materials/cut wood.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sparks stand",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sparks",
+                scene_entity: Some((transform: (translation: (0.0, 1.35, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/sparks.soxfx")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "nozzle",
+                scene_entity: Some((transform: (translation: (0.0, 1.2, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/nozzle.glb"), materials: [Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "crate 1",
+                scene_entity: Some((transform: (translation: (1.15, 0.0, -1.1), rotation: (0.0, 0.2164, -0.0, 0.9763), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/crate.glb"), materials: [Some("materials/planks.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "lantern",
+                scene_entity: Some((transform: (translation: (1.15, 0.62, -1.1), rotation: (0.0, 0.0872, -0.0, 0.9962), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/lantern.glb"), materials: [Some("materials/iron.soxmaterial"), Some("materials/glow.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "lantern light",
+                scene_entity: Some((transform: (translation: (1.15, 0.8, -0.8), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (1.0, 0.62, 0.3), intensity: 3.0, range: 6.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "trough",
+                scene_entity: Some((transform: (translation: (6.2, 0.0, -0.1), rotation: (0.0, 0.1219, -0.0, 0.9925), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/trough.glb"), materials: [Some("materials/stone.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "trough water",
+                scene_entity: Some((transform: (translation: (6.2, 0.5, -0.1), rotation: (0.0, 0.1219, -0.0, 0.9925), scale: (1.0, 1.0, 1.0)))),
+                water_surface: Some((size: (2.24, 0.88), height: 0.0, depth: 0.4, wave_height: 0.004, wave_length: 0.5, ripples: 0.5, clarity: 1.2, color: (0.02, 0.05, 0.05), foam: 0.0)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "boulder 1",
+                scene_entity: Some((transform: (translation: (8.1, 0.3, -1.3), rotation: (0.0, 0.342, -0.0, 0.9397), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "barrel 1",
+                scene_entity: Some((transform: (translation: (4.2, 0.0, -1.2), rotation: (0.0, 0.5, -0.0, 0.866), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/barrel.glb"), materials: [Some("materials/planks.soxmaterial"), Some("materials/iron.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "slab 1",
+                scene_entity: Some((transform: (translation: (8.4, 0.12, 1.3), rotation: (0.0, 0.766, -0.0, 0.6428), scale: (0.7, 0.7, 0.7)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cloud",
+                scene_entity: Some((transform: (translation: (6.0, 5.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                fx_emitter: Some((fx_path: "effects/cloud.soxfx")),
+            ),
+        ),
+        (
+            asset_path: Some("entities/rocket.soxentity"),
+            overrides: (
+                name: "rocket",
+                scene_entity: Some((transform: (translation: (9.0, 5.6, -3.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cabin",
+                scene_entity: Some((transform: (translation: (12.5, -0.0721, -20.0), rotation: (0.0, -0.1908, 0.0, 0.9816), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/cabin.glb"), materials: [Some("materials/window lit.soxmaterial"), Some("materials/frame.soxmaterial"), Some("materials/stone.soxmaterial"), Some("materials/timber.soxmaterial"), Some("materials/shutter green.soxmaterial"), Some("materials/iron.soxmaterial"), Some("materials/window dark.soxmaterial"), Some("materials/masonry.soxmaterial"), Some("materials/planks.soxmaterial"), Some("materials/petals.soxmaterial"), Some("materials/leaves.soxmaterial"), Some("materials/plaster ochre.soxmaterial"), Some("materials/clay.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 1",
+                scene_entity: Some((transform: (translation: (-11.5, 0.12, 5.5), rotation: (0.0, 0.0872, -0.0, 0.9962), scale: (1.2, 1.2, 1.2)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 2",
+                scene_entity: Some((transform: (translation: (11.5, 0.12, 4.8), rotation: (-0.0, 0.9848, -0.0, -0.1736), scale: (1.4, 1.4, 1.4)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 3",
+                scene_entity: Some((transform: (translation: (-12.8, 0.12, 1.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (0.9, 0.9, 0.9)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 4",
+                scene_entity: Some((transform: (translation: (3.5, 0.12, -8.5), rotation: (0.0, 0.342, -0.0, 0.9397), scale: (1.3, 1.3, 1.3)))),
+                mesh3d: Some((mesh_path: Some("meshes/slab.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rock 5",
+                scene_entity: Some((transform: (translation: (-1.5, 0.12, -10.0), rotation: (-0.0, 0.766, -0.0, -0.6428), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/boulder.glb"), materials: [Some("materials/dark stone.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 1",
+                scene_entity: Some((transform: (translation: (-58.0, 0.0, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 330, seed: 5, half_extents: (36.0, 60.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 2",
+                scene_entity: Some((transform: (translation: (60.0, 0.0, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 330, seed: 6, half_extents: (36.0, 60.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 3",
+                scene_entity: Some((transform: (translation: (-8.0, 0.0, -62.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 190, seed: 7, half_extents: (30.0, 34.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 4",
+                scene_entity: Some((transform: (translation: (-8.0, 0.0, -20.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 9, seed: 8, half_extents: (11.0, 4.0), min_scale: 0.9, max_scale: 1.6, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 1",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, -5.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 1, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 2",
+                scene_entity: Some((transform: (translation: (-17.5, 0.0, 2.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 2, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 3",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, -7.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 3, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 4",
+                scene_entity: Some((transform: (translation: (19.0, 0.0, 0.5), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/broadleaf.glb", count: 1, seed: 4, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tree 5",
+                scene_entity: Some((transform: (translation: (5.0, 0.0, -16.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 1, seed: 5, half_extents: (0.1, 0.1), min_scale: 0.9, max_scale: 1.1, translucency: 0.45, inner_shade: 0.5, two_sided: true, wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+    ],
+)
