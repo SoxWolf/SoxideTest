@@ -1,0 +1,10 @@
+(
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/belt_color.jpg"),
+    normal_texture: Some("textures/belt_normal.jpg"),
+    metallic_roughness_texture: Some("textures/belt_orm.jpg"),
+    occlusion_texture: Some("textures/belt_orm.jpg"),
+    shader: Some("shaders/belt.soxshader"),
+)

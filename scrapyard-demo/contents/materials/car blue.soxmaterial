@@ -1,0 +1,10 @@
+(
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    metallic: 1.0,
+    roughness: 0.5,
+    base_color_texture: Some("textures/car blue_color.jpg"),
+    normal_texture: Some("textures/car blue_normal.jpg"),
+    metallic_roughness_texture: Some("textures/car blue_orm.jpg"),
+    occlusion_texture: Some("textures/car blue_orm.jpg"),
+    double_sided: true,
+)
