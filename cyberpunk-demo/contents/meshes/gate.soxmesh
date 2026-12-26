@@ -1,0 +1,4 @@
+(
+    source: "gate.glb",
+    virtual_geometry: true,
+)

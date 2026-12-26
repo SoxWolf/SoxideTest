@@ -2,7 +2,7 @@
     base_color: (0.01, 0.01, 0.012, 1.0),
     metallic: 0.0,
     roughness: 0.25,
-    emissive: (0.04, 0.36, 0.5),
+    emissive: (0.5, 0.035, 0.015),
     shader: Some("shaders/screen.soxshader"),
-    values: {"first": "textures/advert oxide.jpg", "second": "textures/advert somna.jpg", "phase": 0.0, "glow": 3.2},
+    values: {"first": "textures/advert oxide.jpg", "second": "textures/advert somna.jpg", "phase": 0.0, "glow": 2.2},
 )

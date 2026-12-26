@@ -9,7 +9,7 @@
         (
             name: "body",
             scene_entity: Some((transform: (translation: (0.0, -0.9, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
-            mesh3d: Some((mesh_path: Some("meshes/clerk.soxmesh"), materials: [Some("materials/clerk clothes.soxmaterial"), Some("materials/clerk shoes.soxmaterial"), Some("materials/clerk hair.soxmaterial"), Some("materials/clerk eyes.soxmaterial"), Some("materials/clerk skin.soxmaterial"), Some("materials/glow white.soxmaterial"), Some("materials/umbrella.soxmaterial")])),
+            mesh3d: Some((mesh_path: Some("meshes/clerk.soxmesh"), materials: [Some("materials/clerk clothes.soxmaterial"), Some("materials/clerk shoes.soxmaterial"), Some("materials/clerk hair.soxmaterial"), Some("materials/clerk eyes.soxmaterial"), Some("materials/clerk skin.soxmaterial"), Some("materials/glow warm.soxmaterial"), Some("materials/umbrella.soxmaterial")])),
             animation_player: Some((clip: "walk")),
             crowd_animation: Some((near: 9.0)),
         ),

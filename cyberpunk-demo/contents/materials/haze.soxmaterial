@@ -5,5 +5,5 @@
     blend_mode: Blend,
     double_sided: true,
     shader: Some("shaders/haze.soxshader"),
-    values: {"glow": 2.0, "thick": 0.085},
+    values: {"tint": (1.0, 0.62, 0.28), "glow": 2.0, "thick": 0.085},
 )

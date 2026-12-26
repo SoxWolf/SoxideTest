@@ -50,7 +50,7 @@ def near_ones(people):
     for unused in ("materials/heroine hair.soxmaterial", "textures/heroine hair.png"):
         (CONTENTS / unused).unlink(missing_ok=True)
     material(CONTENTS / "materials", "heroine scalp", (0.30, 0.27, 0.27), rough=0.8, base_color_texture=picture("heroine skin.jpg"))
-    material(CONTENTS / "materials", "heroine strands", (0.022, 0.030, 0.050), rough=0.26, shading="Hair(specular: 0.6)")
+    material(CONTENTS / "materials", "heroine strands", (0.034, 0.022, 0.016), rough=0.26, shading="Hair(specular: 0.6)")
     citizens.dancer(CONTENTS, people).write(CONTENTS / "meshes" / "dancer.glb")
 
 

@@ -1,5 +1,5 @@
 (
-    base_color: (0.55, 0.7, 0.95, 1.0),
+    base_color: (0.2, 0.13, 0.09, 1.0),
     metallic: 0.0,
     roughness: 0.55,
     base_color_texture: Some("textures/singer hair.png"),

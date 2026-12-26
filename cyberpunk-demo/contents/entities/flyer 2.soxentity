@@ -1,17 +1,17 @@
 (
     name: "flyer 2",
     scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-    mesh3d: Some((mesh_path: Some("meshes/flyer.glb"), materials: [Some("materials/flyer police.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/glow white.soxmaterial"), Some("materials/glow red.soxmaterial"), Some("materials/glow cyan.soxmaterial")])),
+    mesh3d: Some((mesh_path: Some("meshes/flyer.glb"), materials: [Some("materials/flyer police.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/carbon.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/glow white.soxmaterial"), Some("materials/glow red.soxmaterial"), Some("materials/glow warm.soxmaterial")])),
     children: [
         (
             name: "searchlight",
             scene_entity: Some((transform: (translation: (0.0, -0.4, -1.6), rotation: (-0.515, 0.0, 0.0, 0.8572), scale: (1.0, 1.0, 1.0)))),
-            spot_light: Some((color: (0.86, 0.94, 1.0), intensity: 420.0, range: 90.0, inner_angle_deg: 4.0, outer_angle_deg: 8.0, cast_shadows: true, source_radius: 0.15)),
+            spot_light: Some((color: (1.0, 0.92, 0.78), intensity: 420.0, range: 90.0, inner_angle_deg: 4.0, outer_angle_deg: 8.0, cast_shadows: true, source_radius: 0.15)),
         ),
         (
-            name: "blue",
+            name: "beacon",
             scene_entity: Some((transform: (translation: (0.0, 0.9, 0.2), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
-            point_light: Some((color: (0.05, 0.2, 1.0), intensity: 20.0, range: 14.0)),
+            point_light: Some((color: (1.0, 0.10, 0.03), intensity: 14.0, range: 14.0)),
         ),
     ],
 )

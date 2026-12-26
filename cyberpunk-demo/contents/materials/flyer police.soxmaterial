@@ -1,5 +1,5 @@
 (
-    base_color: (0.7, 0.73, 0.78, 1.0),
+    base_color: (0.6, 0.56, 0.5, 1.0),
     metallic: 0.75,
     roughness: 0.32,
     shading: ClearCoat(roughness: 0.04),

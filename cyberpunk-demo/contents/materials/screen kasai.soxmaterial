@@ -2,7 +2,7 @@
     base_color: (0.01, 0.01, 0.012, 1.0),
     metallic: 0.0,
     roughness: 0.25,
-    emissive: (0.25, 0.2, 0.3),
+    emissive: (0.5, 0.25, 0.06),
     shader: Some("shaders/screen.soxshader"),
-    values: {"first": "textures/advert kasai.jpg", "second": "textures/advert oxide.jpg", "phase": 10.8, "glow": 3.2},
+    values: {"first": "textures/advert kasai.jpg", "second": "textures/advert oxide.jpg", "phase": 10.8, "glow": 2.2},
 )

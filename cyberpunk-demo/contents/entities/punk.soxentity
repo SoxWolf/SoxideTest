@@ -9,7 +9,7 @@
         (
             name: "body",
             scene_entity: Some((transform: (translation: (0.0, -0.9, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
-            mesh3d: Some((mesh_path: Some("meshes/punk.soxmesh"), materials: [Some("materials/punk clothes.soxmaterial"), Some("materials/punk shoes.soxmaterial"), Some("materials/punk hair.soxmaterial"), Some("materials/punk eyes.soxmaterial"), Some("materials/punk skin.soxmaterial"), Some("materials/glow pink.soxmaterial")])),
+            mesh3d: Some((mesh_path: Some("meshes/punk.soxmesh"), materials: [Some("materials/punk clothes.soxmaterial"), Some("materials/punk shoes.soxmaterial"), Some("materials/punk hair.soxmaterial"), Some("materials/punk eyes.soxmaterial"), Some("materials/punk skin.soxmaterial"), Some("materials/glow red.soxmaterial")])),
             animation_player: Some((clip: "walk")),
             crowd_animation: Some((near: 9.0)),
         ),

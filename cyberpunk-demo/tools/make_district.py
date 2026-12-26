@@ -27,13 +27,13 @@ CONTENTS = HERE.parent / "contents"
 def sky(s):
     eye, target = (3.6, 2.1, 47.0), (-2.4, 7.5, -40.0)
     s.add("camera", place(eye, looking(eye, target)),
-          "camera3d: Some((active: true, fov_y_radians: 0.96, z_near: 0.1, z_far: 1400.0, clear_color: (0.02, 0.02, 0.04, 1.0)))",
+          "camera3d: Some((active: true, fov_y_radians: 0.96, z_near: 0.1, z_far: 1400.0, clear_color: (0.04, 0.03, 0.015, 1.0)))",
           'camera_rig: Some((look_action: "Look", look_sensitivity: 0.2, arm_length: 3.4, pivot_offset: (0.0, 0.75, 0.0), shoulder_offset: (0.35, 0.0, 0.0)))', 'scripts: Some([(path: "logic/eyes.rhai")])')
     s.add("switches", place(), 'scripts: Some([(path: "logic/switches.rhai"), (path: "logic/trouble.rhai")])')
-    s.add("moon", "directional_light: Some((direction: (-0.4, -0.8, -0.4), color: (0.5, 0.6, 1.0), intensity: 0.05, cast_shadows: false))")
-    s.add("sky", place(), "dynamic_sky: Some((time_of_day: 22.5, day_length_minutes: 0.0, latitude_deg: 36.0, moon_intensity: 0.10, sky_intensity: 3.0, stars: 0.0))")
+    s.add("moon", "directional_light: Some((direction: (-0.4, -0.8, -0.4), color: (1.0, 0.78, 0.52), intensity: 0.05, cast_shadows: false))")
+    s.add("sky", place(), "dynamic_sky: Some((time_of_day: 22.5, day_length_minutes: 0.0, latitude_deg: 36.0, moon_intensity: 0.10, sky_intensity: 1.0, stars: 0.0))")
     s.add("weather", """weather: Some((
-                    now: (rain: 0.6, clouds: 0.95, cloud_density: 1.6, wind: 3.0, mist: 0.10, lightning: 1.5),
+                    now: (rain: 0.3, clouds: 0.95, cloud_density: 1.6, wind: 3.0, mist: 0.12, lightning: 0.4),
                     wind_heading_deg: 200.0,
                     follow_forecast: false,
                     thunder_sound: "sounds/thunder.soxsound",

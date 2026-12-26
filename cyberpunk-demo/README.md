@@ -5,6 +5,12 @@ two city blocks, an avenue, a plaza, 420 people, 26 cars, 72 flying ones. It is
 there to look at, and to find out what is slow, or breaks, when it all runs
 together.
 
+The city is black and gold: amber smog, houses of black stone folded into
+facets, pale palaces with cut arches, hexagons and triangles everywhere, a
+vault of brass over the plaza. The style is inspired by the "cyber-renaissance"
+of the science fiction of the early 2010s; every shape, picture and name in it
+is made for this demo.
+
 Open it with the engine's editor. From the engine's folder:
 
 ```sh
@@ -47,8 +53,8 @@ the cores), 2 ms the script of the traffic.
 |---|---|
 | Ray-traced shadows, reflections, light that bounces | everywhere; the puddles above all |
 | Lamps by the hundred, drawn by rays (`stochastic_lights`) | signs, shop windows, lamps, lanterns, headlights |
-| Rectangular lights | each neon sign and screen lights the street with its own size |
-| Detail piece by piece (`virtual_geometry`) | houses, towers and the pyramid |
+| Rectangular lights | each sign and screen lights the street with its own size |
+| Detail piece by piece (`virtual_geometry`) | houses, towers, the vault over the plaza and the gate at the end of the avenue |
 | Custom shaders | rooms behind every window, screens, holograms, shafts of light |
 | Crowds: paths, avoidance, shared animation | `logic/crowd.rhai` |
 | Cars with engine, tyres and springs | `logic/traffic.rhai`; you can take any of them |
@@ -57,7 +63,7 @@ the cores), 2 ms the script of the traffic.
 | Strand hair | the heroine |
 | Weather | rain, puddles, thunder, lightning |
 | Smoke and vapour, fire, liquid | the alley: grate, pots, burning drum, burst pipe |
-| Cloth and ropes | banners on the bridge, lanterns on cables |
+| Cloth and ropes | banners on the bridge, lanterns of six panes on cables |
 | Breaking things, chips | whatever you shoot at |
 | Water | the basin |
 | Sound events, buses, music that follows | the drums get harder when you shoot |
@@ -68,8 +74,11 @@ the cores), 2 ms the script of the traffic.
   `tools/district.py`, what stands on the pavements in `tools/furniture.py`,
   people and traffic in `tools/life.py`, smoke, water and cloth in
   `tools/wonders.py`, materials and signs in `tools/looks.py`. The meshes come
-  from `../tools/demo_kit` (`city`, `street`, `neon`, `cybercars`,
-  `citizens`). Running it again writes over what was changed in the editor.
+  from `../tools/demo_kit` (`palaces`, `city`, `street`, `cybercars`,
+  `citizens`), stone and metal from `gilded`, signs and posters from
+  `signage`. Running it again writes over what was changed in the editor.
+- **The colors**: `GLOW`, `SURFACED` and `PLAIN` in `tools/looks.py`; the smog
+  is `fog_color` in `cyberpunk-demo.soxproj`.
 - **How many**: `people` on the entity `crowd`, `cars` on `traffic`, `flyers`
   on `air traffic`, in the Inspector.
 - **The people**: `tools/make_people.py`; **music and sounds**:

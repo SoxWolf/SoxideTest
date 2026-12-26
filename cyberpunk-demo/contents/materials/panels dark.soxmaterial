@@ -1,5 +1,5 @@
 (
-    base_color: (0.16, 0.17, 0.2, 1.0),
+    base_color: (0.13, 0.12, 0.11, 1.0),
     metallic: 1.0,
     roughness: 1.0,
     base_color_texture: Some("textures/panels_color.jpg"),

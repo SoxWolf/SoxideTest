@@ -4,12 +4,11 @@ import shutil
 
 import numpy as np
 
-from demo_kit import city, street
+from demo_kit import city, palaces, street
 from demo_kit.shapes import turn
 from demo_kit.scene import place, spin
 from ground import FIXED, KERB, cuboid, mesh
 
-ALLEY = (16.0, 1.0)  # its middle, between two houses of the east block
 
 
 def steam(s, store):
@@ -54,8 +53,8 @@ def pipes():
 
 
 def cloth(s, store):
-    for k, (x, y, z, yaw, size, color) in enumerate([(-3.4, 14.2, -27.85, 0, (2.2, 6.0), "cloth red"), (3.4, 14.2, -27.85, 0, (2.2, 6.0), "cloth red"), (12.1, 8.6, 6.2, 90, (1.6, 3.4), "cloth blue"),
-                                                      (17.0, 6.4, 1.0, 0, (3.2, 1.8), "cloth pale"), (-12.0, 7.6, -27.2, 90, (1.5, 3.6), "cloth red"), (12.1, 9.4, -20.6, 90, (1.5, 3.8), "cloth blue")]):
+    for k, (x, y, z, yaw, size, color) in enumerate([(-3.4, 14.2, -27.85, 0, (2.2, 6.0), "cloth ochre"), (3.4, 14.2, -27.85, 0, (2.2, 6.0), "cloth ochre"), (12.1, 8.6, 6.2, 90, (1.6, 3.4), "cloth dark"),
+                                                      (17.0, 6.4, 1.0, 0, (3.2, 1.8), "cloth pale"), (-12.0, 7.6, -27.2, 90, (1.5, 3.6), "cloth ochre"), (12.1, 9.4, -20.6, 90, (1.5, 3.8), "cloth dark")]):
         s.add(f"banner {k + 1}", place((x, y - size[1] / 2 + 1.0, z), spin(yaw)), f'cloth: Some((size: ({size[0]}, {size[1]}), cells: ({max(6, int(size[0] * 4))}, {max(6, int(size[1] * 3.4))}), weight: 0.25, material: "materials/{color}.soxmaterial"))')
     s.add("breeze", place((0, 8, 0)), "wind_source: Some((kind: Directional((0.35, 1.0)), speed: 3.0, radius: 12.0, active: true))")
 
@@ -78,12 +77,12 @@ def ropes(s, store):
             s.add(f"lantern cord {n}", place(at), f'rope: Some((length: 0.5, thickness: 0.015, segments: 2, end: Tied(to: Tag("Lantern {n}"), at: (0.0, 0.30, 0.0)), material: "materials/rubber.soxmaterial"))')
             s.mesh(f"lantern {n}", *lamp, at - [0, 0.8, 0], rng.uniform(0, 90), 1.0, f'tags: ["Lantern {n}"]',
                    "rigid_body: Some((kind: Dynamic, mass: 0.6, motion: (linear_damping: 0.6, angular_damping: 1.5)))", "collider: Some((shape: Ball(radius: 0.2), restitution: 0.1, friction: 0.5))",
-                   "point_light: Some((color: (1.0, 0.20, 0.06), intensity: 5.0, range: 7.0))")
+                   "point_light: Some((color: (1.0, 0.48, 0.15), intensity: 5.0, range: 7.0))")
 
 
 def lantern():
     m = city.new()
-    city.lantern(m, (0, 0, 0), 0.21)
+    palaces.hex_lamp(m, (0, 0, 0), 0.24)
     return m
 
 
@@ -95,7 +94,7 @@ def dog(s, contents):
         if not (contents / "materials" / f"{name}.soxmaterial").exists():
             shutil.copy(source / "materials" / f"{name}.soxmaterial", contents / "materials")
     s.add("robot dog", place((-16.0, KERB, 2.0), spin(0)), mesh("meshes/robot.glb", names), 'physical_body: Some((brain: "robot.soxbrain", mass: 32.0))', 'scripts: Some([(path: "logic/patrol.rhai")])')
-    s.add("robot dog lamp", place((-16.0, 1.4, 2.0)), "point_light: Some((color: (1.0, 0.25, 0.1), intensity: 4.0, range: 5.0))")
+    s.add("robot dog lamp", place((-16.0, 1.4, 2.0)), "point_light: Some((color: (1.0, 0.45, 0.14), intensity: 4.0, range: 5.0))")
 
 
 def sounds(s):
