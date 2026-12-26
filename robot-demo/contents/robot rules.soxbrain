@@ -1,0 +1,11 @@
+// The same robot without what it has learned: there is no network next to
+// this file, so only the engine's rules place its feet. Key N in the demo.
+(
+    mesh: "meshes/robot.glb",
+    gaits: [
+        (clip: "stand", speed: Some(0.0)),
+        (clip: "walk"),
+        (clip: "trot"),
+    ],
+    turn: 120.0,
+)

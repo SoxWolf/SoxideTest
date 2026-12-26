@@ -1,0 +1,6 @@
+(
+    name: "robot",
+    scene_entity: Some((transform: (translation: (-10.5, 0.0, 5.5), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+    mesh3d: Some((mesh_path: Some("meshes/robot.glb"), materials: [Some("materials/robot paint.soxmaterial"), Some("materials/robot dark.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/alloy.soxmaterial"), Some("materials/robot eye.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/robot light.soxmaterial"), Some("materials/frame metal.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/rubber.soxmaterial")])),
+    physical_body: Some((brain: "robot.soxbrain", mass: 32.0)),
+)

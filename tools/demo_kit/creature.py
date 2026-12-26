@@ -76,7 +76,7 @@ class Rig:
         """A stiff `shapes.Mesh` on one bone."""
         for part in mesh.parts.values():
             points = np.concatenate(part.points)
-            follows = np.zeros((len(points), len(self.bones)))
+            follows = np.zeros((len(points), max(4, len(self.bones))))
             follows[:, self.index[bone]] = 1
             self.add(material, points, np.concatenate(part.normals), np.concatenate(part.uvs), np.concatenate(part.faces), follows)
 

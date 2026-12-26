@@ -1,0 +1,19 @@
+// How the robot walks. `robot.onnx` next to it is what it has learned:
+// `soxide-editor train robot-demo robot.soxbrain` goes on teaching it,
+// with --again from the start.
+(
+    mesh: "meshes/robot.glb",
+    gaits: [
+        (clip: "stand", speed: Some(0.0)),
+        (clip: "walk"),
+        (clip: "trot"),
+    ],
+    turn: 120.0,
+    training: (
+        millions: 40.0,
+        shoves: 2.0,
+        bumps: 0.06,
+        slopes: 16.0,
+        mass: 32.0,
+    ),
+)

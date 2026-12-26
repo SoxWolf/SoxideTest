@@ -1,4 +1,6 @@
 """Layers of plants painted onto the land: how dense, place by place."""
+import re
+
 import numpy as np
 
 from .scene import number, place
@@ -49,9 +51,12 @@ def paint(density, level, reach, step=1):
     return f"Some((density: {number(density)}, tiles: {{" + ", ".join(tiles) + "}))"
 
 
-def layer(scene, name, kind, density, level, reach=160.0, seed=1, step=1, *more):
-    """Plants of a `KINDS` painted around the middle of the land."""
+def layer(scene, name, kind, density, level, reach=160.0, seed=1, step=1, *more, size=1.0):
+    """Plants of a `KINDS`, `size` times as large, painted around the middle
+    of the land."""
     looks, wind = KINDS[kind]
+    if size != 1.0:
+        looks = re.sub(r"(m(?:in|ax)_scale): ([\d.]+)", lambda m: f"{m[1]}: {number(float(m[2]) * size)}", looks)
     parts = [f'mesh_path: "meshes/{kind}.glb"', "count: 1", f"seed: {seed}", "half_extents: (8.0, 8.0)",
              f"paint: {paint(density, level, reach, step)}", looks, SWAY.format(*wind), *more]
     scene.add(name, place(), "foliage: Some((" + ", ".join(parts) + "))")
