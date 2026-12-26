@@ -91,7 +91,7 @@ def koi(contents):
 def heroine(s, contents):
     """You, and the camera that follows you."""
     s.add("controls", "player_controller: Some(())", 'mover_input: Some((move_action: "Move", jump_action: "Jump"))', 'vehicle_input: Some((throttle_action: "Throttle", brake_action: "Brake"))')
-    me = s.group("Player", (3.6 + 5.2, 1.1, 30.0), 0)
+    me = s.group("Player", (3.6 + 5.2, 1.1, 27.0), 0)
     s.things[-1][1].extend(['tags: ["Player"]', "character_mover: Some((settings: (max_speed: 4.2)))", 'scripts: Some([(path: "logic/walker.rhai")])'])
     path, materials = dressed(contents, "heroine", "glb")
     me.add("Player body", place((0, -0.9, 0), spin(180)), mesh(path, materials), 'animation_player: Some((clip: "idle"))', 'hair: Some((styles: ["hair/heroine.soxhair"]))')
