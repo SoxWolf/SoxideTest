@@ -6,7 +6,7 @@ export let seconds = 2.5;
 
 const PARTS = [
     ["rt_shadows", "Traced shadows"], ["stochastic_lights", "Thousands of lamps by rays"], ["gi", "Light that bounces"], ["rt_reflections", "Traced reflections"], ["virtual_geometry", "Detail piece by piece"],
-    ["hair", "Single strands of hair"], ["rubble", "Chips and rubble"], ["fog", "Mist"], ["bloom", "Glow"],
+    ["fog_shafts", "Shafts of light"], ["rubble", "Chips and rubble"], ["fog", "Mist"], ["bloom", "Glow"],
 ];
 
 let test = ();

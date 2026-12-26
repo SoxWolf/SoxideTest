@@ -35,6 +35,12 @@ after the other, and shows how many milliseconds each takes. The same table
 goes to the console, to copy from there. V-sync and dynamic resolution are off
 meanwhile.
 
+That table is mostly about the graphics card. For the processor, open the
+profiler next to the running game: `cargo run --release -p soxide-insights`.
+Without pictures, on four slow cores, a frame took 23 ms: about 6 ms bodies,
+cloth and ropes, 14 ms the 420 people (walking, paths, avoidance; spread over
+the cores), 2 ms the script of the traffic.
+
 ## What is in it
 
 | Technology | Where |

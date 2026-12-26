@@ -1,6 +1,7 @@
 // Cars with an engine, tyres and springs of their own, one queue around each
 // block. They keep to the right, slow down for the corners and for whoever is
-// in front.
+// in front. The drivers take turns: each looks at the road 20 times a second,
+// whatever the frame rate.
 
 export let cars = 26;
 // Metres a second on the straight.
@@ -12,10 +13,13 @@ const FAR = 76.7;
 const LONG = 66.7;
 const R = 7.0;
 const KINDS = 7;
+const LOOKS = 20.0; // a second
 
 let queue = [];
 let straight = [];
 let round = 0.0;
+let turn = 0;
+let owed = 0.0;
 
 fn start() {
     straight = [2.0 * (LONG - R), FAR - NEAR - 2.0 * R];
@@ -59,57 +63,61 @@ fn place(s, side) {
 }
 
 fn update(dt) {
-    if dt <= 0.0 { return; }
-    for i in 0..queue.len() {
-        let one = queue[i];
-        let at = get_translation(one.car);
-        if at.is_empty() || vehicle_driver(one.car) != 0 { continue; }
-        // How far it has got: the point of the round nearest to it.
-        let best = 1.0e9;
-        let s = one.s;
-        for k in 0..5 {
-            let p = place!(one.s + k * 0.6, one.side);
-            let d = hypot(p[0] - at[0], p[1] - at[2]);
-            if d < best { best = d; s = one.s + k * 0.6; }
-        }
-        queue[i].s = s;
-        queue[i].at = at;
+    if dt <= 0.0 || queue.is_empty() { return; }
+    owed = (owed + queue.len() * LOOKS * dt).min(queue.len().to_float());
+    while owed >= 1.0 {
+        owed -= 1.0;
+        drive!(turn);
+        turn = (turn + 1) % queue.len();
     }
-    for i in 0..queue.len() {
-        let one = queue[i];
-        if !("at" in one) || vehicle_driver(one.car) != 0 { continue; }
-        let gap = 1.0e9;
-        for other in queue {
-            if other.side != one.side || other.car == one.car { continue; }
-            let d = (other.s - one.s) % round;
-            if d < 0.0 { d += round; }
-            if d < gap { gap = d; }
-        }
-        let speed = abs(vehicle_speed(one.car));
-        let ahead = place!(one.s + 5.0 + speed * 0.45, one.side);
-        let later = place!(one.s + 7.0 + speed * 1.1, one.side);
-        // The sharper the road turns ahead, the slower.
-        let a = [ahead[0] - one.at[0], ahead[1] - one.at[2]];
-        let b = [later[0] - ahead[0], later[1] - ahead[1]];
-        let bend = 1.0 - (a[0] * b[0] + a[1] * b[1]) / (hypot(a[0], a[1]) * hypot(b[0], b[1])).max(0.01);
-        let want = (cruise * (1.0 - 1.6 * bend)).max(4.5).min((gap - 8.0) * 0.8);
-        if want < 0.3 || blocked!(one, ahead) {
-            vehicle_drive(one.car, 0.0, 0.0);
-            vehicle_brake(one.car, 1.0);
-        } else {
-            vehicle_brake(one.car, 0.0);
-            vehicle_drive_to(one.car, ahead[0], 0.6, ahead[1], want);
-        }
-        // On its roof, or pushed off the road: back into the queue.
-        let stuck = if speed < 0.4 && want > 2.0 { one.stuck + dt } else { 0.0 };
-        if stuck > 6.0 || at_odds!(one) {
-            let q = place!(one.s + 1.0, one.side);
-            let p = place!(one.s, one.side);
-            vehicle_place(one.car, p[0], 0.75, p[1], atan(p[0] - q[0], p[1] - q[1]).to_degrees());
-            stuck = 0.0;
-        }
-        queue[i].stuck = stuck;
+}
+
+fn drive(i) {
+    let one = queue[i];
+    let at = get_translation(one.car);
+    if at.is_empty() || vehicle_driver(one.car) != 0 { return; }
+    // How far it has got: the point of the round nearest to it.
+    let best = 1.0e9;
+    let s = one.s;
+    for k in 0..5 {
+        let p = place!(one.s + k * 0.6, one.side);
+        let d = hypot(p[0] - at[0], p[1] - at[2]);
+        if d < best { best = d; s = one.s + k * 0.6; }
     }
+    queue[i].s = s;
+    one.s = s;
+    one.at = at;
+    let gap = 1.0e9;
+    for k in 0..queue.len() {
+        if k == i || queue[k].side != one.side { continue; }
+        let d = (queue[k].s - s) % round;
+        if d < 0.0 { d += round; }
+        if d < gap { gap = d; }
+    }
+    let speed = abs(vehicle_speed(one.car));
+    let ahead = place!(s + 5.0 + speed * 0.45, one.side);
+    let later = place!(s + 7.0 + speed * 1.1, one.side);
+    // The sharper the road turns ahead, the slower.
+    let a = [ahead[0] - at[0], ahead[1] - at[2]];
+    let b = [later[0] - ahead[0], later[1] - ahead[1]];
+    let bend = 1.0 - (a[0] * b[0] + a[1] * b[1]) / (hypot(a[0], a[1]) * hypot(b[0], b[1])).max(0.01);
+    let want = (cruise * (1.0 - 1.6 * bend)).max(4.5).min((gap - 8.0) * 0.8);
+    if want < 0.3 || blocked!(one, ahead) {
+        vehicle_drive(one.car, 0.0, 0.0);
+        vehicle_brake(one.car, 1.0);
+    } else {
+        vehicle_brake(one.car, 0.0);
+        vehicle_drive_to(one.car, ahead[0], 0.6, ahead[1], want);
+    }
+    // On its roof, or pushed off the road: back into the queue.
+    let stuck = if speed < 0.4 && want > 2.0 { one.stuck + 1.0 / LOOKS } else { 0.0 };
+    if stuck > 6.0 || at_odds!(one) {
+        let q = place!(s + 1.0, one.side);
+        let p = place!(s, one.side);
+        vehicle_place(one.car, p[0], 0.75, p[1], atan(p[0] - q[0], p[1] - q[1]).to_degrees());
+        stuck = 0.0;
+    }
+    queue[i].stuck = stuck;
 }
 
 fn at_odds(one) {

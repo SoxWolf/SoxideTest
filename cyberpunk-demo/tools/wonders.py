@@ -56,7 +56,7 @@ def pipes():
 def cloth(s, store):
     for k, (x, y, z, yaw, size, color) in enumerate([(-3.4, 14.2, -27.85, 0, (2.2, 6.0), "cloth red"), (3.4, 14.2, -27.85, 0, (2.2, 6.0), "cloth red"), (12.1, 8.6, 6.2, 90, (1.6, 3.4), "cloth blue"),
                                                       (17.0, 6.4, 1.0, 0, (3.2, 1.8), "cloth pale"), (-12.0, 7.6, -27.2, 90, (1.5, 3.6), "cloth red"), (12.1, 9.4, -20.6, 90, (1.5, 3.8), "cloth blue")]):
-        s.add(f"banner {k + 1}", place((x, y - size[1] / 2 + 1.0, z), spin(yaw)), f'cloth: Some((size: ({size[0]}, {size[1]}), cells: ({max(8, int(size[0] * 6))}, {max(10, int(size[1] * 5))}), weight: 0.25, material: "materials/{color}.soxmaterial"))')
+        s.add(f"banner {k + 1}", place((x, y - size[1] / 2 + 1.0, z), spin(yaw)), f'cloth: Some((size: ({size[0]}, {size[1]}), cells: ({max(6, int(size[0] * 4))}, {max(6, int(size[1] * 3.4))}), weight: 0.25, material: "materials/{color}.soxmaterial"))')
     s.add("breeze", place((0, 8, 0)), "wind_source: Some((kind: Directional((0.35, 1.0)), speed: 3.0, radius: 12.0, active: true))")
 
 
@@ -69,13 +69,13 @@ def ropes(s, store):
     for k, (a, b) in enumerate(lines):
         a, b = np.array(a), np.array(b)
         long = np.linalg.norm(b - a) * 1.03
-        s.add(f"cable {k + 1}", place(a), f'rope: Some((length: {long:.2f}, thickness: 0.02, end: Held(({b[0] - a[0]:.3f}, {b[1] - a[1]:.3f}, {b[2] - a[2]:.3f})), material: "materials/rubber.soxmaterial"))')
+        s.add(f"cable {k + 1}", place(a), f'rope: Some((length: {long:.2f}, thickness: 0.02, segments: {max(8, int(long * 0.8))}, end: Held(({b[0] - a[0]:.3f}, {b[1] - a[1]:.3f}, {b[2] - a[2]:.3f})), material: "materials/rubber.soxmaterial"))')
         count = max(1, int(long / 4.4))
         for i in range(count):
             n += 1
             t = (i + 0.5) / count
             at = a + (b - a) * t - [0, 0.16 * long * 0.6 * 4 * t * (1 - t) * 0.6 + 0.15, 0]
-            s.add(f"lantern cord {n}", place(at), f'rope: Some((length: 0.5, thickness: 0.015, segments: 3, end: Tied(to: Tag("Lantern {n}"), at: (0.0, 0.30, 0.0)), material: "materials/rubber.soxmaterial"))')
+            s.add(f"lantern cord {n}", place(at), f'rope: Some((length: 0.5, thickness: 0.015, segments: 2, end: Tied(to: Tag("Lantern {n}"), at: (0.0, 0.30, 0.0)), material: "materials/rubber.soxmaterial"))')
             s.mesh(f"lantern {n}", *lamp, at - [0, 0.8, 0], rng.uniform(0, 90), 1.0, f'tags: ["Lantern {n}"]',
                    "rigid_body: Some((kind: Dynamic, mass: 0.6, motion: (linear_damping: 0.6, angular_damping: 1.5)))", "collider: Some((shape: Ball(radius: 0.2), restitution: 0.1, friction: 0.5))",
                    "point_light: Some((color: (1.0, 0.20, 0.06), intensity: 5.0, range: 7.0))")

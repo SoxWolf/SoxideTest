@@ -75,13 +75,13 @@ fn test_you_walk_and_drive() {
 
 fn test_a_blast_breaks_things() {
     tap("3");
-    wait(0.2);
+    // What breaks is cut to pieces on other threads first.
+    wait(2.0);
     let eye = find_by_name("camera");
     set_translation(eye, 5.0, 1.6, 4.2);
     look_at(eye, 11.9, 1.1, 4.2);
     tap("g");
-    let pieces = 0;
-    for k in 0..12 { wait(0.05); pieces += breaks().len(); }
-    note(`${pieces} pieces`);
-    check(pieces > 5, "nothing breaks");
+    wait(0.3);
+    check(is_broken(find_by_name("vending machine 3")), "the vending machine in the middle of the blast stands");
+    check(!is_broken(find_by_name("vending machine 1")), "one 18 m away breaks as well");
 }
