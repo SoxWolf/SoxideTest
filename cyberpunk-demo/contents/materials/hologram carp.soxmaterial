@@ -1,0 +1,9 @@
+(
+    base_color: (0.5, 0.5, 0.5, 0.5),
+    metallic: 0.0,
+    roughness: 1.0,
+    blend_mode: Blend,
+    double_sided: true,
+    shader: Some("shaders/hologram.soxshader"),
+    values: {"tint": (1.0, 0.3, 0.08), "edge": (1.0, 0.75, 0.2), "lines": 7.0, "jolt": 0.0, "glow": 0.6},
+)

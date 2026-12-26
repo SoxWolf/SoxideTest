@@ -1,0 +1,22 @@
+// White powder smoke, thrown forward along -Z.
+(
+    capacity: 60,
+    rate: 0.0,
+    burst: 60,
+    shape: Cone(angle_deg: 14.0, radius: 0.15),
+    initial_speed: (2.0, 11.0),
+    lifetime: (1.4, 3.8),
+    size: (0.5, 1.0),
+    gravity: (0.0, 0.35, 0.0),
+    drag: 2.6,
+    turbulence: 0.6,
+    turbulence_freq: 0.25,
+    size_curve: ([(0.0, 0.3), (0.3, 1.0), (1.0, 2.0)]),
+    color_curve: ([
+        (0.0, (3.0, 1.4, 0.4, 0.5)),
+        (0.05, (0.55, 0.53, 0.50, 0.34)),
+        (1.0, (0.60, 0.60, 0.60, 0.0)),
+    ]),
+    blend: Alpha,
+    soft_fade: 0.6,
+)

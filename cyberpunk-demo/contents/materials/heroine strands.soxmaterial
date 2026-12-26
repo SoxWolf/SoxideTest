@@ -1,0 +1,6 @@
+(
+    base_color: (0.022, 0.03, 0.05, 1.0),
+    metallic: 0.0,
+    roughness: 0.26,
+    shading: Hair(specular: 0.6),
+)

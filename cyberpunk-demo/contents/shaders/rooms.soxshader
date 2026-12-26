@@ -1,0 +1,30 @@
+// Windows with a room behind each: texture coordinates count rooms.
+(
+    about: "Lit rooms behind glass, seen in depth.",
+    parameters: {
+        // Width, height and depth of a room, meters.
+        "size": Vector3(3.0, 3.2, 4.2),
+        // Share of the rooms where somebody is at home.
+        "lit": Range(0.45, 0, 1),
+        // 1 = a shop with full shelves, 0 = somebody's home.
+        "shelves": Range(0, 0, 1),
+        "glow": Range(1, 0, 8),
+        // Meters after which a room is no more than its average.
+        "blur_from": Range(160, 10, 1000),
+    },
+    functions: "shaders/rooms.wgsl",
+    nodes: {
+        "at": Code(gives: "vector2", code: "vec2<f32>(uv.x, -uv.y)"),
+        "inside": Code(gives: "vector3", code: "room(at, normal, view_direction, size, lit, shelves, time)"),
+        "average": Code(gives: "vector3", code: "far_room(at, lit)"),
+        "seen": Mix(a: "inside", b: "average", amount: "far"),
+        "far": SmoothStep(value: "distance", low: "blur_from", high: "blur_to"),
+        "blur_to": Multiply(a: "blur_from", b: 2.0),
+        "light": Multiply(a: "seen", b: "glow"),
+    },
+    surface: (
+        base_color: (0.012, 0.014, 0.016),
+        roughness: 0.06,
+        emissive: "light",
+    ),
+)

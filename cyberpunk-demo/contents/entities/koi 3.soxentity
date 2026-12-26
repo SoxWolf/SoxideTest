@@ -1,0 +1,16 @@
+(
+    name: "koi 3",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    character_mover: Some((mode: "flying", settings: (max_speed: 1.8, acceleration: 1.5, deceleration: 1.5, capsule_radius: 0.6, capsule_half_height: 0.05))),
+    nav_agent_3d: Some((turn_radius: 3.0, arrive_radius: 2.0)),
+    avoidance: Some((radius: 1.2, neighbor_dist: 6.0, time_horizon: 2.0)),
+    scripts: Some([(path: "logic/drone.rhai", values: {"low": 4.5, "high": 14.0, "middle": (-27.0, -7.5), "half": (13.0, 12.0)})]),
+    children: [
+        (
+            name: "body",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (4.2, 4.2, 4.2)))),
+            mesh3d: Some((mesh_path: Some("meshes/carp 3.glb"), materials: [Some("materials/hologram carp.soxmaterial"), Some("materials/hologram carp.soxmaterial"), Some("materials/hologram carp.soxmaterial"), Some("materials/hologram carp.soxmaterial")])),
+            animation_player: Some((clip: "swim")),
+        ),
+    ],
+)

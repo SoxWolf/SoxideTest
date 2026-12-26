@@ -1,0 +1,4 @@
+(
+    source: "old workshops.glb",
+    virtual_geometry: true,
+)

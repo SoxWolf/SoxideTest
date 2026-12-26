@@ -1,0 +1,25 @@
+// The light of a lamp in damp air, on a cone below it. Needs `Blend`.
+(
+    about: "A shaft of light that thins out downwards.",
+    parameters: {
+        "tint": Color(0.7, 0.85, 1.0),
+        "glow": Range(3, 0, 40),
+        // How much of what lies behind it a shaft hides at its thickest.
+        "thick": Range(0.10, 0, 1),
+    },
+    nodes: {
+        // V runs from the lamp (0) to the ground (1).
+        "down": Code(code: "pow(clamp(1.0 - uv.y, 0.0, 1.0), 1.7)"),
+        "soft": Code(code: "pow(abs(dot(normal, view_direction)), 2.4)"),
+        "drift": Noise(at: "moving", scale: 0.8, detail: 3),
+        "moving": Code(gives: "vector3", code: "world_position + vec3<f32>(time * 0.35, -time * 0.1, time * 0.2)"),
+        "light": Multiply(a: "tint", b: "glow"),
+        "seen": Code(code: "clamp(thick * down * soft * (0.45 + drift), 0.0, 1.0)"),
+    },
+    surface: (
+        base_color: (0, 0, 0),
+        roughness: 1,
+        emissive: "light",
+        opacity: "seen",
+    ),
+)

@@ -1,0 +1,4 @@
+(
+    name: "Throttle",
+    value_kind: Axis1D,
+)

@@ -1,0 +1,9 @@
+(
+    base_color: (0.0, 0.0, 0.0, 0.05),
+    metallic: 0.0,
+    roughness: 1.0,
+    blend_mode: Blend,
+    double_sided: true,
+    shader: Some("shaders/haze.soxshader"),
+    values: {"glow": 2.0, "thick": 0.085},
+)
