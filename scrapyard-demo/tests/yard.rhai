@@ -41,10 +41,14 @@ fn test_belts_carry_to_the_heap() {
     check(start.len() > 4, "the first belt is empty");
     // The crane would take from the heap what arrives.
     tap("space");
-    wait(16.0);
-    let arrived = start.filter(|e| get_translation(e)[0] > -1.5);
-    note(`${arrived.len()} of ${start.len()} reached the heap`);
-    check(arrived.len() * 2 > start.len(), "the belts lose what they carry");
+    // What fell from the end may roll back under the belt: that counts too.
+    let on_way = start;
+    for i in 0..32 {
+        wait(0.5);
+        on_way = on_way.filter(|e| get_translation(e)[0] < -1.5);
+    }
+    note(`${start.len() - on_way.len()} of ${start.len()} reached the heap`);
+    check(on_way.len() <= 2, "the belts lose what they carry");
 }
 
 fn test_things_float_until_the_separator_stops() {
