@@ -1,0 +1,10 @@
+(
+    base_color: (1.5, 0.42, 0.06, 1.0),
+    metallic: 1.0,
+    roughness: 0.6,
+    base_color_texture: Some("textures/canvas_color.jpg"),
+    normal_texture: Some("textures/canvas_normal.jpg"),
+    metallic_roughness_texture: Some("textures/canvas_orm.jpg"),
+    occlusion_texture: Some("textures/canvas_orm.jpg"),
+    double_sided: true,
+)

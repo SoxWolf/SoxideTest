@@ -1,0 +1,886 @@
+(
+    instances: [
+        (
+            overrides: (
+                name: "camera",
+                scene_entity: Some((transform: (translation: (4.6, 5.4, 17.5), rotation: (-0.1005, 0.1169, 0.0119, 0.988), scale: (1.0, 1.0, 1.0)))),
+                camera3d: Some((active: true, fov_y_radians: 0.85, z_near: 0.05, z_far: 900.0, clear_color: (0.5, 0.6, 0.7, 1.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sun",
+                directional_light: Some((direction: (-0.62, -0.50, -0.60), color: (1.0, 0.80, 0.58), intensity: 3.8, cast_shadows: true)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "sky",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                dynamic_sky: Some((time_of_day: 16.6, day_length_minutes: 0.0, latitude_deg: 44.0, north_deg: 300.0, haze: 0.18, clouds: (coverage: 0.45))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "land",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/land.glb"), materials: [Some("materials/asphalt.soxmaterial"), Some("materials/earth.soxmaterial"), Some("materials/meadow.soxmaterial"), Some("materials/hills.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "floor",
+                scene_entity: Some((transform: (translation: (0.75, -0.5, 4.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (40.0, 0.5, 40.0)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 1",
+                scene_entity: Some((transform: (translation: (-13.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 2",
+                scene_entity: Some((transform: (translation: (-9.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 3",
+                scene_entity: Some((transform: (translation: (-5.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 4",
+                scene_entity: Some((transform: (translation: (-1.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 5",
+                scene_entity: Some((transform: (translation: (3.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 6",
+                scene_entity: Some((transform: (translation: (7.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 7",
+                scene_entity: Some((transform: (translation: (11.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 8",
+                scene_entity: Some((transform: (translation: (15.0, 0.0, -12.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 9",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, 11.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 10",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, 7.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 11",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, 3.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 12",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, -1.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 13",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, -5.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 14",
+                scene_entity: Some((transform: (translation: (-15.0, 0.0, -9.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 15",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, -10.0), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 16",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, -6.0), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 17",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, -2.0), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 18",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, 2.0), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 19",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, 6.0), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence 20",
+                scene_entity: Some((transform: (translation: (16.5, 0.0, 10.0), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fence 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/rust cream.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/timber.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence back",
+                scene_entity: Some((transform: (translation: (0.75, 4.0, -12.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (16.25, 4.0, 0.3)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence left",
+                scene_entity: Some((transform: (translation: (-15.3, 4.0, 0.5), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.3, 4.0, 13.0)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fence right",
+                scene_entity: Some((transform: (translation: (16.8, 4.0, 0.5), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.3, 4.0, 13.0)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "container 1",
+                scene_entity: Some((transform: (translation: (-11.2, 0.0, -10.2), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/container.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 1.295, 0.0), shape: Cuboid(half_extents: (3.03, 1.295, 1.22)))]), friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "container 2",
+                scene_entity: Some((transform: (translation: (-4.6, 0.0, -10.3), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/container.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 1.295, 0.0), shape: Cuboid(half_extents: (3.03, 1.295, 1.22)))]), friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "container 3",
+                scene_entity: Some((transform: (translation: (-10.6, 2.59, -10.25), rotation: (0.0, 0.0175, -0.0, 0.9998), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/container.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 1.295, 0.0), shape: Cuboid(half_extents: (3.03, 1.295, 1.22)))]), friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "container 4",
+                scene_entity: Some((transform: (translation: (5.0, 0.0, -10.2), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/container.glb"), materials: [Some("materials/rust cream.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 1.295, 0.0), shape: Cuboid(half_extents: (3.03, 1.295, 1.22)))]), friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 1.1",
+                scene_entity: Some((transform: (translation: (-13.6326, 0.0, -5.514), rotation: (-0.0, 0.9997, -0.0, -0.0261), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 1.2",
+                scene_entity: Some((transform: (translation: (-13.567, 0.4, -5.6313), rotation: (0.0, 0.9998, -0.0, 0.0176), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 2.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 1.3",
+                scene_entity: Some((transform: (translation: (-13.6312, 0.8, -5.4881), rotation: (0.0, 0.9982, -0.0, 0.0595), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 3.glb"), materials: [Some("materials/rust cream.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 1.4",
+                scene_entity: Some((transform: (translation: (-13.5879, 1.2, -5.4812), rotation: (-0.0, 0.9997, -0.0, -0.0238), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 1.5",
+                scene_entity: Some((transform: (translation: (-13.5842, 1.6, -5.4592), rotation: (0.0, 0.9984, -0.0, 0.0565), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 2.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed cars 1",
+                scene_entity: Some((transform: (translation: (-13.6, 1.0, -5.5), rotation: (0.0, 0.6947, -0.0, 0.7193), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.1, 1.0, 0.9)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 2.1",
+                scene_entity: Some((transform: (translation: (-13.3874, 0.0, -0.7533), rotation: (-0.0, 0.9985, -0.0, -0.055), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 2.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 2.2",
+                scene_entity: Some((transform: (translation: (-13.5165, 0.4, -0.6705), rotation: (-0.0, 1.0, -0.0, -0.009), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 3.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 2.3",
+                scene_entity: Some((transform: (translation: (-13.5336, 0.8, -0.5696), rotation: (-0.0, 0.9997, -0.0, -0.0233), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 2.4",
+                scene_entity: Some((transform: (translation: (-13.4259, 1.2, -0.7464), rotation: (-0.0, 0.9997, -0.0, -0.0261), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 2.glb"), materials: [Some("materials/rust cream.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed cars 2",
+                scene_entity: Some((transform: (translation: (-13.5, 0.8, -0.6), rotation: (0.0, 0.7254, -0.0, 0.6884), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.1, 0.8, 0.9)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 3.1",
+                scene_entity: Some((transform: (translation: (-13.7446, 0.0, 4.4621), rotation: (0.0, 0.9959, -0.0, 0.0902), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 3.glb"), materials: [Some("materials/rust cream.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 3.2",
+                scene_entity: Some((transform: (translation: (-13.7172, 0.4, 4.4168), rotation: (0.0, 0.9973, -0.0, 0.0737), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 3.3",
+                scene_entity: Some((transform: (translation: (-13.6507, 0.8, 4.4143), rotation: (0.0, 1.0, -0.0, 0.0085), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 2.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 3.4",
+                scene_entity: Some((transform: (translation: (-13.652, 1.2, 4.3216), rotation: (0.0, 0.9984, -0.0, 0.0558), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 3.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 3.5",
+                scene_entity: Some((transform: (translation: (-13.7102, 1.6, 4.4598), rotation: (0.0, 0.9999, -0.0, 0.0126), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust cream.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed cars 3",
+                scene_entity: Some((transform: (translation: (-13.7, 1.0, 4.4), rotation: (0.0, 0.682, -0.0, 0.7314), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.1, 1.0, 0.9)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 4.1",
+                scene_entity: Some((transform: (translation: (0.3645, 0.0, -10.4486), rotation: (0.0, 1.0, -0.0, 0.0034), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust green.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 4.2",
+                scene_entity: Some((transform: (translation: (0.3708, 0.4, -10.419), rotation: (-0.0, 0.9999, -0.0, -0.014), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 2.glb"), materials: [Some("materials/rust cream.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 4.3",
+                scene_entity: Some((transform: (translation: (0.5029, 0.8, -10.4405), rotation: (-0.0, 1.0, -0.0, -0.0099), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 3.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed car 4.4",
+                scene_entity: Some((transform: (translation: (0.4229, 1.2, -10.4762), rotation: (-0.0, 1.0, -0.0, -0.0078), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/pressed car 1.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "pressed cars 4",
+                scene_entity: Some((transform: (translation: (0.4, 0.8, -10.4), rotation: (0.0, 0.7193, -0.0, 0.6947), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (2.1, 0.8, 0.9)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rail 1",
+                scene_entity: Some((transform: (translation: (-12.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/rail.glb"), materials: [Some("materials/iron dark.soxmaterial"), Some("materials/steel.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "rail 2",
+                scene_entity: Some((transform: (translation: (6.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/rail.glb"), materials: [Some("materials/iron dark.soxmaterial"), Some("materials/steel.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "gantry",
+                scene_entity: Some((transform: (translation: (-3.0, 0.0, 1.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/gantry.glb"), materials: [Some("materials/crane paint.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/window.soxmaterial"), Some("materials/floodlight.soxmaterial")])),
+                rigid_body: Some((kind: Kinematic, mass: 1.0)),
+                collider: Some((shape: Compound([(translation: (-9.0, 3.4, -1.5), shape: Cuboid(half_extents: (0.2, 3.3, 0.2))), (translation: (-9.0, 3.4, 1.5), shape: Cuboid(half_extents: (0.2, 3.3, 0.2))), (translation: (9.0, 3.4, -1.5), shape: Cuboid(half_extents: (0.2, 3.3, 0.2))), (translation: (9.0, 3.4, 1.5), shape: Cuboid(half_extents: (0.2, 3.3, 0.2)))]), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "trolley",
+                scene_entity: Some((transform: (translation: (-3.0, 7.6, 1.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/trolley.glb"), materials: [Some("materials/crane paint.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/steel.soxmaterial"), Some("materials/machine green.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "cable",
+                scene_entity: Some((transform: (translation: (-3.0, 8.0, 1.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/cable.glb"), materials: [Some("materials/steel.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "magnet",
+                scene_entity: Some((transform: (translation: (-3.0, 4.8, 1.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/magnet.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/rubber.soxmaterial")])),
+                rigid_body: Some((kind: Kinematic, mass: 1.0)),
+                collider: Some((shape: Cylinder(half_height: 0.17, radius: 0.72), friction: 0.9)),
+                magnet: Some((on: false, strength: 2600.0, reach: 1.5, length: 0.0)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "belt 1 frame",
+                scene_entity: Some((transform: (translation: (-8.0, 0.0, 2.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/belt 1 frame.glb"), materials: [Some("materials/crane paint.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/steel.soxmaterial"), Some("materials/machine green.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 2.32, -0.775), shape: Cuboid(half_extents: (4.5, 0.25, 0.035))), (translation: (0.0, 2.32, 0.775), shape: Cuboid(half_extents: (4.5, 0.25, 0.035)))]), restitution: 0.05, friction: 0.15)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "belt 1",
+                scene_entity: Some((transform: (translation: (-8.0, 2.2, 2.0), rotation: (0.0, 0.7071, -0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/belt 1.glb"), materials: [Some("materials/belt.soxmaterial"), Some("materials/iron dark.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, -0.14, 0.0), shape: Cuboid(half_extents: (4.45, 0.14, 0.675)))]), restitution: 0.05, friction: 1.0)),
+                conveyor: Some((on: true, velocity: (1.1, 0.0, 0.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "belt 2 frame",
+                scene_entity: Some((transform: (translation: (-5.0, 0.0, -3.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/belt 2 frame.glb"), materials: [Some("materials/crane paint.soxmaterial"), Some("materials/sheet.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/steel.soxmaterial"), Some("materials/machine green.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 1.32, -0.775), shape: Cuboid(half_extents: (4.0, 0.25, 0.035))), (translation: (0.0, 1.32, 0.775), shape: Cuboid(half_extents: (4.0, 0.25, 0.035)))]), restitution: 0.05, friction: 0.15)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "belt 2",
+                scene_entity: Some((transform: (translation: (-5.0, 1.2, -3.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/belt 2.glb"), materials: [Some("materials/belt.soxmaterial"), Some("materials/iron dark.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, -0.14, 0.0), shape: Cuboid(half_extents: (3.95, 0.14, 0.675)))]), restitution: 0.05, friction: 1.0)),
+                conveyor: Some((on: true, velocity: (1.1, 0.0, 0.0))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chute",
+                scene_entity: Some((transform: (translation: (-8.0, 2.55, 5.7), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chute.glb"), materials: [Some("materials/sheet.soxmaterial"), Some("materials/crane paint.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chute post 1",
+                scene_entity: Some((transform: (translation: (-8.96, 0.0, 4.69), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chute post.glb"), materials: [Some("materials/crane paint.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chute post 2",
+                scene_entity: Some((transform: (translation: (-7.04, 0.0, 4.69), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chute post.glb"), materials: [Some("materials/crane paint.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chute post 3",
+                scene_entity: Some((transform: (translation: (-8.96, 0.0, 6.71), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chute post.glb"), materials: [Some("materials/crane paint.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "chute post 4",
+                scene_entity: Some((transform: (translation: (-7.04, 0.0, 6.71), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/chute post.glb"), materials: [Some("materials/crane paint.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "plate",
+                scene_entity: Some((transform: (translation: (-8.0, 0.0, -4.18), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/plate.glb"), materials: [Some("materials/sheet.soxmaterial"), Some("materials/crane paint.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 1.9, 0.0), shape: Cuboid(half_extents: (1.2, 0.7, 0.025)))]), restitution: 0.05, friction: 0.2)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "belt end",
+                scene_entity: Some((transform: (translation: (-9.05, 1.6, -3.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Cuboid(half_extents: (0.03, 0.45, 0.75)), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "belt end look",
+                scene_entity: Some((transform: (translation: (-9.05, 0.0, -3.3), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/belt end.glb"), materials: [Some("materials/sheet.soxmaterial"), Some("materials/crane paint.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "blocks 1",
+                scene_entity: Some((transform: (translation: (-1.0, 0.0, -6.6), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/blocks 1.glb"), materials: [Some("materials/floor concrete.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (2.8, 1.0, 0.0), shape: Cuboid(half_extents: (2.8, 1.0, 0.31)))]), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "blocks 2",
+                scene_entity: Some((transform: (translation: (4.9, 0.0, -6.3), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/blocks 2.glb"), materials: [Some("materials/floor concrete.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (2.0, 0.8, 0.0), shape: Cuboid(half_extents: (2.0, 0.8, 0.31)))]), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "separator",
+                scene_entity: Some((transform: (translation: (11.0, 0.0, -6.0), rotation: (0.0, 0.2588, -0.0, 0.9659), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/separator.glb"), materials: [Some("materials/machine grey.soxmaterial"), Some("materials/coil glow.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/copper.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Mesh(convex: false), restitution: 0.1, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "floating",
+                scene_entity: Some((transform: (translation: (11.0, 3.35, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                force_field: Some((space: Cylinder(half_height: 3.1, radius: 2.9), force: Planet(0.8), priority: 1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "drift",
+                scene_entity: Some((transform: (translation: (11.0, 3.35, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                force_field: Some((space: Cylinder(half_height: 3.1, radius: 2.9), force: Whirl(speed: 1.45, inward: 0.25, lift: 0.0, grip: 0.7))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "whirlwind",
+                scene_entity: Some((transform: (translation: (11.0, 3.35, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                force_field: Some((space: Cylinder(half_height: 3.1, radius: 2.9), force: Whirl(speed: 8.0, inward: 5.0, lift: 5.5, grip: 3.2), on: false)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "separator light",
+                scene_entity: Some((transform: (translation: (11.0, 3.2, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (0.25, 0.85, 1.0), intensity: 26.0, range: 9.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "separator floor light",
+                scene_entity: Some((transform: (translation: (11.0, 0.9, -6.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                point_light: Some((color: (0.25, 0.85, 1.0), intensity: 12.0, range: 6.0, cast_shadows: false, source_radius: 0.06)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fan",
+                scene_entity: Some((transform: (translation: (11.0, 1.55, 0.2), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fan.glb"), materials: [Some("materials/crane paint.soxmaterial"), Some("materials/frame metal.soxmaterial"), Some("materials/iron dark.soxmaterial"), Some("materials/machine green.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (0.0, 0.0, 0.0), shape: Cuboid(half_extents: (0.35, 1.15, 1.15))), (translation: (0.0, -1.2, 0.0), shape: Cuboid(half_extents: (0.6, 0.35, 1.0)))]), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "fan blades",
+                scene_entity: Some((transform: (translation: (11.0, 1.55, 0.2), rotation: (0.0, -0.7071, 0.0, 0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/fan blades.glb"), materials: [Some("materials/alloy.soxmaterial"), Some("materials/rust red.soxmaterial")])),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wind",
+                scene_entity: Some((transform: (translation: (11.0, 1.9, 4.4), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                force_field: Some((space: Box(half_extents: (3.4, 1.9, 3.8)), force: Stream(velocity: (0.0, 0.6, 7.0), grip: 0.9), soft_edge: 0.5)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tarp 1 frame",
+                scene_entity: Some((transform: (translation: (9.5, 0.0, 4.6), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/scaffold.glb"), materials: [Some("materials/frame metal.soxmaterial"), Some("materials/iron dark.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (-1.4, 1.65, 0.0), shape: Cuboid(half_extents: (0.03, 1.65, 0.03))), (translation: (1.4, 1.65, 0.0), shape: Cuboid(half_extents: (0.03, 1.65, 0.03)))]), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tarp 1",
+                scene_entity: Some((transform: (translation: (9.5, 1.92, 4.6), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                cloth: Some((size: (2.55, 2.6), cells: (22, 22), weight: 0.35, hold: Top, tears_at: Some(260.0), material: "materials/tarp blue.soxmaterial")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tarp 2 frame",
+                scene_entity: Some((transform: (translation: (12.7, 0.0, 4.6), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/scaffold.glb"), materials: [Some("materials/frame metal.soxmaterial"), Some("materials/iron dark.soxmaterial")])),
+                rigid_body: Some((kind: Fixed, mass: 0.0)),
+                collider: Some((shape: Compound([(translation: (-1.4, 1.65, 0.0), shape: Cuboid(half_extents: (0.03, 1.65, 0.03))), (translation: (1.4, 1.65, 0.0), shape: Cuboid(half_extents: (0.03, 1.65, 0.03)))]), restitution: 0.05, friction: 0.7)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "tarp 2",
+                scene_entity: Some((transform: (translation: (12.7, 1.92, 4.6), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                cloth: Some((size: (2.55, 2.6), cells: (22, 22), weight: 0.35, hold: Top, tears_at: Some(260.0), material: "materials/tarp orange.soxmaterial")),
+            ),
+        ),
+        (
+            overrides: (
+                name: "car 1",
+                scene_entity: Some((transform: (translation: (-0.6, 0.36, 5.4), rotation: (0.0, 0.515, -0.0, 0.8572), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/car.glb"), materials: [Some("materials/car red.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 190.0)),
+                collider: Some((shape: ConvexPieces(most: 12), restitution: 0.05, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 9.0, deepest: 0.26)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "car 2",
+                scene_entity: Some((transform: (translation: (3.6, 0.36, 4.0), rotation: (0.0, 0.8572, -0.0, 0.515), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/car.glb"), materials: [Some("materials/car cream.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 190.0)),
+                collider: Some((shape: ConvexPieces(most: 12), restitution: 0.05, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 9.0, deepest: 0.26)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "car 3",
+                scene_entity: Some((transform: (translation: (-0.3, 1.45, 5.3), rotation: (0.0, 0.5736, -0.0, 0.8192), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/car.glb"), materials: [Some("materials/car blue.soxmaterial"), Some("materials/trim.soxmaterial"), Some("materials/gap.soxmaterial"), Some("materials/chrome.soxmaterial"), Some("materials/tail lamp.soxmaterial"), Some("materials/alloy.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 190.0)),
+                collider: Some((shape: ConvexPieces(most: 12), restitution: 0.05, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 9.0, deepest: 0.26)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "duck 1",
+                scene_entity: Some((transform: (translation: (5.6, 0.4, 9.0), rotation: (0.0, -0.1736, 0.0, 0.9848), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/duck.glb"), materials: [Some("materials/rubber duck.soxmaterial"), Some("materials/duck beak.soxmaterial"), Some("materials/glazed white.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                soft_object: Some((mass: 14.0, stiffness: 0.35, wobble: 0.6, detail: 5)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "duck 2",
+                scene_entity: Some((transform: (translation: (6.9, 0.4, 9.8), rotation: (0.0, 0.1305, -0.0, 0.9914), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/duck.glb"), materials: [Some("materials/rubber duck.soxmaterial"), Some("materials/duck beak.soxmaterial"), Some("materials/glazed white.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                soft_object: Some((mass: 14.0, stiffness: 0.35, wobble: 0.6, detail: 5)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "duck 3",
+                scene_entity: Some((transform: (translation: (6.6, 0.4, 8.1), rotation: (0.0, -0.4226, 0.0, 0.9063), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/duck.glb"), materials: [Some("materials/rubber duck.soxmaterial"), Some("materials/duck beak.soxmaterial"), Some("materials/glazed white.soxmaterial"), Some("materials/bird eye.soxmaterial")])),
+                soft_object: Some((mass: 14.0, stiffness: 0.35, wobble: 0.6, detail: 5)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "bear 1",
+                scene_entity: Some((transform: (translation: (8.4, 0.52, 9.4), rotation: (-0.0, 0.9848, -0.0, -0.1736), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/bear.glb"), materials: [Some("materials/gummy red.soxmaterial")])),
+                soft_object: Some((mass: 40.0, stiffness: 0.32, wobble: 0.9, detail: 6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "bear 2",
+                scene_entity: Some((transform: (translation: (9.6, 0.52, 9.0), rotation: (0.0, 0.9914, -0.0, 0.1305), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/bear.glb"), materials: [Some("materials/gummy green.soxmaterial")])),
+                soft_object: Some((mass: 40.0, stiffness: 0.32, wobble: 0.9, detail: 6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "bear 3",
+                scene_entity: Some((transform: (translation: (9.1, 0.52, 10.4), rotation: (-0.0, 0.999, -0.0, -0.0436), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/bear.glb"), materials: [Some("materials/gummy yellow.soxmaterial")])),
+                soft_object: Some((mass: 40.0, stiffness: 0.32, wobble: 0.9, detail: 6)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 1",
+                scene_entity: Some((transform: (translation: (-4.9, 0.442, 7.4), rotation: (0.0, 0.4226, -0.0, 0.9063), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum red.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 2",
+                scene_entity: Some((transform: (translation: (-4.28, 0.442, 7.4), rotation: (0.0, 0.766, -0.0, 0.6428), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum blue.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 3",
+                scene_entity: Some((transform: (translation: (-3.66, 0.442, 7.4), rotation: (0.0, 0.9659, -0.0, 0.2588), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum red.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 4",
+                scene_entity: Some((transform: (translation: (-3.04, 0.442, 7.4), rotation: (-0.0, 0.9848, -0.0, -0.1736), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum blue.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 5",
+                scene_entity: Some((transform: (translation: (-4.59, 1.326, 7.4), rotation: (-0.0, 0.8192, -0.0, -0.5736), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum blue.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 6",
+                scene_entity: Some((transform: (translation: (-3.97, 1.326, 7.4), rotation: (-0.0, 0.5, -0.0, -0.866), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum red.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 7",
+                scene_entity: Some((transform: (translation: (-3.35, 1.326, 7.4), rotation: (-0.0, 0.0872, -0.0, -0.9962), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum blue.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 8",
+                scene_entity: Some((transform: (translation: (-4.28, 2.21, 7.4), rotation: (-0.0, -0.342, 0.0, -0.9397), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum red.glb"), materials: [Some("materials/rust red.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 9",
+                scene_entity: Some((transform: (translation: (-3.66, 2.21, 7.4), rotation: (-0.0, -0.7071, 0.0, -0.7071), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum blue.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "stacked drum 10",
+                scene_entity: Some((transform: (translation: (-3.97, 3.094, 7.4), rotation: (-0.0, -0.9397, 0.0, -0.342), scale: (1.0, 1.0, 1.0)))),
+                mesh3d: Some((mesh_path: Some("meshes/drum blue.glb"), materials: [Some("materials/rust blue.soxmaterial"), Some("materials/chrome.soxmaterial")])),
+                rigid_body: Some((kind: Dynamic, mass: 17.0)),
+                collider: Some((shape: Cylinder(half_height: 0.44, radius: 0.295), restitution: 0.1, friction: 0.6)),
+                magnetic: Some((share: 1.0)),
+                dents: Some((strength: 6.0, deepest: 0.1)),
+            ),
+        ),
+        (
+            overrides: (
+                name: "grass",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/grass.glb", count: 1, seed: 3, half_extents: (8.0, 8.0), paint: Some((density: 9.0, tiles: {(-2, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000099", "00000000000000000000000000000999", "00000000000000000000000000099999", "00000000000000000000000000999999", "00000000000000000000000009999999", "00000000000000000000000099999999", "00000000000000000000000999999999", "00000000000000000000009999999999", "00000000000000000000099999999999", "00000000000000000000999999999999", "00000000000000000009999999999999", "00000000000000000099999999999999", "00000000000000000999999999999999", "00000000000000009999999999999999", "00000000000000009999999999999999", "00000000000000099999999999999999", "00000000000000999999999999999999", "00000000000000999999999999999999"], (-2, -1): ["00000000000009999999999999999999", "00000000000099999999999999999999", "00000000000099999999999999999999", "00000000000999999999999999999999", "00000000000999999999999999999900", "00000000009999999999999999999900", "00000000009999999999999999999900", "00000000099999999999999999999900", "00000000099999999999999999999900", "00000000999999999999999999999900", "00000000999999999999999999999900", "00000000999999999999999999999900", "00000009999999999999999999999900", "00000009999999999999999999999900", "00000009999999999999999999999900", "00000099999999999999999999999900", "00000099999999999999999999999900", "00000099999999999999999999999900", "00000099999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900"], (-2, 0): ["00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00009999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000999999999999999999999999900", "00000099999999999999999999999900", "00000099999999999999999999999900", "00000099999999999999999999999900", "00000099999999999999999999999900", "00000009999999999999999999999900", "00000009999999999999999999999900", "00000009999999999999999999999900", "00000000999999999999999999999900", "00000000999999999999999999999900", "00000000999999999999999999999900", "00000000099999999999999999999900", "00000000099999999999999999999900", "00000000009999999999999999999900", "00000000009999999999999999999900", "00000000000999999999999999999900", "00000000000999999999999999999900", "00000000000099999999999999999900", "00000000000099999999999999999900", "00000000000009999999999999999900"], (-2, 1): ["00000000000000999999999999999900", "00000000000000999999999999999900", "00000000000000099999999999999900", "00000000000000009999999999999900", "00000000000000009999999999999900", "00000000000000000999999999999900", "00000000000000000099999999999900", "00000000000000000009999999999900", "00000000000000000000999999999900", "00000000000000000000099999999900", "00000000000000000000009999999900", "00000000000000000000000999999900", "00000000000000000000000099999900", "00000000000000000000000009999900", "00000000000000000000000000999900", "00000000000000000000000000099900", "00000000000000000000000000000900", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-1, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000099999999", "00000000000000000009999999999999", "00000000000000099999999999999999", "00000000000099999999999999999999", "00000000099999999999999999999999", "00000009999999999999999999999999", "00000999999999999999999999999999", "00099999999999999999999999999999", "09999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999"], (-1, -1): ["99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "99999999000000000000000000000000", "99999999999990000000000000000000", "99999999999999999000000000000000", "99999999999999999999000000000000", "99999999999999999999999000000000", "99999999999999999999999990000000", "99999999999999999999999999900000", "99999999999999999999999999999000", "99999999999999999999999999999990", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999"], (0, -1): ["99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "99999999999999999999999999999999", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (1, -2): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "99000000000000000000000000000000", "99900000000000000000000000000000", "99999000000000000000000000000000", "99999900000000000000000000000000", "99999990000000000000000000000000", "99999999000000000000000000000000", "99999999900000000000000000000000", "99999999990000000000000000000000", "99999999999000000000000000000000", "99999999999900000000000000000000", "99999999999990000000000000000000", "99999999999999000000000000000000", "99999999999999900000000000000000", "99999999999999990000000000000000", "99999999999999990000000000000000", "99999999999999999000000000000000", "99999999999999999900000000000000", "99999999999999999900000000000000"], (1, -1): ["99999999999999999990000000000000", "99999999999999999999000000000000", "99999999999999999999000000000000", "99999999999999999999900000000000", "00000999999999999999900000000000", "00000999999999999999990000000000", "00000999999999999999990000000000", "00000999999999999999999000000000", "00000999999999999999999000000000", "00000999999999999999999900000000", "00000999999999999999999900000000", "00000999999999999999999900000000", "00000999999999999999999990000000", "00000999999999999999999990000000", "00000999999999999999999990000000", "00000999999999999999999999000000", "00000999999999999999999999000000", "00000999999999999999999999000000", "00000999999999999999999999000000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000"], (1, 0): ["00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999990000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999900000", "00000999999999999999999999000000", "00000999999999999999999999000000", "00000999999999999999999999000000", "00000999999999999999999999000000", "00000999999999999999999990000000", "00000999999999999999999990000000", "00000999999999999999999990000000", "00000999999999999999999900000000", "00000999999999999999999900000000", "00000999999999999999999900000000", "00000999999999999999999000000000", "00000999999999999999999000000000", "00000999999999999999990000000000", "00000999999999999999990000000000", "00000999999999999999900000000000", "00000999999999999999900000000000", "00000999999999999999000000000000", "00000999999999999999000000000000", "00000999999999999990000000000000"], (1, 1): ["00000999999999999900000000000000", "00000999999999999900000000000000", "00000999999999999000000000000000", "00000999999999990000000000000000", "00000999999999990000000000000000", "00000999999999900000000000000000", "00000999999999000000000000000000", "00000999999990000000000000000000", "00000999999900000000000000000000", "00000999999000000000000000000000", "00000999990000000000000000000000", "00000999900000000000000000000000", "00000999000000000000000000000000", "00000990000000000000000000000000", "00000900000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"]})), min_scale: 0.75, max_scale: 1.25, align_to_normal: true, max_slope: 50.0, cull_distance: 70.0, shadow_distance: 20.0, translucency: 0.6, inner_shade: 0.65, two_sided: true, wind: Some((strength: 0.16, frequency: 0.7, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.0, flutter: 0.0, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "weeds",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/tall_grass.glb", count: 1, seed: 6, half_extents: (8.0, 8.0), paint: Some((density: 7.0, tiles: {(-3, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "99999000999900000990000000109099", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-2, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000009990052000300000000000099", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (-1, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "92003999900000000000000000000700", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00090000000000000000000000000000", "00990000000000000000000000000000", "00020000000000000000000000000000", "00900000000000000000000000000000", "00990000000000000000000000000000", "00900000000000000000000000000000", "00000000000000000000000000000000", "00900000000000000000000000000000", "00900000000000000000000000000000", "00900000000000000000000000000000", "00890000000000000000000000000000", "00390000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00000000000000000000000000000000"], (-1, 0): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00500000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00990000000000000000000000000000", "00090000000000000000000000000000", "00090000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00900000000000000000000000000000", "00900000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00990000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000900009990000000990009800000", "00000000000000000000000000000000", "00000000000000000000000000000006", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000008", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000000", "00000000000000000000000000000000"], (0, 0): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000009", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (1, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00099906930099400009900005999999", "00000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "60000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "50000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (1, 0): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "50000000000000000000000000000000", "00000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "90000000000000000000000000000000", "70000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"], (2, -1): ["00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "90059984999999030000000000999007", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000", "00000000000000000000000000000000"]})), min_scale: 0.8, max_scale: 1.3, max_slope: 50.0, cull_distance: 90.0, shadow_distance: 25.0, translucency: 0.6, inner_shade: 0.6, two_sided: true, wind: Some((strength: 0.32, frequency: 0.55, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.0, flutter: 0.0, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 1",
+                scene_entity: Some((transform: (translation: (-78.0, 0.0, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 520, seed: 5, half_extents: (50.0, 90.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 2",
+                scene_entity: Some((transform: (translation: (80.0, 0.0, -10.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 520, seed: 6, half_extents: (50.0, 90.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+        (
+            overrides: (
+                name: "wood 3",
+                scene_entity: Some((transform: (translation: (0.0, 0.0, -80.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+                foliage: Some((mesh_path: "meshes/pine.glb", count: 460, seed: 7, half_extents: (42.0, 50.0), min_scale: 0.9, max_scale: 1.7, max_slope: 60.0, ground_offset: 0.2, translucency: 0.3, inner_shade: 0.5, two_sided: true, shadow_distance: 60.0, impostor: Some((distance: 45.0, resolution: 128)), wind: Some((strength: 0.25, frequency: 0.3, direction: (1.0, 0.0), bend_by_height: 0.0, branch: 0.06, flutter: 0.02, gusts: 0.6)))),
+            ),
+        ),
+    ],
+)

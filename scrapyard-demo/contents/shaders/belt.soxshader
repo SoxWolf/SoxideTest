@@ -1,0 +1,21 @@
+// The rubber of a conveyor belt. The script turns `travel`, so that the ribs
+// run as fast as the belt carries things.
+(
+    about: "A belt that runs.",
+    parameters: {
+        // Lengths of the picture it has run.
+        "travel": Number(0),
+        "picture": Texture("textures/belt_color.jpg"),
+        "ribs": NormalTexture("textures/belt_normal.jpg"),
+    },
+    nodes: {
+        "run": Code(code: "vec2<f32>(uv.x, uv.y - travel)", gives: "vector2"),
+        "look": Texture(picture: "picture", uv: "run"),
+        "bumps": NormalMap(picture: "ribs", uv: "run"),
+    },
+    surface: (
+        base_color: "look.rgb",
+        normal: "bumps",
+        roughness: 0.9,
+    ),
+)
