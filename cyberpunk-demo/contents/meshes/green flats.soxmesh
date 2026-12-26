@@ -1,0 +1,4 @@
+(
+    source: "green flats.glb",
+    virtual_geometry: true,
+)

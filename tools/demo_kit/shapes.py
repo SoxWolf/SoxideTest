@@ -73,6 +73,7 @@ class Mesh:
     def box(self, material, at, size, rotation=None, bevel=0.008, grain=None):
         """A box with rounded edges around its centre `at`. The picture's V
         axis runs along `grain`, an axis number: the longest side without it.
+        Without a `bevel` it has 12 triangles instead of 44.
         Every box shows another piece of the picture."""
         half = np.asarray(size, float) / 2
         b = min(bevel, 0.45 * 2 * half.min())
@@ -98,6 +99,9 @@ class Mesh:
                 quad = [first, first + 1, first + 2, first, first + 2, first + 3]
                 faces.extend(quad if side > 0 else quad[::-1])
         points, normals = np.array(points), np.array(normals)
+        if b <= 0:
+            self.add(material, points @ r.T + np.asarray(at, float), normals @ r.T, uvs, faces)
+            return
 
         def outward(ids):
             a, c, d = points[list(ids)]

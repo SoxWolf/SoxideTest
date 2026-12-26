@@ -165,6 +165,14 @@ and zebras that ford a river, drawn as one crowd, with a key to animate them
 one by one instead. Open `migration-demo/migration-demo.soxproj` in the editor
 and press Play. See [migration-demo/README.md](migration-demo/README.md).
 
+## Also here: the cyberpunk district
+
+`cyberpunk-demo/` is a separate project with no Rust code: a rainy night in a
+city with nearly everything the engine can do switched on at once, and a key
+that measures what each part costs. Open
+`cyberpunk-demo/cyberpunk-demo.soxproj` in the editor and press Play. See
+[cyberpunk-demo/README.md](cyberpunk-demo/README.md).
+
 ## Also here: the scrapyard demo
 
 `scrapyard-demo/` is a separate project with no Rust code: a crane with a

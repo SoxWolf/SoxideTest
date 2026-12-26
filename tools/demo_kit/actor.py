@@ -20,10 +20,11 @@ LIMBS = {"clavicle": (["clavicle"], "spine_02", "clavicle", "shoulder01"), "uppe
          "foot": (["foot"], "calf", "foot", "foot"), "ball": ([f"toe{i}-1" for i in range(1, 6)], "foot", "toe2-1", "toe2-3")}
 
 
-def actor(name, assets, shape, clothes, whose="", grip=1.0, turns=None, gloves=None):
+def actor(name, assets, shape, clothes, whose="", grip=1.0, turns=None, gloves=None, fine=True):
     """`clothes`: {material: piece of `proxies/`}. The rest pose has the arms
     down; `grip` says how far the fingers are closed. `whose` goes before the
-    names of the materials, `gloves` is the material the hands are drawn in."""
+    names of the materials, `gloves` is the material the hands are drawn in.
+    Without `fine` there are a quarter of the triangles, for a crowd."""
     someone = Person(assets, shape)
     curl = {f"finger{f}-{k}.{s}": (way * bend * grip, "z") for f in range(2, 6) for k, bend in ((1, 14), (2, 22), (3, 16)) for s, way in (("L", -1), ("R", 1))}
     someone.pose({"upperarm01.L": (-41, "z"), "upperarm01.R": (41, "z"), "lowerarm01.L": (-14, "x"), "lowerarm01.R": (-14, "x"), **curl, **(turns or {})})
@@ -49,10 +50,12 @@ def actor(name, assets, shape, clothes, whose="", grip=1.0, turns=None, gloves=N
         hidden += covers
         if name == "eyes":
             surface = surface.where(lambda uv: (uv[..., 0] < 0.87) | (uv[..., 1] > 0.13))
-        if name not in ("eyes", "brows", "lashes", "hair"):
+        if fine and name not in ("eyes", "brows", "lashes", "hair"):
             surface, follows = surface.finer_with(follows)
         attach(rig, whose + name, surface, follows)
-    skin, follows = someone.body(hidden).finer_with(carried)
+    skin, follows = someone.body(hidden), carried
+    if fine:
+        skin, follows = skin.finer_with(follows)
     if gloves:
         hands = follows[:, [rig.index["hand_l"], rig.index["hand_r"]]].sum(1)[skin.faces].mean(1) > 0.35
         attach(rig, gloves, skin.only(hands), follows, 0.0035)

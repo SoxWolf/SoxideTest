@@ -1,0 +1,7 @@
+(
+    base_color: (0.18, 0.17, 0.24, 1.0),
+    metallic: 0.0,
+    roughness: 0.62,
+    base_color_texture: Some("textures/trader clothes.jpg"),
+    normal_texture: Some("textures/trader clothes_normal.jpg"),
+)

@@ -1,0 +1,7 @@
+(
+    base_color: (0.1, 0.22, 0.24, 1.0),
+    metallic: 0.0,
+    roughness: 0.62,
+    base_color_texture: Some("textures/hacker clothes.jpg"),
+    normal_texture: Some("textures/hacker clothes_normal.jpg"),
+)

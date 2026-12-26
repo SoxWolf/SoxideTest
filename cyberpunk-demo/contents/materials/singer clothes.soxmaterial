@@ -1,0 +1,6 @@
+(
+    base_color: (0.06, 0.05, 0.1, 1.0),
+    metallic: 0.0,
+    roughness: 0.62,
+    base_color_texture: Some("textures/singer clothes.jpg"),
+)

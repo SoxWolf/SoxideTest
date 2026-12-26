@@ -1,0 +1,21 @@
+(
+    name: "drone",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    tags: ["Drone"],
+    character_mover: Some((mode: "flying", settings: (max_speed: 6.0, acceleration: 6.0, deceleration: 6.0, capsule_radius: 0.35, capsule_half_height: 0.05))),
+    nav_agent_3d: Some((turn_radius: 2.0, arrive_radius: 1.5)),
+    avoidance: Some((radius: 0.6, neighbor_dist: 5.0, time_horizon: 1.5)),
+    scripts: Some([(path: "logic/drone.rhai")]),
+    children: [
+        (
+            name: "body",
+            scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 1.0, -0.0, 0.0), scale: (1.0, 1.0, 1.0)))),
+            mesh3d: Some((mesh_path: Some("meshes/drone.glb"), materials: [Some("materials/carbon.soxmaterial"), Some("materials/flyer paint.soxmaterial"), Some("materials/glow cyan.soxmaterial"), Some("materials/glow red.soxmaterial")])),
+        ),
+        (
+            name: "lamp",
+            scene_entity: Some((transform: (translation: (0.0, -0.3, 0.0), rotation: (0.0, 0.0, 0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+            point_light: Some((color: (0.25, 0.8, 1.0), intensity: 2.5, range: 5.0)),
+        ),
+    ],
+)

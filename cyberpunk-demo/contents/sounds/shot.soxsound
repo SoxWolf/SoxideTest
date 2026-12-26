@@ -1,0 +1,1 @@
+(bus: "Street", root: (pitch: (-2.0, 2.0), plays: Clip(path: "sounds/shot.ogg")))

@@ -1,0 +1,1 @@
+(bus: "Street", priority: 200, root: (pitch: (-2.0, 1.0), plays: Clip(path: "sounds/blast.ogg")))
