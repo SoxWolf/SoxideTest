@@ -4,6 +4,7 @@
 """
 import re
 import shutil
+from functools import partial
 from pathlib import Path
 
 from . import surfaces
@@ -14,8 +15,15 @@ PHOTOGRAPHS = Path(__file__).resolve().parent.parent.parent / "weather-demo" / "
 
 DRAWN = {"cobbles": surfaces.cobbles, "masonry": surfaces.masonry, "clay": surfaces.fired_clay, "iron": surfaces.forged_iron,
          "earth": surfaces.earth, "stone": surfaces.hewn_stone, "hills": surfaces.wooded_hills, "sand": surfaces.sand,
-         "meadow": surfaces.meadow, "hay": surfaces.hay, "asphalt": surfaces.asphalt, "canvas": surfaces.woven}
+         "meadow": surfaces.meadow, "hay": surfaces.hay, "asphalt": surfaces.asphalt, "canvas": surfaces.woven,
+         "sheet": surfaces.galvanized, "belt": surfaces.conveyor_belt}
+# Old paint: its color, a number for its pattern, how much of it is rust.
+RUSTED = {"rust red": ((0.50, 0.10, 0.075), 101, 0.34), "rust blue": ((0.16, 0.30, 0.42), 102, 0.36), "rust cream": ((0.72, 0.66, 0.50), 103, 0.32),
+          "rust green": ((0.20, 0.36, 0.28), 104, 0.30), "crane paint": ((0.80, 0.52, 0.09), 105, 0.20),
+          "car red": ((0.46, 0.07, 0.06), 106, 0.08), "car blue": ((0.13, 0.27, 0.42), 107, 0.09), "car cream": ((0.74, 0.69, 0.56), 108, 0.06)}
+DRAWN.update({name: partial(surfaces.rusted_paint, name=name, color=color, seed=seed, rust=rust) for name, (color, seed, rust) in RUSTED.items()})
 GLOW = {"emissive": "(2.6, 1.9, 1.2)", "emissive_texture": 'Some("textures/room_color.jpg")'}
+JELLY = {"shading": "Skin(scatter_radius: 0.12)"}
 BOTH_SIDES = {"double_sided": "true"}
 
 MATERIALS = {
@@ -102,6 +110,14 @@ MATERIALS = {
     "lamp": dict(color=(0.80, 0.80, 0.76), rough=0.08, emissive="(0.9, 0.85, 0.7)"), "lamp yellow": dict(color=(0.85, 0.62, 0.10), rough=0.08, emissive="(0.7, 0.42, 0.03)"),
     "tail lamp": dict(color=(0.45, 0.01, 0.01), rough=0.1, emissive="(0.55, 0.01, 0.005)"), "amber": dict(color=(0.75, 0.25, 0.01), rough=0.1, emissive="(0.15, 0.045, 0.0)"),
     "helmet": dict(color=(0.80, 0.77, 0.68), rough=0.2),
+    # A scrapyard, and toys of a fun fair
+    **{name: dict(surface=name, rough=0.5 if name.startswith("car ") else 1.0, **BOTH_SIDES) for name in RUSTED}, "sheet": dict(surface="sheet", **BOTH_SIDES),
+    "belt": dict(surface="belt", shader='Some("shaders/belt.soxshader")'),
+    "floodlight": dict(color=(0.9, 0.9, 0.85), rough=0.3, emissive="(9.0, 8.0, 6.0)"), "coil glow": dict(color=(0.1, 0.4, 0.5), rough=0.3, emissive="(0.6, 5.0, 8.0)"),
+    "rubber duck": dict(color=(0.95, 0.56, 0.02), rough=0.28), "duck beak": dict(color=(0.90, 0.20, 0.02), rough=0.3),
+    "gummy red": dict(color=(0.62, 0.015, 0.02), rough=0.12, **JELLY), "gummy green": dict(color=(0.06, 0.42, 0.03), rough=0.12, **JELLY),
+    "gummy yellow": dict(color=(0.86, 0.42, 0.01), rough=0.12, **JELLY),
+    "tarp blue": dict(color=(0.05, 0.42, 1.6), surface="canvas", rough=0.6, **BOTH_SIDES), "tarp orange": dict(color=(1.5, 0.42, 0.06), surface="canvas", rough=0.6, **BOTH_SIDES),
     "tank": dict(color=(0.70, 0.62, 0.42), rough=0.35),
     "rocket red": dict(color=(0.55, 0.03, 0.025), rough=0.3), "rocket white": dict(color=(0.80, 0.78, 0.73), rough=0.35),
 }

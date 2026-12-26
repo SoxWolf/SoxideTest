@@ -1,0 +1,8 @@
+(
+    name: "bucket",
+    scene_entity: Some((transform: (translation: (0.0, 0.0, 0.0), rotation: (0.0, 0.0, -0.0, 1.0), scale: (1.0, 1.0, 1.0)))),
+    mesh3d: Some((mesh_path: Some("meshes/bucket.glb"), materials: [Some("materials/alloy.soxmaterial"), Some("materials/frame metal.soxmaterial")])),
+    rigid_body: Some((kind: Dynamic, mass: 1.6)),
+    collider: Some((shape: ConvexPieces(most: 10), restitution: 0.1, friction: 0.6)),
+    magnetic: Some((share: 1.0)),
+)

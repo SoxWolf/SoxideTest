@@ -1,0 +1,10 @@
+(
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/sheet_color.jpg"),
+    normal_texture: Some("textures/sheet_normal.jpg"),
+    metallic_roughness_texture: Some("textures/sheet_orm.jpg"),
+    occlusion_texture: Some("textures/sheet_orm.jpg"),
+    double_sided: true,
+)

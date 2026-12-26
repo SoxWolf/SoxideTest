@@ -165,6 +165,14 @@ and zebras that ford a river, drawn as one crowd, with a key to animate them
 one by one instead. Open `migration-demo/migration-demo.soxproj` in the editor
 and press Play. See [migration-demo/README.md](migration-demo/README.md).
 
+## Also here: the scrapyard demo
+
+`scrapyard-demo/` is a separate project with no Rust code: a crane with a
+magnet, conveyor belts, cars that dent, tarps that tear, giant rubber ducks and
+a machine without gravity. It shows the 3D physics. Open
+`scrapyard-demo/scrapyard-demo.soxproj` in the editor and press Play. See
+[scrapyard-demo/README.md](scrapyard-demo/README.md).
+
 ## Also here: the siege demo
 
 `siege-demo/` is a separate project with no Rust code: a castle under fire,

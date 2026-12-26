@@ -280,6 +280,47 @@ def woven(folder, name="canvas", color=(0.70, 0.62, 0.47), metres=0.8, threads=1
     save(folder, name, picture, 0.0003 * cloth, metres, 0.92)
 
 
+def rusted_paint(folder, name, color, metres=1.5, n=1024, seed=101, rust=0.35):
+    """Old paint on sheet metal: chalky, scratched, eaten by rust in patches."""
+    big, small, grain = noise(n, seed, 6, 1.2), noise(n, seed + 1, 40, 0.9), noise(n, seed + 2, 220, 0.3)
+    eaten = smooth(big + 0.55 * small, 1.5 - 2.2 * rust, 2.0 - 2.2 * rust)
+    halo = smooth(big + 0.55 * small, 0.9 - 2.2 * rust, 1.9 - 2.2 * rust)
+    scratch = smooth(noise(n, seed + 3, 9, 0.6) * 0.4 + np.abs(np.roll(grain, 3, 0) + grain) * 0.35, 0.95, 1.15) * 0.6
+    paint = np.array(color) * (1 + 0.05 * grain + 0.07 * big)[..., None]
+    brown = np.array([0.36, 0.19, 0.10]) * (1 + 0.28 * small + 0.18 * grain)[..., None]
+    picture = paint + (np.array([0.45, 0.30, 0.20]) - paint) * (0.45 * halo)[..., None]
+    picture = picture + (brown - picture) * eaten[..., None]
+    picture = picture + (np.array([0.55, 0.54, 0.52]) - picture) * (scratch * (1 - eaten))[..., None]
+    height = 0.0005 * eaten * (grain + small) - 0.0006 * eaten - 0.0002 * scratch
+    save(folder, name, picture, height, metres, np.clip(0.42 + 0.5 * eaten + 0.18 * halo + 0.04 * grain, 0, 1), 1.0, 0.0)
+
+
+def galvanized(folder, name="sheet", metres=1.6, n=1024, seed=111):
+    """Zinc in crystals, with white bloom and streaks of rust running down."""
+    rng = np.random.default_rng(seed)
+    which, _ = cells(rng.random((900, 2)), n, [noise(n, seed + k, 60, 0.6) * 0.004 for k in (1, 2)])
+    flake = rng.uniform(0.86, 1.10, 900)[which]
+    streak = smooth(blur(noise(n, seed + 3, 70, 0.6).mean(0, keepdims=True).repeat(n, 0), 2) * 3 + noise(n, seed + 4, 5, 1.0), 1.2, 2.6)
+    bloom = smooth(noise(n, seed + 5, 8, 1.1), 0.5, 1.8)
+    color = np.array([0.60, 0.62, 0.63]) * flake[..., None]
+    color = color + (np.array([0.70, 0.71, 0.70]) - color) * (0.6 * bloom)[..., None]
+    color = color + (np.array([0.42, 0.25, 0.15]) - color) * (0.75 * streak)[..., None]
+    save(folder, name, color, 0.0001 * flake, metres, np.clip(0.40 + 0.25 * bloom + 0.4 * streak, 0, 1), 1.0, 0.75 * (1 - streak) * (1 - 0.6 * bloom))
+
+
+def conveyor_belt(folder, name="belt", metres=1.2, n=1024, seed=121):
+    """Black rubber with ribs in arrows, its middle worn and dusty."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    across = np.abs((x * metres) % metres - metres / 2)
+    along = (y * metres + 0.45 * across) % 0.3
+    rib = smooth(0.022 - np.abs(along - 0.15), 0.0, 0.008) * smooth(across, 0.03, 0.05) * (1 - smooth(across, 0.50, 0.53))
+    grain, dust = noise(n, seed, 240, 0.3), noise(n, seed + 1, 7, 1.2)
+    dirt = np.clip(0.35 + 0.25 * dust, 0, 1) * (1 - 0.6 * rib)
+    color = np.array([0.115, 0.115, 0.12]) * (1 + 0.10 * grain)[..., None]
+    color = color + (np.array([0.34, 0.29, 0.23]) - color) * (0.6 * dirt)[..., None]
+    save(folder, name, color, 0.010 * rib + 0.0003 * grain, metres, 0.80 + 0.12 * dirt)
+
+
 def wooded_hills(folder, name="hills", metres=60.0, n=1024, seed=71):
     """Meadows and forest floor seen from far away."""
     woods, tufts, grain = noise(n, seed, 5, 1.3), noise(n, seed + 1, 60, 0.8), noise(n, seed + 2, 220, 0.3)

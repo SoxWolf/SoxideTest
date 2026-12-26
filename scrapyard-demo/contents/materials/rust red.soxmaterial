@@ -1,0 +1,10 @@
+(
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/rust red_color.jpg"),
+    normal_texture: Some("textures/rust red_normal.jpg"),
+    metallic_roughness_texture: Some("textures/rust red_orm.jpg"),
+    occlusion_texture: Some("textures/rust red_orm.jpg"),
+    double_sided: true,
+)
