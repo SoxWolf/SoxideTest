@@ -5,5 +5,5 @@
     blend_mode: Blend,
     double_sided: true,
     shader: Some("shaders/hologram.soxshader"),
-    values: {"tint": (1.0, 0.3, 0.08), "edge": (1.0, 0.75, 0.2), "lines": 7.0, "jolt": 0.0, "glow": 0.6},
+    values: {"tint": (0.06, 0.5, 0.5), "edge": (0.95, 0.7, 0.28), "lines": 7.0, "jolt": 0.0, "glow": 0.6},
 )

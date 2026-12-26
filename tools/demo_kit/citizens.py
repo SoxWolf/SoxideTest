@@ -7,7 +7,7 @@ import numpy as np
 from . import errands
 from .actor import actor, cloth, looks
 from .poses import SIDES, Pose, jog, standing
-from .shapes import Mesh, turn
+from .shapes import Mesh
 
 FACE = {"eyes": "eyes_low-poly"}
 AVERAGE = "averagemuscle-averageweight"
@@ -24,14 +24,14 @@ def shape(sex, origin="caucasian", age="young", tall=None):
 # name: body, skin, clothes and their color, hair and its dye, what glows on
 # them, umbrella
 PEOPLE = {
-    "clerk": (shape("male", "asian"), "asian_male", "outfit_male_elegantsuit01", (0.10, 0.11, 0.14), "hair_short02", (0.10, 0.09, 0.09), None, "white"),
-    "courier": (shape("male", "african", tall=0.3), "african_male", "outfit_male_worksuit01", (0.60, 0.24, 0.04), "hair_short04", (0.06, 0.05, 0.05), "cyan", None),
-    "punk": (shape("female", tall=0.2), "caucasian_female", "outfit_female_sportsuit01", (0.14, 0.10, 0.18), "hair_toigo_inverted_bob", (0.90, 0.10, 0.45), "pink", None),
-    "lady": (shape("female", "asian"), "asian_female", "outfit_toigo_female_double-breasted_suit", (0.30, 0.03, 0.05), "hair_toigo_blunt_bob_with_bangs", (0.05, 0.04, 0.05), None, "pink"),
-    "drifter": (shape("male", tall=0.5), "caucasian_male", "outfit_male_casualsuit06", (0.16, 0.15, 0.13), "hair_short03", (0.35, 0.30, 0.25), None, None),
-    "hacker": (shape("female", "african"), "african_female", "outfit_female_casualsuit02", (0.10, 0.22, 0.24), "hair_afro01", (0.10, 0.45, 0.50), "cyan", None),
-    "trader": (shape("male", tall=-0.2), "caucasian_male", "outfit_toigo_male_double-breasted_suit", (0.18, 0.17, 0.24), "hair_short01", (0.08, 0.06, 0.05), None, "cyan"),
-    "singer": (shape("female"), "caucasian_female", "outfit_toigo_cut_out_dress", (0.06, 0.05, 0.10), "hair_long01", (0.55, 0.70, 0.95), "violet", "warm")}
+    "clerk": (shape("male", "asian"), "asian_male", "outfit_male_elegantsuit01", (0.045, 0.040, 0.036), "hair_short02", (0.10, 0.09, 0.09), None, "warm"),
+    "courier": (shape("male", "african", tall=0.3), "african_male", "outfit_male_worksuit01", (0.34, 0.20, 0.07), "hair_short04", (0.06, 0.05, 0.05), "gold", None),
+    "punk": (shape("female", tall=0.2), "caucasian_female", "outfit_female_sportsuit01", (0.035, 0.030, 0.028), "hair_toigo_inverted_bob", (0.62, 0.52, 0.40), "red", None),
+    "lady": (shape("female", "asian"), "asian_female", "outfit_toigo_female_double-breasted_suit", (0.66, 0.58, 0.46), "hair_toigo_blunt_bob_with_bangs", (0.05, 0.04, 0.05), None, "gold"),
+    "drifter": (shape("male", tall=0.5), "caucasian_male", "outfit_male_casualsuit06", (0.14, 0.11, 0.08), "hair_short03", (0.35, 0.28, 0.22), None, None),
+    "hacker": (shape("female", "african"), "african_female", "outfit_female_casualsuit02", (0.26, 0.17, 0.08), "hair_afro01", (0.09, 0.07, 0.06), "gold", None),
+    "trader": (shape("male", tall=-0.2), "caucasian_male", "outfit_toigo_male_double-breasted_suit", (0.20, 0.03, 0.025), "hair_short01", (0.08, 0.06, 0.05), None, "white"),
+    "singer": (shape("female"), "caucasian_female", "outfit_toigo_cut_out_dress", (0.60, 0.40, 0.13), "hair_long01", (0.20, 0.13, 0.09), None, "warm")}
 HOLD, TOP = np.array([-0.17, 1.17, 0.27]), np.array([-0.10, 2.06, 0.14])
 
 
@@ -108,16 +108,16 @@ NEAR = {"eyes": "eyes_high-poly", "brows": "eyebrows_eyebrow001", "lashes": "eye
 
 def heroine(contents, people, scalp):
     """Whom you play. Her hair is of single strands, so she has none here."""
-    rig = actor("heroine", people, YOUNG, {"clothes": "outfit_female_sportsuit01", "shoes": "shoes_shoes06", **NEAR}, "heroine ")
+    rig = actor("heroine", people, YOUNG, {"clothes": "outfit_toigo_female_double-breasted_suit", "shoes": "shoes_shoes06", **NEAR}, "heroine ")
     rig.split("heroine skin", "heroine scalp", scalp)
-    implants(rig, "cyan")
+    implants(rig, "gold")
     rig.clip("idle", 6.0, standing(rig), 41)
     rig.clip("walk", 1.0, errands.walk(rig), 31)
     rig.clip("jog", 0.72, jog(rig), 31)
     rig.clip("sit", 5.0, errands.seated(rig), 11)
     looks(contents, people, "heroine ", "skin_young_caucasian_female.jpg", (0.82, 0.69, 0.63), eyes="eyes_ice.png")
-    cloth(contents, people, "heroine clothes", "outfit_female_sportsuit01_racer_dye.jpg", (0.10, 0.11, 0.14), rough=0.35)
-    cloth(contents, people, "heroine shoes", "outfit_shoes06.jpg", (0.25, 0.25, 0.28), rough=0.35, size=512)
+    cloth(contents, people, "heroine clothes", "outfit_toigo_female_double-breasted_suit_dye.jpg", (0.040, 0.035, 0.032), rough=0.45)
+    cloth(contents, people, "heroine shoes", "outfit_shoes06.jpg", (0.26, 0.17, 0.09), rough=0.35, size=512)
     return rig
 
 

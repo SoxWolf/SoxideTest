@@ -81,22 +81,6 @@ def tiles(folder, name="tiles", metres=1.2, n=1024, seed=241):
     save(folder, name, color, np.where(gone, -0.004, 0.0) - 0.0024 * joint + 0.0002 * grain, metres, np.where(gone | (joint > 0.5), 0.9, 0.22 + 0.4 * dirt), 1 - 0.4 * joint)
 
 
-def pavers(folder, name="pavers", metres=2.4, n=1024, seed=261):
-    """Slabs of a pavement, chewing gum included."""
-    rng = np.random.default_rng(seed)
-    which, edge = grid(n, 4, 8, 0.5)
-    joint = 1 - smooth(edge, 0.0012, 0.0028)
-    tone = (1 + rng.normal(0, 0.10, which.max() + 1))[which]
-    grit, blotch = noise(n, seed + 1, 260, 0.1), noise(n, seed + 2, 6, 1.2)
-    y, x = np.mgrid[0:n, 0:n] / n
-    gum = np.zeros((n, n))
-    for cx, cy, r in zip(rng.random(38), rng.random(38), rng.uniform(0.004, 0.009, 38)):
-        gum = np.maximum(gum, 1 - smooth(np.hypot(x - cx, (y - cy) * 1.2), r * 0.8, r))
-    light = 0.40 * tone * (1 + 0.07 * grit + 0.08 * blotch) * (1 - 0.6 * joint) * (1 - 0.45 * gum)
-    color = light[..., None] * np.array([1.0, 0.99, 0.97])
-    save(folder, name, color, 0.0006 * grit - 0.004 * joint + 0.001 * gum, metres, 0.74 + 0.05 * grit - 0.06 * blotch, 1 - 0.4 * joint)
-
-
 def shutter(folder, name="shutter", metres=2.0, slats=24, n=1024, seed=281):
     """A roller shutter, sprayed on more than once. The picture is a whole one."""
     y = np.mgrid[0:n, 0:n][0] / n
@@ -120,4 +104,4 @@ def carbon(folder, name="carbon", metres=0.05, n=256):
     save(folder, name, (0.10 + 0.10 * thread * np.where(over, 1.0, 0.6))[..., None] * np.ones(3), 0.0002 * thread, metres, 0.38)
 
 
-DRAWN = {"concrete": concrete, "panels": panels, "tiles": tiles, "pavers": pavers, "shutter": shutter, "carbon": carbon}
+DRAWN = {"concrete": concrete, "panels": panels, "tiles": tiles, "shutter": shutter, "carbon": carbon}

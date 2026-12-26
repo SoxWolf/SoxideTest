@@ -1,0 +1,4 @@
+(
+    source: "corner palace.glb",
+    virtual_geometry: true,
+)

@@ -1,5 +1,5 @@
 (
-    base_color: (0.26, 0.27, 0.3, 1.0),
+    base_color: (0.22, 0.2, 0.18, 1.0),
     metallic: 1.0,
     roughness: 1.0,
     base_color_texture: Some("textures/concrete_color.jpg"),

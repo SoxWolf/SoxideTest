@@ -1,0 +1,4 @@
+(
+    source: "palace.glb",
+    virtual_geometry: true,
+)

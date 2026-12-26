@@ -2,7 +2,7 @@
     base_color: (0.01, 0.01, 0.012, 1.0),
     metallic: 0.0,
     roughness: 0.25,
-    emissive: (0.24, 0.07, 0.5),
+    emissive: (0.5, 0.25, 0.06),
     shader: Some("shaders/screen.soxshader"),
-    values: {"first": "textures/advert vanta.jpg", "second": "textures/advert helios.jpg", "phase": 2.7, "glow": 3.2},
+    values: {"first": "textures/advert vanta.jpg", "second": "textures/advert aurea.jpg", "phase": 2.7, "glow": 2.2},
 )

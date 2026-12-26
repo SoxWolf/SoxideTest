@@ -1,5 +1,5 @@
 (
-    base_color: (0.25, 0.25, 0.28, 1.0),
+    base_color: (0.26, 0.17, 0.09, 1.0),
     metallic: 0.0,
     roughness: 0.35,
     base_color_texture: Some("textures/heroine shoes.jpg"),

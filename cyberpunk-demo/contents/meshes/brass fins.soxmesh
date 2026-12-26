@@ -1,0 +1,4 @@
+(
+    source: "brass fins.glb",
+    virtual_geometry: true,
+)

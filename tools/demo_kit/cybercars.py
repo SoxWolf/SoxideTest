@@ -69,7 +69,7 @@ def wedge(paint="car paint"):
     shell.line("gap", "side", door, "sides", 0.4)
     shell.line("gap", "side", stroke([(-2.2, 0.02), (2.2, 0.10)], 0.01), "sides", 0.4)
     shell.paint("carbon", "side", lambda z, y: y + 0.255, "sides", 0.1)
-    shell.paint("glow cyan", "side", stroke([(-0.95, -0.275), (0.95, -0.275)], 0.009), "sides", 0.2)
+    shell.paint("glow warm", "side", stroke([(-0.95, -0.275), (0.95, -0.275)], 0.009), "sides", 0.2)
     bars(shell, 0.035, 0.27)
     m = new()
     shell.into(m)
@@ -144,7 +144,7 @@ def flyer(paint="flyer paint"):
     shell.into(m)
     for z0, long, out in ((-1.45, 0.62, 1.02), (1.42, 0.80, 1.12)):
         for s in (-1, 1):
-            m.box("glow cyan", (s * out, -0.315, z0), (0.34, 0.03, long * 1.3), bevel=0.01)
+            m.box("glow warm", (s * out, -0.315, z0), (0.34, 0.03, long * 1.3), bevel=0.01)
             m.box("glow red" if z0 > 0 else "glow white", (s * out, -0.10, z0 + (long if z0 > 0 else -long)), (0.36, 0.05, 0.02))
     for s in (-1, 1):
         m.polygon("carbon", [(s * 0.55, 0.35, 1.7), (s * 0.62, 0.86, 2.25), (s * 0.62, 0.86, 2.62), (s * 0.55, 0.30, 2.35)], (s, 0, 0))
@@ -160,7 +160,7 @@ def wheel(r=0.36):
     rim(m, r * 0.72, 0.235, 5, "carbon", dish=0.25)
     for s in (-1, 1):
         ring = [(r * 0.735, 0.0), (r * 0.775, 0.0)] if s < 0 else [(r * 0.775, 0.0), (r * 0.735, 0.0)]
-        m.lathe("glow cyan", ring, (s * 0.119, 0, 0), 48, turn(90, "z"))
+        m.lathe("glow warm", ring, (s * 0.119, 0, 0), 48, turn(90, "z"))
     return m
 
 
@@ -169,7 +169,7 @@ def drone():
     m = new()
     m.box("carbon", (0, 0.05, 0), (0.34, 0.12, 0.46), bevel=0.03)
     m.box("flyer paint", (0, -0.13, 0), (0.30, 0.22, 0.34), bevel=0.02)
-    m.box("glow cyan", (0, 0.05, 0.235), (0.22, 0.03, 0.01))
+    m.box("glow warm", (0, 0.05, 0.235), (0.22, 0.03, 0.01))
     m.box("glow red", (0, 0.05, -0.235), (0.22, 0.03, 0.01))
     for x in (-1, 1):
         for z in (-1, 1):

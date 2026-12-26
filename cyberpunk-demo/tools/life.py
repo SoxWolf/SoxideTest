@@ -3,13 +3,11 @@ train, drones, the robot dog, the holograms, and you."""
 import json
 import struct
 
-import numpy as np
-
 from demo_kit import citizens, cybercars, street
-from demo_kit.scene import Scene, number, place, spin, triple
-from ground import FIXED, KERB, mesh
+from demo_kit.scene import Scene, number, place, spin
+from ground import KERB, mesh
 
-PAINTS = ["car graphite", "car silver", "car orange", "car magenta", "car teal", "car yellow"]
+PAINTS = ["car black", "car ivory", "car champagne", "car wine", "car graphite", "car bronze"]
 
 
 def dressed(contents, name, end="soxmesh"):
@@ -56,7 +54,7 @@ def cars(contents, store):
                                  ("rear right", 0.84, 1.42, "drives: true, handbrake: true")):
             wheels.append(child(f"Wheel {name}", place((x, -0.21, z)), mesh(*wheel), f"wheel: Some(({more}))"))
         for x in (-0.62, 0.62):
-            wheels.append(child("headlight", place((x, 0.05, -2.32), spin(0, -7)), "spot_light: Some((color: (0.80, 0.90, 1.0), intensity: 60.0, range: 26.0, inner_angle_deg: 12.0, outer_angle_deg: 30.0))"))
+            wheels.append(child("headlight", place((x, 0.05, -2.32), spin(0, -7)), "spot_light: Some((color: (1.0, 0.90, 0.74), intensity: 60.0, range: 26.0, inner_angle_deg: 12.0, outer_angle_deg: 30.0))"))
         tall, up = (0.30, 0.04) if body == "wedge" else (0.72, 0.52)
         mass = 1350.0 if body == "wedge" else 2100.0
         entity(contents, f"car {k + 1}", 'tags: ["Vehicle"]', mesh(path, materials), f"rigid_body: Some((kind: Dynamic, mass: {mass}))",
@@ -67,16 +65,16 @@ def cars(contents, store):
 
 def in_the_air(contents, store):
     path, materials = store.get("flyer", cybercars.flyer)
-    for k, paint in enumerate(("flyer paint", "flyer police", "flyer red", "car silver")):
+    for k, paint in enumerate(("flyer paint", "flyer police", "flyer gold", "car ivory")):
         more = []
         if paint == "flyer police":
-            more = [child("searchlight", place((0, -0.4, -1.6), spin(0, -62)), "spot_light: Some((color: (0.86, 0.94, 1.0), intensity: 420.0, range: 90.0, inner_angle_deg: 4.0, outer_angle_deg: 8.0, cast_shadows: true, source_radius: 0.15))"),
-                    child("blue", place((0, 0.9, 0.2)), "point_light: Some((color: (0.05, 0.2, 1.0), intensity: 20.0, range: 14.0))")]
+            more = [child("searchlight", place((0, -0.4, -1.6), spin(0, -62)), "spot_light: Some((color: (1.0, 0.92, 0.78), intensity: 420.0, range: 90.0, inner_angle_deg: 4.0, outer_angle_deg: 8.0, cast_shadows: true, source_radius: 0.15))"),
+                    child("beacon", place((0, 0.9, 0.2)), "point_light: Some((color: (1.0, 0.10, 0.03), intensity: 14.0, range: 14.0))")]
         entity(contents, f"flyer {k + 1}", mesh(path, [paint if m == "flyer paint" else m for m in materials]), children=more)
     drone = store.get("drone", cybercars.drone)
     entity(contents, "drone", 'tags: ["Drone"]', 'character_mover: Some((mode: "flying", settings: (max_speed: 6.0, acceleration: 6.0, deceleration: 6.0, capsule_radius: 0.35, capsule_half_height: 0.05)))',
            "nav_agent_3d: Some((turn_radius: 2.0, arrive_radius: 1.5))", "avoidance: Some((radius: 0.6, neighbor_dist: 5.0, time_horizon: 1.5))", 'scripts: Some([(path: "logic/drone.rhai")])',
-           children=[child("body", place(rotation=spin(180)), mesh(*drone)), child("lamp", place((0, -0.3, 0)), "point_light: Some((color: (0.25, 0.8, 1.0), intensity: 2.5, range: 5.0))")])
+           children=[child("body", place(rotation=spin(180)), mesh(*drone)), child("lamp", place((0, -0.3, 0)), "point_light: Some((color: (1.0, 0.60, 0.22), intensity: 2.5, range: 5.0))")])
 
 
 def koi(contents):
@@ -101,7 +99,7 @@ def holograms(s, contents):
     """A dancer of light over the basin, and carps that swim in the air."""
     path, materials = dressed(contents, "dancer", "glb")
     s.add("hologram", place((-28.0, 0.9, -7.5), spin(68), (7.5,) * 3), mesh(path, ["hologram"] * len(materials)), 'animation_player: Some((clip: "dance"))')
-    s.lamp("hologram glow", (-26.0, 7.5, -6.5), (0.25, 0.65, 1.0), 34.0, 26.0)
+    s.lamp("hologram glow", (-26.0, 7.5, -6.5), (1.0, 0.50, 0.14), 34.0, 26.0)
     s.add("sky of the carps", place((-27, 9, -7.5)), "nav_volume: Some((half_extents: (15.0, 6.5, 14.5), voxel: 0.5, medium: Air))")
 
 

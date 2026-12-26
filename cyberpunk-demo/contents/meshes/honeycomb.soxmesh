@@ -1,0 +1,4 @@
+(
+    source: "honeycomb.glb",
+    virtual_geometry: true,
+)

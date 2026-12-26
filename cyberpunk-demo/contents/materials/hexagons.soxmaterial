@@ -1,0 +1,9 @@
+(
+    base_color: (0.62, 0.6, 0.57, 1.0),
+    metallic: 1.0,
+    roughness: 1.0,
+    base_color_texture: Some("textures/hexagons_color.jpg"),
+    normal_texture: Some("textures/hexagons_normal.jpg"),
+    metallic_roughness_texture: Some("textures/hexagons_orm.jpg"),
+    occlusion_texture: Some("textures/hexagons_orm.jpg"),
+)

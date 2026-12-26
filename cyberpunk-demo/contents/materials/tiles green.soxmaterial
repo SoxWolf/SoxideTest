@@ -1,9 +1,0 @@
-(
-    base_color: (0.26, 0.5, 0.44, 1.0),
-    metallic: 1.0,
-    roughness: 1.0,
-    base_color_texture: Some("textures/tiles_color.jpg"),
-    normal_texture: Some("textures/tiles_normal.jpg"),
-    metallic_roughness_texture: Some("textures/tiles_orm.jpg"),
-    occlusion_texture: Some("textures/tiles_orm.jpg"),
-)

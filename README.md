@@ -168,7 +168,7 @@ and press Play. See [migration-demo/README.md](migration-demo/README.md).
 ## Also here: the cyberpunk district
 
 `cyberpunk-demo/` is a separate project with no Rust code: a rainy night in a
-city with nearly everything the engine can do switched on at once, and a key
+black and golden city with nearly everything the engine can do switched on at once, and a key
 that measures what each part costs. Open
 `cyberpunk-demo/cyberpunk-demo.soxproj` in the editor and press Play. See
 [cyberpunk-demo/README.md](cyberpunk-demo/README.md).
